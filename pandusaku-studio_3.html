@@ -1,0 +1,4301 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B1220" />
+  <meta name="description" content="PanduSaku Studio mengubah regulasi, pedoman teknis, dan SOP ratusan halaman menjadi web app panduan saku interaktif yang ringan, offline-first (PWA), dan gratis bagi pengguna akhir." />
+  <title>PanduSaku Studio — Panduan Saku Digital Tanpa Hambatan</title>
+
+  <!-- Open Graph untuk pratinjau tautan WhatsApp / sosial -->
+  <meta property="og:title" content="PanduSaku Studio — Panduan Saku Digital Tanpa Hambatan" />
+  <meta property="og:description" content="Menerjemahkan panduan ratusan halaman menjadi web app saku yang ringan di ponsel sederhana, paham tanpa baca manual panjang, dan siap dipakai offline." />
+  <meta property="og:type" content="website" />
+
+  <!-- Tipografi opsional (graceful fallback ke system font saat offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       PANDUSAKU STUDIO — DESIGN SYSTEM (v2.1)
+       Prinsip: Ringan, kontras luar ruang tinggi, tanpa dependensi berat
+       ============================================================ */
+    :root {
+      --bg-body: #F8FAFC;
+      --bg-surface: #FFFFFF;
+      --bg-muted: #F1F5F9;
+      --bg-hero: #0B1220;
+      --bg-hero-elev: #111C31;
+      --bg-dark-band: #0F172A;
+
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --text-on-dark: #F8FAFC;
+      --text-on-dark-muted: #94A3B8;
+
+      --border-light: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --border-dark: rgba(148, 163, 184, 0.22);
+
+      --brand: #0D9488;
+      --brand-hover: #0F766E;
+      --brand-bright: #14B8A6;
+      --brand-soft: rgba(13, 148, 136, 0.10);
+      --brand-soft-border: rgba(13, 148, 136, 0.28);
+
+      --accent-amber: #D97706;
+      --accent-amber-bright: #F59E0B;
+      --accent-amber-soft: rgba(245, 158, 11, 0.12);
+
+      --signal-green: #059669;
+      --signal-green-soft: rgba(16, 185, 129, 0.12);
+      --signal-red: #DC2626;
+      --signal-red-soft: rgba(239, 68, 68, 0.10);
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 30px -12px rgba(15, 23, 42, 0.12), 0 4px 10px -4px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 24px 48px -18px rgba(11, 18, 32, 0.28);
+      --shadow-glow: 0 0 40px rgba(20, 184, 166, 0.22);
+
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-pill: 999px;
+
+      --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --container-max: 1180px;
+      --nav-height: 72px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Mode Kontras Luar Ruang (Outdoor High-Contrast) */
+    [data-theme="outdoor"] {
+      --bg-body: #FFFFFF;
+      --bg-surface: #FFFFFF;
+      --bg-muted: #E2E8F0;
+      --text-primary: #020617;
+      --text-secondary: #1E293B;
+      --text-muted: #334155;
+      --border-light: #64748B;
+      --border-strong: #0F172A;
+      --brand: #0F766E;
+      --brand-hover: #115E59;
+      --shadow-md: 0 0 0 2px #0F172A;
+    }
+
+    /* Mode Gelap Studio */
+    [data-theme="dark"] {
+      --bg-body: #070C17;
+      --bg-surface: #0F172A;
+      --bg-muted: #172136;
+      --text-primary: #F1F5F9;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --border-light: rgba(148, 163, 184, 0.20);
+      --border-strong: rgba(148, 163, 184, 0.35);
+      --brand: #14B8A6;
+      --brand-hover: #2DD4BF;
+      --brand-soft: rgba(20, 184, 166, 0.14);
+      --brand-soft-border: rgba(45, 212, 191, 0.32);
+      --accent-amber-soft: rgba(245, 158, 11, 0.16);
+      --signal-green-soft: rgba(16, 185, 129, 0.16);
+      --signal-red-soft: rgba(239, 68, 68, 0.16);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 12px 32px -12px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Reset & Dasar */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-body);
+      color: var(--text-primary);
+      line-height: 1.65;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    img, svg, canvas {
+      display: block;
+      max-width: 100%;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--brand-bright);
+      outline-offset: 2px;
+      border-radius: 6px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Skip Link Aksesibilitas */
+    .skip-link {
+      position: absolute;
+      top: -60px;
+      left: 16px;
+      z-index: 9999;
+      background: var(--brand);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      transition: top 0.2s;
+    }
+    .skip-link:focus {
+      top: 12px;
+    }
+
+    /* Scroll Progress Bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--brand-bright), var(--accent-amber-bright));
+      z-index: 1200;
+      transition: width 0.08s linear;
+    }
+
+    /* Utility Tipografi & Label */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--brand);
+      background: var(--brand-soft);
+      border: 1px solid var(--brand-soft-border);
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 16px;
+    }
+    .eyebrow-dark {
+      color: #5EEAD4;
+      background: rgba(20, 184, 166, 0.14);
+      border-color: rgba(45, 212, 191, 0.34);
+    }
+    .eyebrow-amber {
+      color: var(--accent-amber);
+      background: var(--accent-amber-soft);
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .pulse-dot::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 2px solid currentColor;
+      opacity: 0;
+      animation: pulseRing 2.2s ease-out infinite;
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.7); opacity: 0.8; }
+      100% { transform: scale(1.9); opacity: 0; }
+    }
+
+    .section {
+      padding: 92px 0;
+      position: relative;
+    }
+    .section-muted {
+      background: var(--bg-muted);
+    }
+    .section-dark {
+      background: var(--bg-dark-band);
+      color: var(--text-on-dark);
+    }
+    .section-header {
+      max-width: 720px;
+      margin: 0 auto 54px;
+      text-align: center;
+    }
+    .section-header.left {
+      margin-left: 0;
+      text-align: left;
+    }
+    .section-title {
+      font-size: clamp(1.85rem, 3.2vw, 2.65rem);
+      margin-bottom: 16px;
+    }
+    .section-desc {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+    .section-dark .section-desc {
+      color: var(--text-on-dark-muted);
+    }
+
+    /* Tombol */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      font-weight: 600;
+      font-size: 0.96rem;
+      padding: 13px 22px;
+      border-radius: var(--radius-sm);
+      transition: transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out), background-color 0.2s, border-color 0.2s;
+      white-space: nowrap;
+    }
+    .btn:active {
+      transform: translateY(1px) scale(0.99);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+      color: #FFFFFF;
+      box-shadow: 0 10px 24px -8px rgba(13, 148, 136, 0.55);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(135deg, #14B8A6 0%, #0D9488 100%);
+      box-shadow: 0 14px 30px -8px rgba(20, 184, 166, 0.65);
+    }
+    .btn-whatsapp {
+      background: #16A34A;
+      color: #FFFFFF;
+      box-shadow: 0 10px 22px -8px rgba(22, 163, 74, 0.5);
+    }
+    .btn-whatsapp:hover {
+      background: #15803D;
+      transform: translateY(-2px);
+    }
+    .btn-ghost-dark {
+      background: rgba(255, 255, 255, 0.08);
+      color: #F8FAFC;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(8px);
+    }
+    .btn-ghost-dark:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(94, 234, 212, 0.55);
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+    }
+    .btn-outline:hover {
+      border-color: var(--brand);
+      color: var(--brand);
+      transform: translateY(-2px);
+    }
+    .btn-sm {
+      padding: 9px 15px;
+      font-size: 0.87rem;
+    }
+
+    /* ============================================================
+       NAVBAR
+       ============================================================ */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-height);
+      z-index: 1000;
+      transition: background-color 0.28s ease, backdrop-filter 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+      border-bottom: 1px solid transparent;
+    }
+    .navbar.scrolled {
+      background: rgba(11, 18, 32, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom-color: rgba(148, 163, 184, 0.18);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
+    }
+    .nav-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.08rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-sub {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #5EEAD4;
+      margin-top: -2px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: #CBD5E1;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+      position: relative;
+      padding: 4px 0;
+    }
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--brand-bright);
+      transition: width 0.24s var(--ease-out);
+    }
+    .nav-links a:hover {
+      color: #FFFFFF;
+    }
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .mode-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-family: var(--font-mono);
+      color: #E2E8F0;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 7px 11px;
+      border-radius: var(--radius-pill);
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .mode-btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: #5EEAD4;
+    }
+    .mobile-menu-btn {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+    }
+
+    /* Drawer Mobile */
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      inset: var(--nav-height) 0 auto 0;
+      background: #0B1220;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+      padding: 20px 24px 28px;
+      z-index: 999;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+    }
+    .mobile-drawer.open {
+      display: block;
+      animation: slideDown 0.25s var(--ease-out);
+    }
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .mobile-drawer a {
+      display: block;
+      padding: 13px 0;
+      color: #E2E8F0;
+      font-weight: 500;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    }
+    .mobile-drawer .btn {
+      width: 100%;
+      margin-top: 16px;
+    }
+
+    /* ============================================================
+       HERO SECTION + HTML5 CANVAS ANIMATION
+       ============================================================ */
+    .hero {
+      position: relative;
+      background: radial-gradient(circle at 18% 20%, rgba(13, 148, 136, 0.20), transparent 46%),
+                  radial-gradient(circle at 82% 76%, rgba(245, 158, 11, 0.12), transparent 42%),
+                  linear-gradient(165deg, #070D19 0%, #0B1220 48%, #0F172A 100%);
+      color: #F8FAFC;
+      padding: calc(var(--nav-height) + 46px) 0 78px;
+      overflow: hidden;
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+    }
+    #hero-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.78;
+    }
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .hero-title {
+      font-size: clamp(2.15rem, 4.4vw, 3.65rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.09;
+      margin-bottom: 20px;
+    }
+    .hero-gradient {
+      background: linear-gradient(92deg, #5EEAD4 0%, #2DD4BF 45%, #FCD34D 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-subtitle {
+      font-size: clamp(1.02rem, 1.4vw, 1.17rem);
+      color: #CBD5E1;
+      max-width: 590px;
+      margin-bottom: 28px;
+      line-height: 1.7;
+    }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 30px;
+    }
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(148, 163, 184, 0.2);
+    }
+    .trust-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.84rem;
+      color: #CBD5E1;
+    }
+    .trust-item svg {
+      color: #2DD4BF;
+      flex-shrink: 0;
+    }
+
+    /* Interactive Pocket Phone Mockup */
+    .phone-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+    .phone-ambient {
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(20, 184, 166, 0.28) 0%, transparent 70%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      filter: blur(26px);
+      pointer-events: none;
+    }
+    .phone-frame {
+      position: relative;
+      width: 100%;
+      max-width: 332px;
+      background: #0F172A;
+      border: 8px solid #1E293B;
+      border-radius: 36px;
+      box-shadow: 0 32px 70px -18px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(148, 163, 184, 0.22);
+      overflow: hidden;
+      animation: floatPhone 6s ease-in-out infinite;
+    }
+    @keyframes floatPhone {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-9px); }
+    }
+    .phone-notch {
+      height: 28px;
+      background: #0B1220;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: #94A3B8;
+    }
+    .phone-screen {
+      background: #F8FAFC;
+      color: #0F172A;
+      padding: 16px;
+      min-height: 416px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .phone-screen.offline-sim {
+      background: #FFFBEB;
+    }
+    .phone-app-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #E2E8F0;
+    }
+    .phone-app-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: #0F172A;
+    }
+    .phone-offline-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: #CCFBF1;
+      color: #0F766E;
+      border: 1px solid #5EEAD4;
+      transition: all 0.2s;
+    }
+    .phone-offline-btn.is-offline {
+      background: #FEF3C7;
+      color: #B45309;
+      border-color: #F59E0B;
+    }
+    .phone-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      background: #E2E8F0;
+      padding: 4px;
+      border-radius: 10px;
+    }
+    .phone-tab {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 6px 4px;
+      border-radius: 7px;
+      color: #475569;
+      transition: all 0.18s;
+    }
+    .phone-tab.active {
+      background: #FFFFFF;
+      color: #0F766E;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+    }
+    .phone-progress-wrap {
+      background: #E2E8F0;
+      height: 7px;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .phone-progress-bar {
+      height: 100%;
+      width: 33%;
+      background: linear-gradient(90deg, #0D9488, #10B981);
+      transition: width 0.3s var(--ease-out);
+    }
+    .phone-meta-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      color: #475569;
+      font-weight: 600;
+    }
+    .check-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 11px;
+      padding: 10px;
+      font-size: 0.77rem;
+      line-height: 1.4;
+      cursor: pointer;
+      transition: border-color 0.2s, background-color 0.2s;
+      text-align: left;
+      width: 100%;
+    }
+    .check-card:hover {
+      border-color: #0D9488;
+    }
+    .check-card.done {
+      background: #ECFDF5;
+      border-color: #6EE7B7;
+      color: #065F46;
+    }
+    .check-box {
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      border: 2px solid #94A3B8;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      background: #FFFFFF;
+      color: #FFFFFF;
+      font-size: 0.7rem;
+      font-weight: 800;
+    }
+    .check-card.done .check-box {
+      background: #059669;
+      border-color: #059669;
+    }
+    .mini-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+    .mini-badge.red { background: #FEE2E2; color: #B91C1C; }
+    .mini-badge.green { background: #D1FAE5; color: #047857; }
+    .mini-badge.amber { background: #FEF3C7; color: #B45309; }
+    .phone-info-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-left: 4px solid #DC2626;
+      border-radius: 10px;
+      padding: 10px 11px;
+      font-size: 0.75rem;
+      line-height: 1.45;
+    }
+    .phone-info-card.safe {
+      border-left-color: #059669;
+    }
+    .phone-info-card.warn {
+      border-left-color: #D97706;
+    }
+    .phone-footer-note {
+      margin-top: auto;
+      padding-top: 9px;
+      border-top: 1px dashed #CBD5E1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.66rem;
+      color: #64748B;
+    }
+    .phone-caption {
+      margin-top: 14px;
+      font-size: 0.78rem;
+      color: #94A3B8;
+      text-align: center;
+      max-width: 310px;
+    }
+    .offline-banner {
+      display: none;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: #92400E;
+      background: #FDE68A;
+      border-radius: 8px;
+      padding: 6px 9px;
+      text-align: center;
+    }
+    .phone-screen.offline-sim .offline-banner {
+      display: block;
+    }
+
+    /* ============================================================
+       RINGKASAN 10 DETIK: MASALAH -> SOLUSI -> HASIL
+       ============================================================ */
+    .story-band {
+      margin-top: -36px;
+      position: relative;
+      z-index: 4;
+    }
+    .story-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .story-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 26px 24px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s var(--ease-out), border-color 0.25s;
+    }
+    .story-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--brand-soft-border);
+    }
+    .story-step {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .story-step.problem { color: var(--signal-red); }
+    .story-step.solution { color: var(--brand); }
+    .story-step.outcome { color: var(--signal-green); }
+    .story-card h3 {
+      font-size: 1.18rem;
+      margin-bottom: 9px;
+    }
+    .story-card p {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    /* ============================================================
+       STANDAR DESAIN TANPA HAMBATAN (5 PILAR)
+       ============================================================ */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+    }
+    .pillar-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 22px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.25s var(--ease-out), box-shadow 0.25s, border-color 0.25s;
+    }
+    .pillar-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--brand);
+    }
+    .icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--brand-soft);
+      color: var(--brand);
+      flex-shrink: 0;
+    }
+    .icon-box.amber {
+      background: var(--accent-amber-soft);
+      color: var(--accent-amber);
+    }
+    .icon-box.green {
+      background: var(--signal-green-soft);
+      color: var(--signal-green);
+    }
+    .pillar-card h3 {
+      font-size: 1rem;
+    }
+    .pillar-card p {
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+    .pillar-tag {
+      margin-top: auto;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--brand);
+      background: var(--brand-soft);
+      padding: 4px 9px;
+      border-radius: 6px;
+      align-self: flex-start;
+    }
+
+    /* ============================================================
+       PERBANDINGAN INTERAKTIF (SEBELUM VS SESUDAH)
+       ============================================================ */
+    .compare-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-md);
+    }
+    .compare-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+      justify-content: center;
+    }
+    .compare-tab {
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-light);
+      background: var(--bg-muted);
+      color: var(--text-secondary);
+      transition: all 0.2s;
+    }
+    .compare-tab:hover {
+      border-color: var(--brand);
+      color: var(--brand);
+    }
+    .compare-tab.active {
+      background: var(--text-primary);
+      color: var(--bg-surface);
+      border-color: var(--text-primary);
+    }
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+    .compare-panel {
+      border-radius: var(--radius-md);
+      padding: 26px;
+      border: 1px solid var(--border-light);
+    }
+    .compare-panel.old {
+      background: var(--bg-muted);
+    }
+    .compare-panel.new {
+      background: linear-gradient(145deg, rgba(13, 148, 136, 0.08), rgba(16, 185, 129, 0.05));
+      border-color: var(--brand-soft-border);
+    }
+    .compare-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .compare-panel h3 {
+      font-size: 1.2rem;
+    }
+    .meter-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .meter-row label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .meter-track {
+      height: 10px;
+      background: rgba(148, 163, 184, 0.26);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .meter-fill {
+      height: 100%;
+      border-radius: 999px;
+      width: 0%;
+      transition: width 0.55s var(--ease-out);
+    }
+    .meter-fill.low { background: #DC2626; }
+    .meter-fill.mid { background: #D97706; }
+    .meter-fill.high { background: linear-gradient(90deg, #0D9488, #10B981); }
+    .compare-footnote {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* ============================================================
+       PORTOFOLIO HIDUP (LIVING PROOF OF CONCEPT)
+       ============================================================ */
+    .portfolio-notice {
+      max-width: 820px;
+      margin: 0 auto 38px;
+      background: var(--accent-amber-soft);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-left: 5px solid var(--accent-amber);
+      border-radius: var(--radius-sm);
+      padding: 15px 20px;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+    }
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+    .project-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.25s var(--ease-out), box-shadow 0.25s, border-color 0.25s;
+    }
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--brand);
+    }
+    .project-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .status-chip {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .status-chip.live {
+      background: var(--signal-green-soft);
+      color: var(--signal-green);
+    }
+    .status-chip.indep {
+      background: var(--bg-muted);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-light);
+    }
+    .project-card h3 {
+      font-size: 1.5rem;
+    }
+    .project-card p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+    .project-points {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.9rem;
+    }
+    .project-points li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      color: var(--text-secondary);
+    }
+    .project-points li::before {
+      content: "✓";
+      color: var(--brand);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .project-limit {
+      background: var(--bg-muted);
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      border-left: 3px solid var(--border-strong);
+    }
+    .project-actions {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .project-countdown {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--accent-amber);
+      font-weight: 600;
+    }
+
+    /* Ruang Lini Utama (Core Engine Card) */
+    .engine-banner {
+      background: linear-gradient(125deg, #0B1220 0%, #102A36 60%, #0D3A3E 100%);
+      color: #F8FAFC;
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 28px;
+      align-items: center;
+      border: 1px solid rgba(94, 234, 212, 0.25);
+      box-shadow: var(--shadow-lg);
+    }
+    .engine-banner h3 {
+      font-size: 1.55rem;
+      margin-bottom: 10px;
+    }
+    .engine-banner p {
+      color: #CBD5E1;
+      font-size: 0.96rem;
+    }
+    .engine-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .engine-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.1);
+      color: #99F6E4;
+      border: 1px solid rgba(94, 234, 212, 0.25);
+    }
+
+    /* ============================================================
+       KOTAK PERKAKAS MODULAR (INTERACTIVE SVG BLUEPRINT)
+       ============================================================ */
+    .toolkit-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .module-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .module-toggle {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 15px 18px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: var(--radius-md);
+      text-align: left;
+      width: 100%;
+      transition: all 0.22s var(--ease-out);
+      color: #F8FAFC;
+    }
+    .module-toggle:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(94, 234, 212, 0.45);
+    }
+    .module-toggle.active {
+      background: rgba(20, 184, 166, 0.14);
+      border-color: #2DD4BF;
+      box-shadow: 0 0 0 1px rgba(45, 212, 191, 0.25);
+    }
+    .module-switch {
+      width: 40px;
+      height: 22px;
+      border-radius: 999px;
+      background: #334155;
+      position: relative;
+      flex-shrink: 0;
+      transition: background 0.2s;
+    }
+    .module-switch::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      transition: transform 0.22s var(--ease-out);
+    }
+    .module-toggle.active .module-switch {
+      background: #14B8A6;
+    }
+    .module-toggle.active .module-switch::after {
+      transform: translateX(18px);
+    }
+    .module-toggle strong {
+      display: block;
+      font-size: 0.96rem;
+      margin-bottom: 2px;
+    }
+    .module-toggle span {
+      display: block;
+      font-size: 0.82rem;
+      color: #94A3B8;
+      line-height: 1.4;
+    }
+    .blueprint-stage {
+      background: #070C17;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-lg), var(--shadow-glow);
+    }
+    .blueprint-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: #5EEAD4;
+      margin-bottom: 14px;
+    }
+    .blueprint-svg {
+      width: 100%;
+      height: auto;
+    }
+    .bp-layer {
+      transition: opacity 0.35s var(--ease-out), transform 0.35s var(--ease-out);
+      transform-origin: center;
+    }
+    .bp-layer.off {
+      opacity: 0.14;
+      transform: scale(0.97);
+    }
+    .blueprint-caption {
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 10px;
+      font-size: 0.86rem;
+      color: #CBD5E1;
+      border-left: 3px solid #14B8A6;
+    }
+
+    /* ============================================================
+       ALUR PRODUKSI 5 LANGKAH (ANIMATED PIPELINE)
+       ============================================================ */
+    .pipeline-wrap {
+      margin-top: 68px;
+      padding-top: 52px;
+      border-top: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    .pipeline-steps {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      position: relative;
+      margin-top: 28px;
+    }
+    .pipeline-line {
+      position: absolute;
+      top: 26px;
+      left: 8%;
+      right: 8%;
+      height: 3px;
+      background: rgba(148, 163, 184, 0.25);
+      z-index: 0;
+      overflow: hidden;
+      border-radius: 999px;
+    }
+    .pipeline-pulse {
+      position: absolute;
+      top: 0;
+      left: -30%;
+      width: 30%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, #2DD4BF, #FCD34D, transparent);
+      animation: flowPulse 3.6s linear infinite;
+    }
+    @keyframes flowPulse {
+      to { left: 110%; }
+    }
+    .pipe-step {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 12px 10px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid transparent;
+      transition: all 0.22s;
+      color: #F8FAFC;
+    }
+    .pipe-step:hover, .pipe-step.active {
+      background: rgba(20, 184, 166, 0.12);
+      border-color: rgba(45, 212, 191, 0.45);
+    }
+    .pipe-num {
+      width: 50px;
+      height: 50px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: #0F172A;
+      border: 2px solid #2DD4BF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 1rem;
+      color: #5EEAD4;
+      box-shadow: 0 0 0 6px #0F172A;
+      transition: transform 0.2s, background 0.2s, color 0.2s;
+    }
+    .pipe-step.active .pipe-num {
+      background: #14B8A6;
+      color: #070C17;
+      transform: scale(1.08);
+    }
+    .pipe-step h4 {
+      font-size: 0.92rem;
+      margin-bottom: 5px;
+    }
+    .pipe-step span {
+      font-size: 0.77rem;
+      color: #94A3B8;
+      display: block;
+    }
+    .pipe-detail {
+      margin-top: 22px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(45, 212, 191, 0.3);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .pipe-detail-badge {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      background: #14B8A6;
+      color: #070C17;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+    .pipe-detail h4 {
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+    .pipe-detail p {
+      font-size: 0.91rem;
+      color: #CBD5E1;
+    }
+
+    /* ============================================================
+       PETA RUANG PELUANG LINTAS SEKTOR (9 RANAH)
+       ============================================================ */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 34px;
+    }
+    .filter-btn {
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 9px 18px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      transition: all 0.2s;
+    }
+    .filter-btn:hover {
+      border-color: var(--brand);
+      color: var(--brand);
+    }
+    .filter-btn.active {
+      background: var(--brand);
+      color: #FFFFFF;
+      border-color: var(--brand);
+    }
+    .sectors-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .sector-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.22s var(--ease-out), box-shadow 0.22s, border-color 0.22s;
+    }
+    .sector-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--brand);
+    }
+    .sector-card.hidden {
+      display: none;
+    }
+    .sector-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 4px;
+    }
+    .sector-card h3 {
+      font-size: 1.06rem;
+    }
+    .sector-meta {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+    .sector-meta strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+    .verify-chip {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-light);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+    .verify-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--accent-amber);
+      background: var(--accent-amber-soft);
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-right: 4px;
+    }
+    .sectors-note {
+      margin-top: 26px;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      text-align: center;
+      max-width: 820px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* ============================================================
+       TATA KELOLA, NETRALITAS & KEBERLANJUTAN NON-MONETER
+       ============================================================ */
+    .gov-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .gov-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      box-shadow: var(--shadow-sm);
+    }
+    .gov-panel h3 {
+      font-size: 1.25rem;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .principle-item {
+      display: flex;
+      gap: 13px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .principle-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .principle-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--brand-soft);
+      color: var(--brand);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .principle-item strong {
+      display: block;
+      font-size: 0.96rem;
+      margin-bottom: 3px;
+    }
+    .principle-item p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+    .context-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .context-tab {
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: 8px;
+      background: var(--bg-muted);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-light);
+      transition: all 0.2s;
+    }
+    .context-tab.active {
+      background: var(--brand);
+      color: #FFFFFF;
+      border-color: var(--brand);
+    }
+    .context-body {
+      background: var(--bg-muted);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      border-left: 4px solid var(--brand);
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+    .context-body strong {
+      display: block;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+      font-size: 1rem;
+    }
+
+    .sustain-strip {
+      margin-top: 28px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 26px 30px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .sustain-item h4 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+      color: var(--brand);
+    }
+    .sustain-item p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    /* ============================================================
+       PEMBUKTIAN KEGUNAAN & PETA JALAN 3 FASE
+       ============================================================ */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      margin-bottom: 62px;
+    }
+    .metric-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 20px 16px;
+      text-align: center;
+      transition: transform 0.22s, border-color 0.22s;
+    }
+    .metric-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--brand);
+    }
+    .metric-ring {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: var(--brand-soft);
+      color: var(--brand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .metric-card h4 {
+      font-size: 0.93rem;
+      margin-bottom: 6px;
+    }
+    .metric-card p {
+      font-size: 0.81rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      position: relative;
+    }
+    .phase-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .phase-card.current {
+      border-color: var(--brand);
+      box-shadow: 0 18px 36px -18px rgba(13, 148, 136, 0.35);
+    }
+    .phase-badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      align-self: flex-start;
+      background: var(--bg-muted);
+      color: var(--text-secondary);
+    }
+    .phase-card.current .phase-badge {
+      background: var(--brand);
+      color: #FFFFFF;
+    }
+    .phase-card h3 {
+      font-size: 1.24rem;
+    }
+    .phase-card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+    .phase-card li {
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+    }
+    .phase-card li::before {
+      content: "→";
+      color: var(--brand);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* ============================================================
+       KOLABORASI & KONTAK WHATSAPP INTERAKTIF
+       ============================================================ */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .contact-info-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+    }
+    .contact-info-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+    }
+    .contact-info-card p {
+      color: #CBD5E1;
+      font-size: 0.95rem;
+      margin-bottom: 22px;
+    }
+    .collab-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+    .collab-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 13px 15px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .collab-item strong {
+      display: block;
+      font-size: 0.93rem;
+      color: #F8FAFC;
+    }
+    .collab-item span {
+      font-size: 0.83rem;
+      color: #94A3B8;
+    }
+    .phone-direct-box {
+      background: rgba(20, 184, 166, 0.12);
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .phone-number {
+      font-family: var(--font-mono);
+      font-size: clamp(1.2rem, 2.2vw, 1.48rem);
+      font-weight: 700;
+      color: #5EEAD4;
+      letter-spacing: 0.02em;
+    }
+    .phone-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .composer-card {
+      background: #FFFFFF;
+      color: #0F172A;
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-lg);
+    }
+    .composer-card h3 {
+      font-size: 1.32rem;
+      margin-bottom: 6px;
+    }
+    .composer-sub {
+      font-size: 0.88rem;
+      color: #475569;
+      margin-bottom: 20px;
+    }
+    .form-group {
+      margin-bottom: 16px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #1E293B;
+      margin-bottom: 6px;
+    }
+    .form-control {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: #0F172A;
+      background: #F8FAFC;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: #0D9488;
+      background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.16);
+    }
+    .role-pills {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .role-pill {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #CBD5E1;
+      background: #F8FAFC;
+      color: #334155;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-align: left;
+      transition: all 0.18s;
+    }
+    .role-pill.active {
+      background: #CCFBF1;
+      border-color: #0D9488;
+      color: #115E59;
+    }
+    .wa-preview {
+      background: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      border-radius: 12px;
+      padding: 13px 15px;
+      font-size: 0.84rem;
+      color: #064E3B;
+      margin-bottom: 18px;
+      white-space: pre-line;
+      line-height: 1.5;
+    }
+    .wa-privacy-note {
+      margin-top: 10px;
+      font-size: 0.78rem;
+      color: #64748B;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ============================================================
+       FAQ ACCORDION
+       ============================================================ */
+    .faq-list {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .faq-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .faq-item.open {
+      border-color: var(--brand);
+    }
+    .faq-trigger {
+      width: 100%;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      text-align: left;
+    }
+    .faq-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--bg-muted);
+      color: var(--brand);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.15rem;
+      transition: transform 0.24s var(--ease-out), background 0.2s;
+    }
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+      background: var(--brand);
+      color: #FFFFFF;
+    }
+    .faq-panel {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s var(--ease-out);
+    }
+    .faq-panel-inner {
+      padding: 0 22px 20px;
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    /* ============================================================
+       FOOTER
+       ============================================================ */
+    footer {
+      background: #060A13;
+      color: #94A3B8;
+      padding: 58px 0 30px;
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 32px;
+      padding-bottom: 38px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .footer-col h4 {
+      color: #F8FAFC;
+      font-size: 0.93rem;
+      margin-bottom: 14px;
+    }
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 0.88rem;
+    }
+    .footer-col a:hover {
+      color: #5EEAD4;
+    }
+    .footer-bottom {
+      padding-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.8rem;
+    }
+
+    /* Floating WhatsApp & Back to Top */
+    .floating-wa {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 950;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: #16A34A;
+      color: #FFFFFF;
+      padding: 13px 18px;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+      font-size: 0.9rem;
+      box-shadow: 0 14px 30px -8px rgba(22, 163, 74, 0.6);
+      transition: transform 0.2s var(--ease-out), background 0.2s;
+    }
+    .floating-wa:hover {
+      transform: translateY(-3px) scale(1.02);
+      background: #15803D;
+    }
+    .back-top {
+      position: fixed;
+      left: 22px;
+      bottom: 22px;
+      z-index: 940;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.22s, transform 0.22s;
+    }
+    .back-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    /* Toast Notifikasi */
+    .toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 11px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(45, 212, 191, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s, transform 0.24s var(--ease-out);
+      z-index: 1500;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Reveal Animation on Scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out);
+    }
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ============================================================
+       RESPONSIVE BREAKPOINTS
+       ============================================================ */
+    @media (max-width: 1080px) {
+      .pillars-grid, .metrics-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .pipeline-steps {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .pipeline-line {
+        display: none;
+      }
+    }
+
+    @media (max-width: 920px) {
+      .nav-links {
+        display: none;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .hero-grid,
+      .compare-grid,
+      .portfolio-grid,
+      .toolkit-grid,
+      .gov-grid,
+      .contact-grid,
+      .engine-banner {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding-top: calc(var(--nav-height) + 34px);
+      }
+      .phone-stage {
+        margin-top: 12px;
+      }
+      .story-grid,
+      .sectors-grid,
+      .roadmap-grid,
+      .sustain-strip {
+        grid-template-columns: 1fr;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 0 18px;
+      }
+      .section {
+        padding: 68px 0;
+      }
+      .pillars-grid, .metrics-grid, .pipeline-steps {
+        grid-template-columns: 1fr;
+      }
+      .role-pills {
+        grid-template-columns: 1fr;
+      }
+      .compare-box, .composer-card, .contact-info-card, .project-card, .gov-panel, .engine-banner {
+        padding: 22px;
+      }
+      .nav-actions .btn-whatsapp-nav {
+        display: none;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .floating-wa span {
+        display: none;
+      }
+      .floating-wa {
+        padding: 14px;
+        border-radius: 50%;
+      }
+    }
+
+    /* Navigasi indikator titik carousel (nonaktif di desktop) */
+    .carousel-nav {
+      display: none;
+    }
+
+    /* ============================================================
+       OPTIMASI MOBILE: GULIR SAMPING (SWIPE CAROUSEL) & RAPIKAN UI
+       Hanya aktif di layar <= 600px — tampilan desktop tidak berubah
+       ============================================================ */
+    @media (max-width: 600px) {
+      /* Cegah bleed horizontal dari margin negatif carousel */
+      section.section,
+      .story-band {
+        overflow-x: clip;
+      }
+
+      /* Perbaikan UX mobile: navbar, drawer, dan cegah auto-zoom iOS */
+      #theme-label {
+        display: none;
+      }
+      .mode-btn {
+        padding: 8px 10px;
+        min-width: 38px;
+        height: 38px;
+        justify-content: center;
+      }
+      .mobile-drawer {
+        max-height: calc(100dvh - var(--nav-height));
+        overflow-y: auto;
+        overscroll-behavior: contain;
+      }
+      .form-control {
+        font-size: 16px;
+      }
+
+      /* 1. Utility horizontal scroll-snap untuk deretan kartu */
+      .story-grid,
+      .pillars-grid,
+      .portfolio-grid,
+      .sectors-grid,
+      .metrics-grid,
+      .roadmap-grid,
+      .sustain-strip {
+        position: relative;
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-x: contain;
+        gap: 14px;
+        margin-left: -18px;
+        margin-right: -18px;
+        margin-bottom: 0;
+        padding: 8px 18px 18px;
+        scroll-padding-left: 18px;
+        scrollbar-width: none;
+      }
+
+      /* Hilangkan scrollbar bawaan yang tebal di ponsel */
+      .story-grid::-webkit-scrollbar,
+      .pillars-grid::-webkit-scrollbar,
+      .portfolio-grid::-webkit-scrollbar,
+      .sectors-grid::-webkit-scrollbar,
+      .metrics-grid::-webkit-scrollbar,
+      .roadmap-grid::-webkit-scrollbar,
+      .sustain-strip::-webkit-scrollbar,
+      .compare-tabs::-webkit-scrollbar,
+      .compare-grid::-webkit-scrollbar,
+      .filter-row::-webkit-scrollbar,
+      .context-tabs::-webkit-scrollbar,
+      .pipeline-steps::-webkit-scrollbar,
+      .module-list::-webkit-scrollbar {
+        display: none;
+      }
+
+      /* Lebar kartu (sisa ruang kanan memperlihatkan ujung kartu berikutnya) */
+      .story-grid > .story-card,
+      .sectors-grid > .sector-card,
+      .roadmap-grid > .phase-card {
+        flex: 0 0 84%;
+        min-width: 0;
+        overflow-wrap: anywhere;
+        scroll-snap-align: start;
+      }
+      .pillars-grid > .pillar-card {
+        flex: 0 0 76%;
+        min-width: 0;
+        overflow-wrap: anywhere;
+        scroll-snap-align: start;
+      }
+      .portfolio-grid > .project-card {
+        flex: 0 0 88%;
+        min-width: 0;
+        overflow-wrap: anywhere;
+        scroll-snap-align: start;
+      }
+      .metrics-grid > .metric-card {
+        flex: 0 0 66%;
+        min-width: 0;
+        overflow-wrap: anywhere;
+        scroll-snap-align: start;
+      }
+      .sustain-strip > .sustain-item {
+        flex: 0 0 82%;
+        min-width: 0;
+        overflow-wrap: anywhere;
+        scroll-snap-align: start;
+      }
+
+      /* Pastikan filter ranah tetap menyembunyikan kartu yang tidak cocok */
+      .sectors-grid > .sector-card.hidden {
+        display: none;
+      }
+
+      /* 2. Sustain-strip tampil sebagai deretan kartu terpisah di mobile */
+      .sustain-strip {
+        margin-top: 20px;
+        background: transparent;
+        border: none;
+        border-radius: 0;
+        padding: 8px 18px 14px;
+      }
+      .sustain-item {
+        background: var(--bg-surface);
+        border: 1px solid var(--border-light);
+        border-radius: var(--radius-md);
+        padding: 20px;
+        box-shadow: var(--shadow-sm);
+      }
+
+      /* 3. Perbandingan Sebelum vs Sesudah: tab 1 baris + swipe panel */
+      .compare-box {
+        overflow: hidden;
+      }
+      .compare-tabs {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-x: contain;
+        margin: 0 -22px 16px;
+        padding: 0 22px 6px;
+        scrollbar-width: none;
+      }
+      .compare-tab {
+        flex: 0 0 auto;
+        white-space: nowrap;
+      }
+      .compare-grid {
+        position: relative;
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-x: contain;
+        gap: 14px;
+        margin: 0 -22px;
+        padding: 6px 22px 12px;
+        scroll-padding-left: 22px;
+        scrollbar-width: none;
+      }
+      .compare-grid > .compare-panel {
+        flex: 0 0 88%;
+        min-width: 0;
+        overflow-wrap: anywhere;
+        scroll-snap-align: start;
+      }
+      .compare-footnote {
+        margin-top: 12px;
+      }
+
+      /* 4. Filter ranah & tab tata kelola: 1 baris gulir samping */
+      .filter-row {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-x: contain;
+        margin: 0 -18px 20px;
+        padding: 0 18px 6px;
+        scrollbar-width: none;
+      }
+      .filter-btn {
+        flex: 0 0 auto;
+        white-space: nowrap;
+      }
+      .sectors-note {
+        margin-top: 16px;
+      }
+      .gov-panel {
+        overflow: hidden;
+      }
+      .context-tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-x: contain;
+        margin: 0 -22px 16px;
+        padding: 0 22px 6px;
+        scrollbar-width: none;
+      }
+      .context-tab {
+        flex: 0 0 auto;
+        white-space: nowrap;
+      }
+
+      /* 5. Blueprint Arsitektur: diagram pindah ke atas, modul gulir 1 baris */
+      .toolkit-grid {
+        gap: 18px;
+      }
+      .blueprint-stage {
+        order: -1;
+        padding: 18px;
+      }
+      .module-list {
+        position: relative;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-x: contain;
+        margin: 0 -18px;
+        padding: 4px 18px 12px;
+        scroll-padding-left: 18px;
+        gap: 12px;
+        scrollbar-width: none;
+      }
+      .module-toggle {
+        flex: 0 0 80%;
+        min-width: 0;
+        align-items: flex-start;
+        scroll-snap-align: start;
+        padding: 14px;
+      }
+
+      /* 6. Alur Produksi 5 Langkah: strip horizontal tepat di atas detail */
+      .pipeline-wrap {
+        margin-top: 48px;
+        padding-top: 38px;
+      }
+      .pipeline-steps {
+        position: relative;
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-x: contain;
+        gap: 10px;
+        margin: 20px -18px 0;
+        padding: 6px 18px 12px;
+        scroll-padding-left: 18px;
+        scrollbar-width: none;
+      }
+      .pipe-step {
+        flex: 0 0 118px;
+        scroll-snap-align: start;
+      }
+      .pipe-detail {
+        flex-direction: column;
+        gap: 10px;
+        padding: 18px;
+        margin-top: 14px;
+      }
+
+      /* 7. Indikator titik carousel (mobile only) */
+      .carousel-nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 2px;
+        padding: 0 2px;
+      }
+      .carousel-nav.is-hidden {
+        display: none;
+      }
+      .carousel-dots {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 0;
+        flex-wrap: nowrap;
+        overflow: hidden;
+      }
+      .carousel-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 999px;
+        background: var(--border-strong);
+        opacity: 0.7;
+        padding: 0;
+        flex-shrink: 0;
+        transition: width 0.24s var(--ease-out), background-color 0.2s, opacity 0.2s;
+      }
+      .carousel-dot.active {
+        width: 22px;
+        background: var(--brand);
+        opacity: 1;
+      }
+      .carousel-hint {
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .section-dark .carousel-dot {
+        background: rgba(148, 163, 184, 0.45);
+        opacity: 1;
+      }
+      .section-dark .carousel-dot.active {
+        background: #2DD4BF;
+      }
+      .section-dark .carousel-hint {
+        color: #94A3B8;
+      }
+
+      /* Penyesuaian jarak bawah agar elemen setelah carousel tetap proporsional */
+      .portfolio-grid + .carousel-nav {
+        margin-bottom: 20px;
+      }
+      .metrics-grid + .carousel-nav {
+        margin-bottom: 36px;
+      }
+      .toolkit-grid > .carousel-nav {
+        margin-top: -12px;
+      }
+      .story-grid + .carousel-nav {
+        margin-bottom: 4px;
+      }
+
+      /* 8. Footer ringkas: brand & kontak penuh, tautan 2 kolom */
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 24px 18px;
+      }
+      .footer-col:first-child,
+      .footer-col:last-child {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Langsung ke konten utama</a>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       NAVBAR
+       ============================================================ -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#beranda" class="brand" aria-label="Beranda PanduSaku Studio">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="url(#logoGrad)" />
+          <path d="M11 10.5C11 9.67 11.67 9 12.5 9H21C23.76 9 26 11.24 26 14C26 16.76 23.76 19 21 19H15V26.5C15 27.33 14.33 28 13.5 28H12.5C11.67 28 11 27.33 11 26.5V10.5Z" fill="#FFFFFF" />
+          <path d="M15 13H20.6C21.37 13 22 13.63 22 14.4C22 15.17 21.37 15.8 20.6 15.8H15V13Z" fill="#0D9488" />
+          <circle cx="24" cy="24.5" r="3.5" fill="#FCD34D" />
+          <defs>
+            <linearGradient id="logoGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#14B8A6" />
+              <stop offset="1" stop-color="#0F766E" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <span>
+          PanduSaku Studio
+          <span class="brand-sub">Panduan Saku Digital</span>
+        </span>
+      </a>
+
+      <nav aria-label="Navigasi utama">
+        <ul class="nav-links">
+          <li><a href="#standar">Konsep</a></li>
+          <li><a href="#portofolio">Bukti Awal</a></li>
+          <li><a href="#arsitektur">Cara Kerja</a></li>
+          <li><a href="#peluang">Peluang</a></li>
+          <li><a href="#tatakelola">Tata Kelola</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="mode-btn" id="theme-toggle" title="Ganti mode tampilan: Terang, Luar Ruang Kontras Tinggi, atau Gelap" aria-label="Ganti mode kontras tampilan">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          <span id="theme-label">Terang</span>
+        </button>
+        <a href="#kontak" class="btn btn-primary btn-sm btn-whatsapp-nav">Kolaborasi</a>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Buka menu navigasi">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-drawer" aria-label="Menu mobile">
+    <a href="#standar">Standar Desain Tanpa Hambatan</a>
+    <a href="#perbandingan">Perbandingan Format</a>
+    <a href="#portofolio">Bukti Eksekusi Awal</a>
+    <a href="#arsitektur">Alur &amp; Kotak Perkakas</a>
+    <a href="#peluang">Ruang Peluang Lintas Sektor</a>
+    <a href="#tatakelola">Tata Kelola &amp; Netralitas</a>
+    <a href="#petajalan">Pembuktian &amp; Peta Jalan</a>
+    <a href="https://wa.me/6285782094144?text=Halo%20PanduSaku%20Studio%2C%20saya%20tertarik%20berdiskusi%20tentang%20panduan%20saku%20digital." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">Chat WhatsApp (+62 857-8209-4144)</a>
+  </div>
+
+  <main id="main-content">
+    <!-- ============================================================
+         HERO SECTION + HTML5 CANVAS ANIMATION + INTERACTIVE PHONE
+         ============================================================ -->
+    <section class="hero" id="beranda">
+      <canvas id="hero-canvas" aria-hidden="true"></canvas>
+
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow eyebrow-dark">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            Rintisan Perseorangan • Global Remote-First
+          </span>
+          <h1 class="hero-title">
+            Aturan Ratusan Halaman, Jadi <span class="hero-gradient">Panduan Saku</span> dalam Satu Tautan.
+          </h1>
+          <p class="hero-subtitle">
+            <strong>PanduSaku Studio</strong> menerjemahkan regulasi, pedoman teknis, dan SOP yang panjang menjadi web app saku yang ringan di ponsel sederhana, langsung paham tanpa membaca manual tebal, dan tetap terbuka saat sinyal terbatas — <strong>gratis bagi pengguna akhir, relevan secara global.</strong>
+          </p>
+          <div class="hero-cta">
+            <a href="#portofolio" class="btn btn-primary">
+              <span>Lihat Bukti Hidup</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+            <a href="https://wa.me/6285782094144?text=Halo%20PanduSaku%20Studio%2C%20saya%20ingin%20mengenal%20lebih%20lanjut%20dan%20berdiskusi%20mengenai%20kolaborasi." target="_blank" rel="noopener noreferrer" class="btn btn-ghost-dark">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              <span>WhatsApp Langsung</span>
+            </a>
+          </div>
+          <div class="trust-strip" aria-label="Prinsip utama produk">
+            <span class="trust-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
+              Gratis Pengguna Akhir
+            </span>
+            <span class="trust-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+              Offline-First (PWA)
+            </span>
+            <span class="trust-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              Data Tersimpan Lokal
+            </span>
+            <span class="trust-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              Tanpa Instalasi &amp; Login
+            </span>
+          </div>
+        </div>
+
+        <!-- Demo Interaktif Ponsel Panduan Saku -->
+        <div class="phone-stage">
+          <div class="phone-ambient" aria-hidden="true"></div>
+          <div class="phone-frame" role="region" aria-label="Simulasi interaktif web app panduan saku">
+            <div class="phone-notch">
+              <span id="sim-clock">09:41</span>
+              <span id="sim-signal">PWA • 4G</span>
+            </div>
+            <div class="phone-screen" id="phone-screen">
+              <div class="phone-app-bar">
+                <div>
+                  <div class="phone-app-title">Demo Saku Lapangan</div>
+                  <div style="font-size:0.63rem;color:#64748B;">Simulasi • Bukan panduan resmi</div>
+                </div>
+                <button type="button" class="phone-offline-btn" id="toggle-offline" title="Coba matikan sinyal untuk melihat fitur offline">
+                  <span id="offline-label">Coba Offline</span>
+                </button>
+              </div>
+
+              <div class="offline-banner">Mode Offline Aktif — Panduan tetap bisa dipakai tanpa sinyal</div>
+
+              <div class="phone-tabs" role="tablist" aria-label="Tab demo panduan">
+                <button type="button" class="phone-tab active" role="tab" aria-selected="true" data-demo="checklist">Checklist</button>
+                <button type="button" class="phone-tab" role="tab" aria-selected="false" data-demo="redflag">Red Flag</button>
+                <button type="button" class="phone-tab" role="tab" aria-selected="false" data-demo="qa">5W+1H</button>
+              </div>
+
+              <!-- Panel 1: Checklist -->
+              <div class="demo-panel" id="demo-checklist">
+                <div class="phone-meta-row" style="margin-bottom:5px;">
+                  <span>Progres Langkah</span>
+                  <span id="check-count">1 / 3 selesai</span>
+                </div>
+                <div class="phone-progress-wrap" style="margin-bottom:10px;">
+                  <div class="phone-progress-bar" id="check-bar"></div>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:8px;">
+                  <button type="button" class="check-card done" data-check="0">
+                    <span class="check-box">✓</span>
+                    <span><strong>Cek sumber sah</strong><br><small style="opacity:0.8;">Pastikan aturan berasal dari rujukan resmi terbaru.</small></span>
+                  </button>
+                  <button type="button" class="check-card" data-check="1">
+                    <span class="check-box"></span>
+                    <span><strong>Pahami 1 layar aksi</strong><br><small style="opacity:0.8;">Ikuti poin singkat tanpa perlu scroll PDF 100 halaman.</small></span>
+                  </button>
+                  <button type="button" class="check-card" data-check="2">
+                    <span class="check-box"></span>
+                    <span><strong>Bagikan ke rekan / warga</strong><br><small style="opacity:0.8;">Kirim satu tautan ringan langsung lewat WhatsApp.</small></span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Panel 2: Red Flag -->
+              <div class="demo-panel" id="demo-redflag" hidden>
+                <div style="display:flex;flex-direction:column;gap:9px;">
+                  <div class="phone-info-card">
+                    <span class="mini-badge red">RED FLAG</span>
+                    <div><strong>Tawaran jalur pintas tanpa dokumen resmi</strong><br>Hentikan proses dan periksa langsung ke kanal lembaga resmi.</div>
+                  </div>
+                  <div class="phone-info-card warn">
+                    <span class="mini-badge amber">PERLU CEK</span>
+                    <div><strong>Informasi lama di grup obrolan</strong><br>Cocokkan tanggal pembaruan panduan sebelum mengambil tindakan.</div>
+                  </div>
+                  <div class="phone-info-card safe">
+                    <span class="mini-badge green">AMAN</span>
+                    <div><strong>Tautan rujukan berlabel sumber</strong><br>Selalu sertakan acuan kebijakan dan tombol lapor koreksi.</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Panel 3: 5W+1H -->
+              <div class="demo-panel" id="demo-qa" hidden>
+                <div style="display:flex;flex-direction:column;gap:8px;">
+                  <div class="phone-info-card safe">
+                    <span class="mini-badge green">APA INI?</span>
+                    <div>Panduan saku web ringan yang langsung dibuka lewat browser ponsel — tanpa instalasi toko aplikasi.</div>
+                  </div>
+                  <div class="phone-info-card safe">
+                    <span class="mini-badge amber">SIAPA PENGGUNANYA?</span>
+                    <div>Warga, petugas lapangan, kader, maupun tim operasional yang butuh jawaban cepat di kondisi nyata.</div>
+                  </div>
+                  <div class="phone-info-card safe">
+                    <span class="mini-badge green">BAGAIMANA PRIVASINYA?</span>
+                    <div>Progres centang disimpan langsung di ponsel pengguna (localStorage), bukan dikirim ke server.</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="phone-footer-note">
+                <span>Tersimpan lokal di perangkat</span>
+                <span style="color:#0D9488;font-weight:700;">Lapor Koreksi</span>
+              </div>
+            </div>
+          </div>
+          <p class="phone-caption">Coba klik tab, centang langkah, atau tekan tombol <strong>Coba Offline</strong> langsung di layar ponsel mini di atas.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         STRIP 10 DETIK: MASALAH -> SOLUSI -> HASIL
+         ============================================================ -->
+    <div class="container story-band">
+      <div class="story-grid reveal">
+        <article class="story-card">
+          <div class="story-step problem">01 • Realitas Masalah</div>
+          <h3>Pedoman tebal jarang terbaca saat genting</h3>
+          <p>Aturan penting sering tersimpan dalam PDF ratusan halaman, video panjang, atau obrolan WhatsApp yang cepat tenggelam. Di ponsel sederhana dengan sinyal lemah, pengguna akhirnya menebak-nebak.</p>
+        </article>
+        <article class="story-card">
+          <div class="story-step solution">02 • Pendekatan Kami</div>
+          <h3>Ubah manual menjadi alat bantu saku</h3>
+          <p>Kami merangkum substansi sah menjadi bahasa sehari-hari yang lugas, checklist aksi, kartu risiko, dan kalkulator aturan — dirakit dari kotak perkakas modular berbasis browser (PWA).</p>
+        </article>
+        <article class="story-card">
+          <div class="story-step outcome">03 • Hasil yang Dikejar</div>
+          <h3>Dipakai langsung, gratis &amp; mudah dibagikan</h3>
+          <p>Pengguna akhir cukup membuka satu tautan tanpa instalasi berat maupun login. Hemat kuota, bisa jalan offline, jujur pada sumber rujukan, dan teruji sebelum melangkah ke skala formal.</p>
+        </article>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         STANDAR DESAIN TANPA HAMBATAN (ZERO-FRICTION)
+         ============================================================ -->
+    <section class="section" id="standar">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Zero-Friction Design Standard</span>
+          <h2 class="section-title">Dirancang dari Realitas Lapangan, Bukan Asumsi Kantor</h2>
+          <p class="section-desc">
+            Kebutuhan pengguna Indonesia menjadi tolok ukur ketangguhan utama kami — sebuah standar desain berempati yang sama relevannya bagi komunitas berakses terbatas di seluruh dunia.
+          </p>
+        </div>
+
+        <div class="pillars-grid reveal">
+          <article class="pillar-card">
+            <div class="icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            </div>
+            <h3>Pertimbangan Ekonomi</h3>
+            <p>Pengguna tidak boleh terbebani biaya akses ataupun boros kuota data saat mencari informasi penting.</p>
+            <span class="pillar-tag">Gratis &amp; Low-Bandwidth</span>
+          </article>
+
+          <article class="pillar-card">
+            <div class="icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            </div>
+            <h3>Perangkat Sederhana</h3>
+            <p>Tetap gesit di smartphone entry-level, memori hampir penuh, layar kecil, dan jaringan tidak stabil.</p>
+            <span class="pillar-tag">PWA Offline-First</span>
+          </article>
+
+          <article class="pillar-card">
+            <div class="icon-box amber">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+            </div>
+            <h3>Literasi Teknis Beragam</h3>
+            <p>Harus bisa dipahami sejak percobaan pertama tanpa kursus atau langkah registrasi rumit.</p>
+            <span class="pillar-tag">Tanpa Login • 1 Ibu Jari</span>
+          </article>
+
+          <article class="pillar-card">
+            <div class="icon-box green">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            </div>
+            <h3>Literasi Baca Terbatas</h3>
+            <p>Menghindari paragraf padat dan istilah hukum kaku dengan bahasa sehari-hari serta penanda warna jelas.</p>
+            <span class="pillar-tag">Plain Language &amp; Visual</span>
+          </article>
+
+          <article class="pillar-card">
+            <div class="icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            </div>
+            <h3>Anti-Manual Panjang</h3>
+            <p>Orang tidak membaca dari halaman 1 sampai akhir — mereka membuka panduan tepat saat butuh langkah.</p>
+            <span class="pillar-tag">5W+1H • Checklist • Q&amp;A</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PERBANDINGAN INTERAKTIF
+         ============================================================ -->
+    <section class="section section-muted" id="perbandingan">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Perbandingan Karakteristik</span>
+          <h2 class="section-title">Mengapa Pendekatan Panduan Saku Lebih Terpakai?</h2>
+          <p class="section-desc">Pilih salah satu format penyampaian informasi yang umum ditemui di lapangan untuk membandingkan karakteristik aksesnya dengan pendekatan PanduSaku Studio.</p>
+        </div>
+
+        <div class="compare-box reveal">
+          <div class="compare-tabs" role="tablist" aria-label="Pilih format pembanding">
+            <button type="button" class="compare-tab active" data-compare="pdf">PDF Ratusan Halaman</button>
+            <button type="button" class="compare-tab" data-compare="video">Video Tutorial Panjang</button>
+            <button type="button" class="compare-tab" data-compare="wa">Grup WhatsApp</button>
+            <button type="button" class="compare-tab" data-compare="app">Aplikasi Besar</button>
+            <button type="button" class="compare-tab" data-compare="cetak">Buku Saku Cetak</button>
+          </div>
+
+          <div class="compare-grid">
+            <div class="compare-panel old">
+              <div class="compare-panel-head">
+                <h3 id="cmp-old-title">PDF Ratusan Halaman</h3>
+                <span class="mini-badge red">FORMAT UMUM</span>
+              </div>
+              <p id="cmp-old-desc" style="color:var(--text-secondary);font-size:0.93rem;">Berat diunduh, tulisan terlalu kecil di layar ponsel, sulit dicari cepat saat sedang bertugas di lapangan.</p>
+              <div class="meter-list" id="cmp-old-meters"></div>
+            </div>
+
+            <div class="compare-panel new">
+              <div class="compare-panel-head">
+                <h3>PanduSaku Studio</h3>
+                <span class="mini-badge green">PENDEKATAN BARU</span>
+              </div>
+              <p id="cmp-new-desc" style="color:var(--text-secondary);font-size:0.93rem;">Dipecah menjadi kartu pendek, checklist aksi, dan pencarian instan langsung di layar ponsel tanpa perlu memperbesar halaman.</p>
+              <div class="meter-list" id="cmp-new-meters"></div>
+            </div>
+          </div>
+          <p class="compare-footnote">*Indikator bar bersifat ilustrasi perbandingan karakteristik kualitatif (Rendah / Sedang / Tinggi) berdasarkan hambatan penggunaan lapangan, bukan hasil pengukuran statistik laboratorium.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PORTOFOLIO HIDUP (LIVING PROOF OF CONCEPT)
+         ============================================================ -->
+    <section class="section" id="portofolio">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Living Proof of Concept</span>
+          <h2 class="section-title">Bukan Sekadar Ide — Bukti Eksekusi Sudah Berjalan</h2>
+          <p class="section-desc">Dua proyek awal berikut membuktikan bahwa metode panduan saku benar-benar dapat diwujudkan dan dibuka langsung dari ponsel Anda.</p>
+        </div>
+
+        <div class="portfolio-notice reveal">
+          <strong>Catatan Penting Posisi Portofolio:</strong> PanduPMI dan Portal SPKRT 2027 adalah <em>bukti hidup kapabilitas eksekusi</em>, <strong>bukan patokan sektor, bukan cetakan wajib fitur, dan bukan batas ruang gerak PanduSaku Studio.</strong> Setiap program baru berangkat dari kebutuhan nyata penggunanya.
+        </div>
+
+        <div class="portfolio-grid reveal">
+          <article class="project-card">
+            <div class="project-top">
+              <span class="status-chip live"><span class="pulse-dot"></span>Live Showcase • Sepanjang Tahun</span>
+              <span class="status-chip indep">Independen</span>
+            </div>
+            <h3>PanduPMI</h3>
+            <p>Panduan saku independen literasi regulasi dan perlindungan bagi calon Pekerja Migran Indonesia (PMI) beserta keluarganya — <em>bukan layanan resmi pemerintah, KP2MI, maupun BP2MI.</em></p>
+            <ul class="project-points">
+              <li>Menyederhanakan rujukan regulasi berlapis (UU No. 18/2017, PP No. 59/2021, PP No. 10/2020, PP No. 5/2018, PerBP2MI No. 9/2020 tentang Zero Cost, UU No. 21/2007 tentang TPPO).</li>
+              <li>Membuktikan materi hukum sensitif dapat dikemas netral, lugas, dan ringan diakses warga.</li>
+              <li>Dilengkapi checklist bertahap, penanda risiko (red flag), serta informasi kontak darurat rujukan.</li>
+            </ul>
+            <div class="project-limit"><strong>Batas Pemaknaan:</strong> Tidak berarti studio hanya bergerak di isu migrasi atau wajib memakai format 12 tahap.</div>
+            <div class="project-actions">
+              <a href="https://kharizalaf.github.io/pandupmi" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                <span>Buka PanduPMI</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+              <span style="font-family:var(--font-mono);font-size:0.74rem;color:var(--text-muted);">kharizalaf.github.io/pandupmi</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-top">
+              <span class="status-chip live"><span class="pulse-dot"></span>Live Showcase • Musiman</span>
+              <span class="status-chip indep">Bukan Resmi BPS</span>
+            </div>
+            <h3>Portal SPKRT 2027</h3>
+            <p>Alat bantu teknis lapangan independen (<em>bukan produk resmi BPS</em>) untuk Petugas Pendata/Pemeriksa Lapangan (PPL/PML) serta halaman edukasi keluarga responden menjelang pendataan SPKRT mulai 1 Januari 2027.</p>
+            <ul class="project-points">
+              <li>Membuktikan perancangan alat kerja cepat yang tangguh di kondisi sinyal lemah.</li>
+              <li>Menggabungkan pencarian kamus, kalkulator bantu, dan halaman edukasi warga siap kirim WhatsApp.</li>
+              <li>Momentum pengujian nyata di perangkat sederhana dan lingkungan kerja lapangan.</li>
+            </ul>
+            <div class="project-limit"><strong>Batas Pemaknaan:</strong> Tidak berarti program lain harus berupa kamus/kalkulator, musiman, atau terikat kalender survei tertentu.</div>
+            <div class="project-actions">
+              <a href="https://kharizalaf.github.io/kamus-spkrt-3376/portal.html" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                <span>Buka Portal SPKRT</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+              <span class="project-countdown" id="spkrt-countdown">Momentum: 1 Jan 2027</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Ruang Lini Utama -->
+        <div class="engine-banner reveal">
+          <div>
+            <span class="eyebrow eyebrow-dark" style="margin-bottom:12px;">Ruang Pengembangan Utama</span>
+            <h3>Lini Lintas Sektor &amp; Adaptasi Global</h3>
+            <p>Inti usaha PanduSaku Studio berada pada kemampuan <strong>kotak perkakas modular</strong> beradaptasi lintas topik, bahasa, dan konteks masalah nyata — mulai dari layanan publik, kesehatan, riset, komunitas, pendidikan, hingga operasional kerja di Indonesia dan secara global.</p>
+            <div class="engine-tags">
+              <span class="engine-tag">Kesehatan &amp; Gizi</span>
+              <span class="engine-tag">UMKM &amp; Koperasi</span>
+              <span class="engine-tag">Pertanian</span>
+              <span class="engine-tag">Pendidikan &amp; PAUD</span>
+              <span class="engine-tag">Desa &amp; Kebencanaan</span>
+              <span class="engine-tag">SOP &amp; K3</span>
+              <span class="engine-tag">Multibahasa Global</span>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start;justify-content:center;">
+            <div style="font-size:0.86rem;color:#99F6E4;font-weight:600;">Punya pedoman tebal yang mendesak disederhanakan?</div>
+            <a href="#kontak" class="btn btn-primary">Diskusikan Kebutuhan Anda</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         KOTAK PERKAKAS MODULAR + ALUR PRODUKSI 5 LANGKAH
+         ============================================================ -->
+    <section class="section section-dark" id="arsitektur">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow eyebrow-dark">Kapasitas Produksi Modular</span>
+          <h2 class="section-title">Rakit Ulang Modul, Bukan Mulai dari Nol</h2>
+          <p class="section-desc">
+            Untuk memaksimalkan kapasitas produksi sebagai rintisan perseorangan tanpa mengorbankan akurasi maupun keterbacaan, setiap panduan baru dirakit dari kotak perkakas siap pakai. Coba klik tombol modul di bawah ini.
+          </p>
+        </div>
+
+        <div class="toolkit-grid reveal">
+          <div class="module-list" role="group" aria-label="Pilih modul kotak perkakas">
+            <button type="button" class="module-toggle active" data-layer="layer-pwa">
+              <span class="module-switch" aria-hidden="true"></span>
+              <span>
+                <strong>Fondasi PWA &amp; UI Mobile-First</strong>
+                <span>Service worker offline, kontras luar ruang tinggi, tata letak layar kecil, super ringan.</span>
+              </span>
+            </button>
+            <button type="button" class="module-toggle active" data-layer="layer-check">
+              <span class="module-switch" aria-hidden="true"></span>
+              <span>
+                <strong>Modul Checklist Lokal</strong>
+                <span>Progres centang tersimpan langsung di perangkat pengguna (localStorage) tanpa server rumit.</span>
+              </span>
+            </button>
+            <button type="button" class="module-toggle active" data-layer="layer-qa">
+              <span class="module-switch" aria-hidden="true"></span>
+              <span>
+                <strong>Kamus, Pencarian Cepat &amp; Kartu Red Flag</strong>
+                <span>Data terstruktur ringan (JSON/Markdown) agar pembaruan aturan berlangsung cepat.</span>
+              </span>
+            </button>
+            <button type="button" class="module-toggle active" data-layer="layer-calc">
+              <span class="module-switch" aria-hidden="true"></span>
+              <span>
+                <strong>Kalkulator Aturan &amp; Keputusan Cepat</strong>
+                <span>Membantu mengambil langkah tepat tanpa menghafal rumus atau syarat berlapis.</span>
+              </span>
+            </button>
+            <button type="button" class="module-toggle active" data-layer="layer-share">
+              <span class="module-switch" aria-hidden="true"></span>
+              <span>
+                <strong>Modul Distribusi Share-Ready</strong>
+                <span>Halaman ringkas siap sebar lewat satu tautan WhatsApp maupun kode QR cetak.</span>
+              </span>
+            </button>
+          </div>
+
+          <div class="blueprint-stage">
+            <div class="blueprint-head">
+              <span>ARSITEKTUR_MODULAR.SVG</span>
+              <span id="active-module-count">5 / 5 Modul Aktif</span>
+            </div>
+
+            <!-- Cetak Biru Stack SVG Interaktif -->
+            <svg class="blueprint-svg" viewBox="0 0 520 340" role="img" aria-label="Diagram tumpukan arsitektur modular PanduSaku Studio">
+              <!-- Grid halus -->
+              <defs>
+                <pattern id="bpGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+                  <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(148,163,184,0.08)" stroke-width="1"/>
+                </pattern>
+                <linearGradient id="layerTeal" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#0D9488"/>
+                  <stop offset="100%" stop-color="#0F766E"/>
+                </linearGradient>
+              </defs>
+              <rect width="520" height="340" rx="14" fill="url(#bpGrid)"/>
+
+              <!-- Garis penghubung vertikal -->
+              <line x1="260" y1="54" x2="260" y2="288" stroke="#2DD4BF" stroke-width="2" stroke-dasharray="5 5" opacity="0.5"/>
+
+              <!-- Layer 5: Distribusi -->
+              <g class="bp-layer" id="layer-share">
+                <rect x="65" y="22" width="390" height="46" rx="11" fill="#132638" stroke="#38BDF8" stroke-width="1.8"/>
+                <circle cx="94" cy="45" r="10" fill="rgba(56,189,248,0.2)"/>
+                <path d="M90 45l3 3 5-6" stroke="#38BDF8" stroke-width="2" fill="none"/>
+                <text x="116" y="42" fill="#F8FAFC" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Distribusi Share-Ready (WA &amp; QR)</text>
+                <text x="116" y="57" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10">Satu tautan permanen • Tanpa hambatan sebar</text>
+              </g>
+
+              <!-- Layer 4: Kalkulator -->
+              <g class="bp-layer" id="layer-calc">
+                <rect x="52" y="84" width="416" height="46" rx="11" fill="#1F1F2E" stroke="#F59E0B" stroke-width="1.8"/>
+                <circle cx="81" cy="107" r="10" fill="rgba(245,158,11,0.2)"/>
+                <text x="77" y="111" fill="#FCD34D" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">ƒ</text>
+                <text x="103" y="104" fill="#F8FAFC" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Kalkulator Aturan &amp; Alur Keputusan</text>
+                <text x="103" y="119" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10">Ubah rumus panjang → jawaban instan</text>
+              </g>
+
+              <!-- Layer 3: Kamus / Q&A / Red Flag -->
+              <g class="bp-layer" id="layer-qa">
+                <rect x="40" y="146" width="440" height="46" rx="11" fill="#14292A" stroke="#10B981" stroke-width="1.8"/>
+                <circle cx="69" cy="169" r="10" fill="rgba(16,185,129,0.2)"/>
+                <text x="64" y="173" fill="#6EE7B7" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">?</text>
+                <text x="91" y="166" fill="#F8FAFC" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Kamus, Pencarian Cepat &amp; Red Flag</text>
+                <text x="91" y="181" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10">JSON / Markdown ringan • Revisi cepat</text>
+              </g>
+
+              <!-- Layer 2: Checklist Lokal -->
+              <g class="bp-layer" id="layer-check">
+                <rect x="30" y="208" width="460" height="46" rx="11" fill="#112930" stroke="#2DD4BF" stroke-width="1.8"/>
+                <circle cx="59" cy="231" r="10" fill="rgba(45,212,191,0.2)"/>
+                <path d="M55 231l3 3 5-6" stroke="#2DD4BF" stroke-width="2" fill="none"/>
+                <text x="81" y="228" fill="#F8FAFC" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Modul Checklist Lokal (Zero-Server)</text>
+                <text x="81" y="243" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10">localStorage di ponsel • Privasi maksimal</text>
+              </g>
+
+              <!-- Layer 1: Fondasi PWA -->
+              <g class="bp-layer" id="layer-pwa">
+                <rect x="20" y="270" width="480" height="50" rx="12" fill="url(#layerTeal)" stroke="#5EEAD4" stroke-width="2"/>
+                <text x="260" y="293" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="800">FONDASI PWA &amp; UI MOBILE-FIRST</text>
+                <text x="260" y="309" text-anchor="middle" fill="#CCFBF1" font-family="JetBrains Mono, monospace" font-size="10">Service Worker Offline • Layar Kecil • Kontras Luar Ruang</text>
+              </g>
+            </svg>
+
+            <div class="blueprint-caption" id="bp-caption">
+              Konfigurasi lengkap aktif: setiap program baru hanya memilih modul yang benar-benar dibutuhkan oleh masalah pengguna — tanpa fitur mubazir yang membebani ponsel.
+            </div>
+          </div>
+        </div>
+
+        <!-- Alur Produksi 5 Langkah -->
+        <div class="pipeline-wrap reveal">
+          <div style="text-align:center;max-width:680px;margin:0 auto;">
+            <span class="eyebrow eyebrow-dark">Alur Produksi 5 Langkah</span>
+            <h3 style="font-size:clamp(1.45rem,2.4vw,1.95rem);">Dari Dokumen Tebal Menjadi Panduan Siap Pakai</h3>
+          </div>
+
+          <div class="pipeline-steps" role="tablist" aria-label="Tahapan produksi PanduSaku Studio">
+            <div class="pipeline-line" aria-hidden="true"><div class="pipeline-pulse"></div></div>
+            <button type="button" class="pipe-step active" data-step="0">
+              <div class="pipe-num">01</div>
+              <h4>Ekstraksi Sumber</h4>
+              <span>Kumpulkan acuan sah</span>
+            </button>
+            <button type="button" class="pipe-step" data-step="1">
+              <div class="pipe-num">02</div>
+              <h4>Anti-Manual</h4>
+              <span>5W+1H &amp; poin aksi</span>
+            </button>
+            <button type="button" class="pipe-step" data-step="2">
+              <div class="pipe-num">03</div>
+              <h4>Perakitan Modul</h4>
+              <span>Rakit dari toolkit</span>
+            </button>
+            <button type="button" class="pipe-step" data-step="3">
+              <div class="pipe-num">04</div>
+              <h4>Uji &amp; Kebijakan</h4>
+              <span>HP sederhana &amp; etika</span>
+            </button>
+            <button type="button" class="pipe-step" data-step="4">
+              <div class="pipe-num">05</div>
+              <h4>Publikasi Terbuka</h4>
+              <span>Tanggal &amp; koreksi</span>
+            </button>
+          </div>
+
+          <div class="pipe-detail" id="pipe-detail" aria-live="polite">
+            <span class="pipe-detail-badge" id="pipe-badge">TAHAP 01</span>
+            <div>
+              <h4 id="pipe-title">Ekstraksi Sumber Sah &amp; Pedoman Utama</h4>
+              <p id="pipe-desc">Seluruh isi panduan wajib bersandar pada regulasi resmi, pedoman teknis, atau modul rujukan yang sah — memastikan tidak ada tafsir liar sebelum materi disederhanakan.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PETA RUANG PELUANG LINTAS SEKTOR (9 RANAH)
+         ============================================================ -->
+    <section class="section" id="peluang">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Peta Ruang Peluang</span>
+          <h2 class="section-title">9 Ranah di Mana Masalah "Manual Terlalu Panjang" Paling Terasa</h2>
+          <p class="section-desc">Pemetaan kebutuhan nyata lintas sektor — disusun berdasarkan urgensi pengguna lapangan dan keterbatasan perangkat, bukan sekadar tren teknologi.</p>
+        </div>
+
+        <div class="filter-row" role="group" aria-label="Filter ranah sektor">
+          <button type="button" class="filter-btn active" data-filter="all">Semua Ranah (9)</button>
+          <button type="button" class="filter-btn" data-filter="publik">Publik &amp; Sosial</button>
+          <button type="button" class="filter-btn" data-filter="ekonomi">Ekonomi &amp; Kerja</button>
+          <button type="button" class="filter-btn" data-filter="riset">Riset &amp; Global</button>
+        </div>
+
+        <div class="sectors-grid reveal" id="sectors-grid">
+          <article class="sector-card" data-cat="publik">
+            <div class="sector-head">
+              <div class="icon-box green"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+              <h3>Kesehatan Dasar &amp; Gizi</h3>
+            </div>
+            <p class="sector-meta"><strong>Masalah:</strong> Modul tebal sulit diingat kader saat melayani warga; pergantian kader cepat.</p>
+            <p class="sector-meta"><strong>Pengguna:</strong> Kader posyandu, kader gizi, orang tua balita, bidan desa.</p>
+            <p class="sector-meta"><strong>Momentum:</strong> Kegiatan layanan rutin setiap bulan &amp; kolaborasi Puskesmas/TP-PKK/NGO.</p>
+            <div class="verify-chip"><span class="verify-tag">Perlu Verifikasi</span>Catatan awal: 238.666 Posyandu &amp; 1.250.685 kader aktif (sekitar 71,9% belum purwa).</div>
+          </article>
+
+          <article class="sector-card" data-cat="riset">
+            <div class="sector-head">
+              <div class="icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+              <h3>Riset, Survei &amp; Pendataan</h3>
+            </div>
+            <p class="sector-meta"><strong>Masalah:</strong> Pedoman kuesioner ratusan halaman dan koordinasi lapangan tercecer di obrolan grup.</p>
+            <p class="sector-meta"><strong>Pengguna:</strong> Enumerator, PPL/PML, mahasiswa, dan responden.</p>
+            <p class="sector-meta"><strong>Momentum:</strong> Siklus survei kampus, lembaga riset, &amp; pendataan berkala.</p>
+            <div class="verify-chip"><span class="verify-tag">Perlu Verifikasi</span>Catatan awal: SPKRT 2027 mencakup 47.418 petugas di 514 kab/kota mulai 1 Jan 2027.</div>
+          </article>
+
+          <article class="sector-card" data-cat="publik">
+            <div class="sector-head">
+              <div class="icon-box amber"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+              <h3>Perlindungan Pekerja &amp; Migrasi</h3>
+            </div>
+            <p class="sector-meta"><strong>Masalah:</strong> Bahasa hukum rumit; informasi prosedur resmi kalah cepat dari informasi calo.</p>
+            <p class="sector-meta"><strong>Pengguna:</strong> Calon pekerja migran, pekerja informal/buruh, dan keluarga.</p>
+            <p class="sector-meta"><strong>Momentum:</strong> Kebutuhan perlindungan yang relevan sepanjang tahun.</p>
+            <div class="verify-chip"><span class="verify-tag">Perlu Verifikasi</span>Catatan awal: penempatan 542.321 PMI (2025–2026) perlu dicocokkan ulang ke KP2MI.</div>
+          </article>
+
+          <article class="sector-card" data-cat="ekonomi">
+            <div class="sector-head">
+              <div class="icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+              <h3>UMKM &amp; Koperasi</h3>
+            </div>
+            <p class="sector-meta"><strong>Masalah:</strong> Kekhawatiran birokrasi izin (NIB/halal/PIRT); materi pelatihan cepat terlupakan.</p>
+            <p class="sector-meta"><strong>Pengguna:</strong> Pedagang mikro, pengrajin, anggota koperasi.</p>
+            <p class="sector-meta"><strong>Mitra Potensial:</strong> Dinas Koperasi/UMKM, PLUT, koperasi, komunitas wirausaha.</p>
+            <div class="verify-chip">Momentum: siklus pelatihan rutin, pra-Ramadan, dan tenggat sertifikasi.</div>
+          </article>
+
+          <article class="sector-card" data-cat="ekonomi">
+            <div class="sector-head">
+              <div class="icon-box green"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 22V12"/><path d="M12 12C12 6 7 3 2 3c0 5 3 9 10 9z"/><path d="M12 12c0-6 5-9 10-9 0 5-3 9-10 9z"/></svg></div>
+              <h3>Pertanian &amp; Penyuluhan</h3>
+            </div>
+            <p class="sector-meta"><strong>Masalah:</strong> Rasio penyuluh terbatas, sinyal kebun lemah, informasi bias penjual produk.</p>
+            <p class="sector-meta"><strong>Pengguna:</strong> Petani kecil, gapoktan, penyuluh lapangan.</p>
+            <p class="sector-meta"><strong>Mitra Potensial:</strong> BPP/Dinas Pertanian, koperasi agribisnis, NGO pangan.</p>
+            <div class="verify-chip">Momentum: pra-musim tanam serta penanganan hama &amp; pascapanen.</div>
+          </article>
+
+          <article class="sector-card" data-cat="publik">
+            <div class="sector-head">
+              <div class="icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+              <h3>Pendidikan, PAUD &amp; Keluarga</h3>
+            </div>
+            <p class="sector-meta"><strong>Masalah:</strong> Modul pengajaran panjang sulit langsung diterapkan di kelas maupun rumah.</p>
+            <p class="sector-meta"><strong>Pengguna:</strong> Guru, kader PAUD, dan orang tua murid.</p>
+            <p class="sector-meta"><strong>Mitra Potensial:</strong> Yayasan pendidikan, forum KKG/HIMPAUDI, NGO literasi.</p>
+            <div class="verify-chip">Momentum: awal tahun ajaran dan momen pembinaan berkala.</div>
+          </article>
+
+          <article class="sector-card" data-cat="publik">
+            <div class="sector-head">
+              <div class="icon-box amber"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+              <h3>Tata Kelola Desa &amp; Kebencanaan</h3>
+            </div>
+            <p class="sector-meta"><strong>Masalah:</strong> Pertanyaan administrasi berulang; saat darurat jaringan komunikasi kerap terputus.</p>
+            <p class="sector-meta"><strong>Pengguna:</strong> Perangkat desa, relawan, dan warga wilayah rawan.</p>
+            <p class="sector-meta"><strong>Mitra Potensial:</strong> Pemerintah desa, Dinas PMD, BPBD, organisasi kemanusiaan.</p>
+            <div class="verify-chip">Nilai offline-first sangat tinggi saat musim hujan &amp; situasi darurat.</div>
+          </article>
+
+          <article class="sector-card" data-cat="ekonomi">
+            <div class="sector-head">
+              <div class="icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
+              <h3>SOP &amp; K3 Kerja Lapangan</h3>
+            </div>
+            <p class="sector-meta"><strong>Masalah:</strong> Pergantian pekerja cepat; SOP kertas jarang dibaca oleh kru operasional.</p>
+            <p class="sector-meta"><strong>Pengguna:</strong> Kurir, teknisi, staf gerai, agen lapangan, pekerja pabrik.</p>
+            <p class="sector-meta"><strong>Mitra Potensial:</strong> Unit operasional, K3, dan SDM organisasi maupun perusahaan.</p>
+            <div class="verify-chip">Momentum: rekrutmen baru, pembaruan standar kerja, dan audit mutu.</div>
+          </article>
+
+          <article class="sector-card" data-cat="riset">
+            <div class="sector-head">
+              <div class="icon-box green"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+              <h3>Adaptasi Global (Multibahasa)</h3>
+            </div>
+            <p class="sector-meta"><strong>Masalah:</strong> Komunitas pekerja, migran, &amp; akar rumput di negara lain menghadapi hambatan manual dan perangkat serupa.</p>
+            <p class="sector-meta"><strong>Pengguna:</strong> Warga lokal, pekerja lintas negara, relawan komunitas global.</p>
+            <p class="sector-meta"><strong>Mitra Potensial:</strong> NGO internasional, lembaga pendidikan, komunitas diaspora.</p>
+            <div class="verify-chip">Fleksibel lintas negara berkat arsitektur web ringan berbasis data teks modular.</div>
+          </article>
+        </div>
+
+        <p class="sectors-note">
+          *Catatan Verifikasi Data: Angka skala populasi bertanda <strong>Perlu Verifikasi</strong> berasal dari catatan awal konsep dan wajib dicocokkan ulang dengan rilis resmi instansi terkait (Kemenkes, BPS, KP2MI/BP2MI, serta JDIH) sebelum dikutip pada publikasi formal.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         KERANGKA NETRALITAS, KEPATUHAN & KEBERLANJUTAN NON-MONETER
+         ============================================================ -->
+    <section class="section section-muted" id="tatakelola">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Tata Kelola Dua Lapisan</span>
+          <h2 class="section-title">Netral, Jujur pada Identitas, dan Aman bagi Pengguna</h2>
+          <p class="section-desc">Batas netralitas dijaga secara adaptif mengikuti ketentuan dan kebijakan yang berlaku di masing-masing ranah — agar profesional dan aman bagi semua pihak.</p>
+        </div>
+
+        <div class="gov-grid reveal">
+          <div class="gov-panel">
+            <h3>
+              <span class="icon-box" style="width:36px;height:36px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              Lapisan 1 — Prinsip Dasar Tetap
+            </h3>
+            <div class="principle-item">
+              <span class="principle-num">1</span>
+              <div>
+                <strong>Kejujuran Identitas</strong>
+                <p>Tidak pernah mengaku resmi jika bukan resmi, serta tidak memakai logo, kop, atau penamaan instansi tanpa izin tertulis.</p>
+              </div>
+            </div>
+            <div class="principle-item">
+              <span class="principle-num">2</span>
+              <div>
+                <strong>Perlindungan &amp; Privasi Pengguna</strong>
+                <p>Mengutamakan tanpa penyimpanan data pribadi di server (progres tersimpan lokal di perangkat), selaras prinsip minimisasi data.</p>
+              </div>
+            </div>
+            <div class="principle-item">
+              <span class="principle-num">3</span>
+              <div>
+                <strong>Akurasi Terbuka</strong>
+                <p>Setiap panduan mencantumkan rujukan sumber, tanggal pembaruan/verifikasi terakhir, dan saluran koreksi cepat.</p>
+              </div>
+            </div>
+            <div class="principle-item">
+              <span class="principle-num">4</span>
+              <div>
+                <strong>Bebas Manipulasi</strong>
+                <p>Tidak menyisipkan paywall pada informasi keselamatan dasar dan tidak memasang jaringan iklan otomatis yang merugikan pengguna.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="gov-panel">
+            <h3>
+              <span class="icon-box amber" style="width:36px;height:36px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 12l2 2 4-4"/></svg></span>
+              Lapisan 2 — Batas Kontekstual
+            </h3>
+            <div class="context-tabs" role="tablist" aria-label="Pilih konteks proyek">
+              <button type="button" class="context-tab active" data-ctx="independen">Independen Publik</button>
+              <button type="button" class="context-tab" data-ctx="kolaborasi">Kolaborasi Mitra</button>
+              <button type="button" class="context-tab" data-ctx="global">Lintas Yurisdiksi</button>
+            </div>
+            <div class="context-body" id="context-body">
+              <strong>Inisiatif Independen Publik (contoh: PanduPMI &amp; Portal SPKRT 2027)</strong>
+              Mencantumkan disclaimer independensi yang jelas sejak layar pertama; menjaga jarak profesional dari konflik kepentingan; mematuhi ketentuan keterbukaan/kerahasiaan dokumen publik dan etika kerja instansi terkait.
+            </div>
+
+            <div style="margin-top:22px;padding:16px;background:var(--brand-soft);border:1px solid var(--brand-soft-border);border-radius:12px;">
+              <div style="font-size:0.78rem;font-family:var(--font-mono);font-weight:700;color:var(--brand);margin-bottom:4px;">KOMITMEN NON-FINANSIAL FASE AWAL</div>
+              <p style="font-size:0.87rem;color:var(--text-secondary);">Halaman ini sengaja berfokus pada kematangan konsep dan pembuktian manfaat nyata di lapangan — tanpa menjanjikan proyeksi transaksi sebelum hasil uji terbukti.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="sustain-strip reveal">
+          <div class="sustain-item">
+            <h4>01 • Pengguna Akhir Tetap Gratis</h4>
+            <p>Panduan dasar selalu terbuka tanpa hambatan pembayaran agar distribusi organik dan kepercayaan publik terjaga optimal.</p>
+          </div>
+          <div class="sustain-item">
+            <h4>02 • Nilai bagi Ekosistem Luas</h4>
+            <p>Instansi, kampus, komunitas, NGO, maupun organisasi kerja merasakan manfaat efisiensi informasi saat kegunaan produk terbukti.</p>
+          </div>
+          <div class="sustain-item">
+            <h4>03 • Dukungan Selektif Setelah Bukti</h4>
+            <p>Mekanisme keberlanjutan — seperti program dampak, kustomisasi, atau kemitraan formal — dirancang selektif pasca fase pembuktian.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         FOKUS AWAL: PEMBUKTIAN KEGUNAAN & PETA JALAN 3 FASE
+         ============================================================ -->
+    <section class="section" id="petajalan">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Proof of Usefulness &amp; Roadmap</span>
+          <h2 class="section-title">Diukur dari Kegunaan Nyata, Menuju Entitas Formal</h2>
+          <p class="section-desc">Sebelum melangkah ke formalisasi dan skala penuh, keberhasilan tahap awal diukur melalui lima indikator lapangan yang nyata.</p>
+        </div>
+
+        <div class="metrics-grid reveal">
+          <article class="metric-card">
+            <div class="metric-ring"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></div>
+            <h4>Kinerja Perangkat</h4>
+            <p>Ringan di sinyal lemah, gesit di ponsel entry-level, dan tetap terbuka saat offline.</p>
+          </article>
+          <article class="metric-card">
+            <div class="metric-ring"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
+            <h4>Keterpahaman</h4>
+            <p>Persentase checklist selesai &amp; pemahaman tanpa harus membaca paragraf panjang.</p>
+          </article>
+          <article class="metric-card">
+            <div class="metric-ring"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg></div>
+            <h4>Daya Bantu</h4>
+            <p>Umpan balik satu ketuk ("Membantu / Perlu Diperbaiki") serta testimoni nyata.</p>
+          </article>
+          <article class="metric-card">
+            <div class="metric-ring"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></div>
+            <h4>Sebaran Organik</h4>
+            <p>Frekuensi bagikan via WhatsApp, pemakaian berulang, &amp; jumlah komunitas pengguna.</p>
+          </article>
+          <article class="metric-card">
+            <div class="metric-ring"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></div>
+            <h4>Kecepatan Revisi</h4>
+            <p>Laporan koreksi cepat tertangkap dan diperbarui dengan tanggal verifikasi baru.</p>
+          </article>
+        </div>
+
+        <div class="roadmap-grid reveal">
+          <article class="phase-card current">
+            <span class="phase-badge">Fase 1 • Saat Ini</span>
+            <h3>Pembuktian Kegunaan</h3>
+            <ul>
+              <li>Pantau &amp; uji langsung pemakaian <strong>PanduPMI</strong> dan <strong>Portal SPKRT 2027</strong> (termasuk momentum pendataan mulai 1 Januari 2027).</li>
+              <li>Sempurnakan bahasa, kontras luar ruang, alur anti-manual, &amp; kestabilan offline dari masukan pengguna asli.</li>
+              <li>Matangkan kotak perkakas modular &amp; uji minimal satu prototipe lintas sektor tambahan.</li>
+            </ul>
+          </article>
+
+          <article class="phase-card">
+            <span class="phase-badge">Fase 2 • Berikutnya</span>
+            <h3>Replikasi &amp; Validasi Ekosistem</h3>
+            <ul>
+              <li>Terbitkan studi kasus objektif berdasarkan bukti lapangan yang terkumpul.</li>
+              <li>Gandeng praktisi/peninjau ahli (penyuluh, tenaga kesehatan, peneliti, praktisi hukum, relawan) untuk validasi substansi tiap sektor.</li>
+              <li>Uji adaptasi lintas konteks di luar Indonesia bagi komunitas dengan tantangan literasi &amp; perangkat serupa.</li>
+            </ul>
+          </article>
+
+          <article class="phase-card">
+            <span class="phase-badge">Fase 3 • Jangka Panjang</span>
+            <h3>Formalisasi Kelembagaan</h3>
+            <ul>
+              <li>Tingkatkan status dari rintisan perseorangan menjadi entitas formal sesuai bentuk hukum yang paling tepat (badan usaha atau lembaga perkumpulan/nirlaba).</li>
+              <li>Susun SOP tata kelola resmi, kebijakan netralitas &amp; kepatuhan, serta manajemen pembaruan konten berkala.</li>
+              <li>Kembangkan kolaborasi lintas tim secara berkelanjutan.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         UNDANGAN KOLABORASI & KONTAK WHATSAPP INTERAKTIF
+         ============================================================ -->
+    <section class="section section-dark" id="kontak">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow eyebrow-dark">Terbuka untuk Kolaborasi</span>
+          <h2 class="section-title">Mari Uji, Validasi, atau Sederhanakan Pedoman Bersama</h2>
+          <p class="section-desc">Hubungi kami langsung tanpa formulir rumit. Pesan Anda dirangkai di browser dan langsung terkirim ke WhatsApp resmi PanduSaku Studio.</p>
+        </div>
+
+        <div class="contact-grid reveal">
+          <div class="contact-info-card">
+            <h3>Cara Mudah Berkontribusi</h3>
+            <p>Saat ini PanduSaku Studio berada pada tahap rintisan perseorangan yang fokus membuktikan manfaat di lapangan. Kami menyambut tiga bentuk percakapan awal:</p>
+
+            <div class="collab-list">
+              <div class="collab-item">
+                <div class="icon-box" style="width:36px;height:36px;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg></div>
+                <div>
+                  <strong>Uji Kegunaan Lapangan</strong>
+                  <span>Coba proyek aktif di ponsel Anda &amp; kirim masukan jujur soal kemudahan baca atau kendala sinyal.</span>
+                </div>
+              </div>
+              <div class="collab-item">
+                <div class="icon-box green" style="width:36px;height:36px;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+                <div>
+                  <strong>Validasi Akurasi Substansi</strong>
+                  <span>Bantu meninjau materi agar selalu tepat sesuai ketentuan dan kebijakan sektoral terbaru.</span>
+                </div>
+              </div>
+              <div class="collab-item">
+                <div class="icon-box amber" style="width:36px;height:36px;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+                <div>
+                  <strong>Identifikasi Pedoman Tebal Baru</strong>
+                  <span>Tunjukkan aturan, SOP, atau modul pelatihan yang paling mendesak diubah menjadi panduan saku.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="phone-direct-box">
+              <div style="font-size:0.78rem;color:#99F6E4;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:0.06em;">Kontak Person Resmi (WhatsApp &amp; Telepon)</div>
+              <div class="phone-number">+62 857-8209-4144</div>
+              <div class="phone-btn-row">
+                <a href="https://wa.me/6285782094144" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">Buka WhatsApp</a>
+                <a href="tel:+6285782094144" class="btn btn-ghost-dark btn-sm">Telepon</a>
+                <button type="button" class="btn btn-ghost-dark btn-sm" id="copy-phone">Salin Nomor</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="composer-card">
+            <h3>Rangkai Pesan WhatsApp Cepat</h3>
+            <p class="composer-sub">Pilih tujuan Anda agar obrolan langsung fokus sejak pesan pertama.</p>
+
+            <div class="form-group">
+              <label>Tujuan Kolaborasi</label>
+              <div class="role-pills" id="role-pills">
+                <button type="button" class="role-pill active" data-role="Menguji kegunaan panduan di lapangan">Uji Kegunaan</button>
+                <button type="button" class="role-pill" data-role="Memvalidasi akurasi substansi/regulasi">Validasi Materi</button>
+                <button type="button" class="role-pill" data-role="Mengusulkan pedoman tebal untuk diubah jadi panduan saku">Usul Pedoman Baru</button>
+                <button type="button" class="role-pill" data-role="Berdiskusi kemitraan atau informasi umum">Diskusi Umum</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="inp-name">Nama / Komunitas / Lembaga (Opsional)</label>
+              <input type="text" id="inp-name" class="form-control" placeholder="Contoh: Rini — Kader Posyandu / LPPM" />
+            </div>
+
+            <div class="form-group">
+              <label for="inp-sector">Ranah / Sektor Terkait</label>
+              <select id="inp-sector" class="form-control">
+                <option value="Lintas Sektor / Umum">Lintas Sektor / Umum</option>
+                <option value="Kesehatan Dasar & Gizi">Kesehatan Dasar &amp; Gizi</option>
+                <option value="Riset, Survei & Pendataan">Riset, Survei &amp; Pendataan</option>
+                <option value="Perlindungan Pekerja & Migrasi">Perlindungan Pekerja &amp; Migrasi</option>
+                <option value="UMKM & Koperasi">UMKM &amp; Koperasi</option>
+                <option value="Pertanian & Penyuluhan">Pertanian &amp; Penyuluhan</option>
+                <option value="Pendidikan, PAUD & Keluarga">Pendidikan, PAUD &amp; Keluarga</option>
+                <option value="Tata Kelola Desa & Kebencanaan">Tata Kelola Desa &amp; Kebencanaan</option>
+                <option value="SOP & K3 Kerja Lapangan">SOP &amp; K3 Kerja Lapangan</option>
+                <option value="Adaptasi Global (Multibahasa)">Adaptasi Global (Multibahasa)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="inp-note">Catatan Singkat (Opsional)</label>
+              <textarea id="inp-note" rows="2" class="form-control" placeholder="Tuliskan singkat kebutuhan atau tautan pedoman yang ingin dibahas..."></textarea>
+            </div>
+
+            <div class="wa-preview" id="wa-preview" aria-live="polite"></div>
+
+            <a href="https://wa.me/6285782094144" id="wa-send-btn" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" style="width:100%;">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              <span>Kirim Pesan via WhatsApp</span>
+            </a>
+
+            <div class="wa-privacy-note">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              Tidak ada data yang disimpan di server kami — pesan hanya dirakit lokal di perangkat Anda.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         FAQ RINGKAS
+         ============================================================ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Pertanyaan Umum</span>
+          <h2 class="section-title">Hal yang Paling Sering Ditanyakan</h2>
+        </div>
+
+        <div class="faq-list reveal">
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Apakah PanduSaku Studio merupakan aplikasi resmi pemerintah atau BPS?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">Bukan. PanduSaku Studio adalah inisiatif rintisan perseorangan yang bersifat independen. Kedua proyek awal kami (PanduPMI dan Portal SPKRT 2027) secara tegas menampilkan penanda independensi agar tidak menyesatkan pengguna seolah keluaran resmi instansi pemerintah maupun BPS.</div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Apakah pengguna akhir harus membayar atau mengunduh dari toko aplikasi?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">Tidak. Panduan dasar dirancang 100% gratis untuk pengguna akhir dan berjalan langsung di browser ponsel (Progressive Web App) tanpa wajib instalasi dari Play Store/App Store, tanpa registrasi/login, dan tetap bisa dibuka secara offline setelah kunjungan pertama.</div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Apakah usaha ini hanya berfokus pada pekerja migran dan survei saja?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">Tidak. PanduPMI dan Portal SPKRT 2027 hanyalah dua bukti hidup awal (living proof of concept). Ruang pengembangan utama PanduSaku Studio terbuka luas lintas sektor — kesehatan dasar/gizi, UMKM, pertanian, pendidikan/PAUD, desa/kebencanaan, SOP/K3 lapangan, hingga adaptasi multibahasa global.</div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Bagaimana data pribadi pengguna dijaga?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">Kami menerapkan prinsip minimisasi data: progres checklist dan interaksi disimpan langsung secara lokal di perangkat pengguna (localStorage), bukan dikirim atau dijual ke pihak mana pun. Bahkan perangkai pesan WhatsApp di halaman ini berjalan sepenuhnya di browser Anda tanpa backend server.</div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Kapan model dukungan formal atau kemitraan dibuka?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">Saat ini fokus utama adalah pembuktian kegunaan di lapangan (Fase 1). Mekanisme dukungan keberlanjutan maupun pembentukan entitas formal akan dijalankan secara terukur setelah bukti kegunaan dan validasi ekosistem terbangun dengan kuat — sambil tetap mempertahankan akses gratis bagi pengguna akhir.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="#beranda" class="brand" style="margin-bottom:14px;">
+            <svg width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <rect width="36" height="36" rx="10" fill="#0D9488"/>
+              <path d="M11 10.5C11 9.67 11.67 9 12.5 9H21C23.76 9 26 11.24 26 14C26 16.76 23.76 19 21 19H15V26.5C15 27.33 14.33 28 13.5 28H12.5C11.67 28 11 27.33 11 26.5V10.5Z" fill="#FFFFFF"/>
+              <path d="M15 13H20.6C21.37 13 22 13.63 22 14.4C22 15.17 21.37 15.8 20.6 15.8H15V13Z" fill="#0D9488"/>
+              <circle cx="24" cy="24.5" r="3.5" fill="#FCD34D"/>
+            </svg>
+            <span>PanduSaku Studio</span>
+          </a>
+          <p style="font-size:0.86rem;line-height:1.65;max-width:340px;">
+            Inisiatif rintisan perseorangan (remote-first global, prioritas awal Indonesia) yang menerjemahkan pedoman tebal menjadi web app panduan saku ringan, offline-first, dan gratis bagi pengguna akhir.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigasi</h4>
+          <ul>
+            <li><a href="#standar">Standar Desain</a></li>
+            <li><a href="#perbandingan">Perbandingan Format</a></li>
+            <li><a href="#arsitektur">Alur &amp; Kotak Perkakas</a></li>
+            <li><a href="#peluang">9 Ruang Peluang</a></li>
+            <li><a href="#tatakelola">Tata Kelola &amp; Etika</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Bukti Hidup Awal</h4>
+          <ul>
+            <li><a href="https://kharizalaf.github.io/pandupmi" target="_blank" rel="noopener noreferrer">PanduPMI ↗</a></li>
+            <li><a href="https://kharizalaf.github.io/kamus-spkrt-3376/portal.html" target="_blank" rel="noopener noreferrer">Portal SPKRT 2027 ↗</a></li>
+            <li><a href="#petajalan">Peta Jalan 3 Fase</a></li>
+            <li><a href="#faq">Pertanyaan Umum</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Kontak Person</h4>
+          <ul>
+            <li><a href="https://wa.me/6285782094144" target="_blank" rel="noopener noreferrer">WhatsApp: +62 857-8209-4144</a></li>
+            <li><a href="tel:+6285782094144">Telepon: +62 857-8209-4144</a></li>
+            <li style="font-size:0.8rem;color:#64748B;">Versi Konsep: v2.1 (27 Des 2026)</li>
+            <li style="font-size:0.8rem;color:#64748B;">Status: Rintisan Perseorangan</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 PanduSaku Studio (nama konsep kerja). Seluruh proyek contoh awal bersifat independen.</span>
+        <span>Dibangun ringan tanpa pelacak invasif • HTML5 Mandiri</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Action Buttons -->
+  <button type="button" class="back-top" id="back-top" aria-label="Kembali ke atas">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M18 15l-6-6-6 6"/></svg>
+  </button>
+
+  <a href="https://wa.me/6285782094144?text=Halo%20PanduSaku%20Studio%2C%20saya%20menghubungi%20dari%20landing%20page." target="_blank" rel="noopener noreferrer" class="floating-wa" aria-label="Chat WhatsApp PanduSaku Studio">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    <span>WhatsApp</span>
+  </a>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ============================================================
+       JAVASCRIPT MURNI (ZERO DEPENDENCY, RINGAN, 60 FPS)
+       ============================================================ -->
+  <script>
+    (() => {
+      "use strict";
+
+      const WA_NUMBER = "6285782094144";
+      const DISPLAY_PHONE = "+62 857-8209-4144";
+      const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      /* ---- Toast Helper ---- */
+      const toastEl = document.getElementById("toast");
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+      }
+
+      /* ---- Theme Switcher: Terang -> Luar Ruang -> Gelap ---- */
+      const themes = [
+        { id: "light", label: "Terang" },
+        { id: "outdoor", label: "Luar Ruang" },
+        { id: "dark", label: "Gelap" }
+      ];
+      let themeIdx = 0;
+      const savedTheme = localStorage.getItem("pandusaku_theme");
+      if (savedTheme) {
+        const found = themes.findIndex(t => t.id === savedTheme);
+        if (found >= 0) themeIdx = found;
+      }
+      const themeLabel = document.getElementById("theme-label");
+      function applyTheme() {
+        const current = themes[themeIdx];
+        document.documentElement.setAttribute("data-theme", current.id);
+        themeLabel.textContent = current.label;
+        try { localStorage.setItem("pandusaku_theme", current.id); } catch (_) {}
+      }
+      applyTheme();
+      document.getElementById("theme-toggle").addEventListener("click", () => {
+        themeIdx = (themeIdx + 1) % themes.length;
+        applyTheme();
+        showToast("Mode tampilan: " + themes[themeIdx].label);
+      });
+
+      /* ---- Navbar, Scroll Progress & Back to Top ---- */
+      const navbar = document.getElementById("navbar");
+      const progressBar = document.getElementById("scroll-progress");
+      const backTop = document.getElementById("back-top");
+      function onScroll() {
+        const y = window.scrollY;
+        navbar.classList.toggle("scrolled", y > 24);
+        backTop.classList.toggle("visible", y > 520);
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, (y / docHeight) * 100) : 0;
+        progressBar.style.width = pct.toFixed(1) + "%";
+      }
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+      backTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+      /* ---- Mobile Menu ---- */
+      const mobileBtn = document.getElementById("mobile-menu-btn");
+      const mobileDrawer = document.getElementById("mobile-drawer");
+      mobileBtn.addEventListener("click", () => {
+        const open = mobileDrawer.classList.toggle("open");
+        mobileBtn.setAttribute("aria-expanded", String(open));
+      });
+      mobileDrawer.querySelectorAll("a").forEach(a => {
+        a.addEventListener("click", () => {
+          mobileDrawer.classList.remove("open");
+          mobileBtn.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      /* ---- Hero HTML5 Canvas: Jaringan Transformasi "Chaos → Clarity" ---- */
+      const canvas = document.getElementById("hero-canvas");
+      const ctx = canvas.getContext("2d");
+      let width = 0, height = 0, dpr = 1;
+      let particles = [];
+      let rafId = null;
+      const pointer = { x: -9999, y: -9999, active: false };
+
+      function initCanvas() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        width = rect.width;
+        height = rect.height;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const count = Math.min(68, Math.max(28, Math.floor((width * height) / 17000)));
+        particles = Array.from({ length: count }, (_, i) => {
+          const isSignal = i % 5 === 0;
+          return {
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.42 + 0.14,
+            vy: (Math.random() - 0.5) * 0.36,
+            r: isSignal ? 2.6 + Math.random() * 1.4 : 1.4 + Math.random() * 1.5,
+            color: isSignal ? "#FCD34D" : (i % 2 === 0 ? "#2DD4BF" : "#38BDF8"),
+            alpha: isSignal ? 0.85 : 0.45 + Math.random() * 0.35
+          };
+        });
+      }
+
+      function drawFrame() {
+        ctx.clearRect(0, 0, width, height);
+
+        // Gelombang grid perspektif halus
+        const linkDist = width < 640 ? 95 : 138;
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          if (!prefersReduced) {
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.x > width + 18) p.x = -18;
+            if (p.x < -18) p.x = width + 18;
+            if (p.y > height + 18) p.y = -18;
+            if (p.y < -18) p.y = height + 18;
+
+            if (pointer.active) {
+              const dx = p.x - pointer.x;
+              const dy = p.y - pointer.y;
+              const dist = Math.hypot(dx, dy);
+              if (dist < 130 && dist > 1) {
+                p.x += (dx / dist) * 0.85;
+                p.y += (dy / dist) * 0.85;
+              }
+            }
+          }
+
+          // Garis koneksi antar simpul
+          for (let j = i + 1; j < particles.length; j++) {
+            const q = particles[j];
+            const dx = p.x - q.x;
+            const dy = p.y - q.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < linkDist) {
+              const op = (1 - dist / linkDist) * 0.24;
+              ctx.strokeStyle = `rgba(45, 212, 191, ${op.toFixed(3)})`;
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(q.x, q.y);
+              ctx.stroke();
+            }
+          }
+
+          // Gambar titik simpul
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.globalAlpha = p.alpha;
+          ctx.fill();
+          ctx.globalAlpha = 1;
+        }
+
+        if (!prefersReduced) {
+          rafId = requestAnimationFrame(drawFrame);
+        }
+      }
+
+      const heroEl = document.getElementById("beranda");
+      heroEl.addEventListener("pointermove", (e) => {
+        const rect = heroEl.getBoundingClientRect();
+        pointer.x = e.clientX - rect.left;
+        pointer.y = e.clientY - rect.top;
+        pointer.active = true;
+      }, { passive: true });
+      heroEl.addEventListener("pointerleave", () => { pointer.active = false; });
+
+      window.addEventListener("resize", () => {
+        clearTimeout(window.__psResize);
+        window.__psResize = setTimeout(initCanvas, 150);
+      });
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden && rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        } else if (!document.hidden && !prefersReduced && !rafId) {
+          rafId = requestAnimationFrame(drawFrame);
+        }
+      });
+      initCanvas();
+      drawFrame();
+
+      /* ---- Demo Ponsel Interaktif ---- */
+      const simClock = document.getElementById("sim-clock");
+      function updateSimClock() {
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, "0");
+        const mm = String(now.getMinutes()).padStart(2, "0");
+        simClock.textContent = hh + ":" + mm;
+      }
+      updateSimClock();
+      setInterval(updateSimClock, 30000);
+
+      const phoneScreen = document.getElementById("phone-screen");
+      const toggleOffline = document.getElementById("toggle-offline");
+      const offlineLabel = document.getElementById("offline-label");
+      const simSignal = document.getElementById("sim-signal");
+      let isOffline = false;
+      toggleOffline.addEventListener("click", () => {
+        isOffline = !isOffline;
+        phoneScreen.classList.toggle("offline-sim", isOffline);
+        toggleOffline.classList.toggle("is-offline", isOffline);
+        offlineLabel.textContent = isOffline ? "Offline • Aktifkan" : "Coba Offline";
+        simSignal.textContent = isOffline ? "PWA • OFFLINE" : "PWA • 4G";
+      });
+
+      const phoneTabs = document.querySelectorAll(".phone-tab");
+      const demoPanels = {
+        checklist: document.getElementById("demo-checklist"),
+        redflag: document.getElementById("demo-redflag"),
+        qa: document.getElementById("demo-qa")
+      };
+      phoneTabs.forEach(tab => {
+        tab.addEventListener("click", () => {
+          phoneTabs.forEach(t => {
+            t.classList.remove("active");
+            t.setAttribute("aria-selected", "false");
+          });
+          tab.classList.add("active");
+          tab.setAttribute("aria-selected", "true");
+          const key = tab.dataset.demo;
+          Object.entries(demoPanels).forEach(([k, el]) => {
+            el.hidden = k !== key;
+          });
+        });
+      });
+
+      const checkCards = document.querySelectorAll(".check-card");
+      const checkCount = document.getElementById("check-count");
+      const checkBar = document.getElementById("check-bar");
+      function updateChecklist() {
+        const done = Array.from(checkCards).filter(c => c.classList.contains("done")).length;
+        checkCount.textContent = done + " / " + checkCards.length + " selesai";
+        checkBar.style.width = ((done / checkCards.length) * 100) + "%";
+      }
+      checkCards.forEach(card => {
+        card.addEventListener("click", () => {
+          const done = card.classList.toggle("done");
+          card.querySelector(".check-box").textContent = done ? "✓" : "";
+          updateChecklist();
+        });
+      });
+
+      /* ---- Scroll Reveal Observer ---- */
+      const revealEls = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window && !prefersReduced) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("in");
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        revealEls.forEach(el => io.observe(el));
+      } else {
+        revealEls.forEach(el => el.classList.add("in"));
+      }
+
+      /* ---- Perbandingan Interaktif ---- */
+      const compareData = {
+        pdf: {
+          oldTitle: "PDF Ratusan Halaman",
+          oldDesc: "Berat diunduh, tulisan terlalu kecil di layar ponsel, sulit dicari cepat saat sedang bertugas di lapangan.",
+          newDesc: "Dipecah menjadi kartu pendek, checklist aksi, dan pencarian instan langsung di layar ponsel tanpa perlu memperbesar halaman.",
+          old: [
+            { label: "Hemat Kuota & Ringan", val: 25, text: "Rendah", cls: "low" },
+            { label: "Mudah Dicari di Ponsel", val: 28, text: "Rendah", cls: "low" },
+            { label: "Akses Tanpa Sinyal", val: 58, text: "Sedang (wajib unduh dulu)", cls: "mid" },
+            { label: "Kecepatan Pembaruan", val: 32, text: "Rendah", cls: "low" }
+          ]
+        },
+        video: {
+          oldTitle: "Video Tutorial Panjang",
+          oldDesc: "Boros kuota, membutuhkan sinyal stabil, dan sulit melompat tepat ke satu langkah spesifik yang sedang dicari.",
+          newDesc: "Panduan just-in-time berbasis teks ringkas dan visual — hemat kuota serta dapat dibuka ulang secara offline.",
+          old: [
+            { label: "Hemat Kuota & Ringan", val: 16, text: "Rendah", cls: "low" },
+            { label: "Mudah Dicari di Ponsel", val: 22, text: "Rendah", cls: "low" },
+            { label: "Akses Tanpa Sinyal", val: 18, text: "Rendah", cls: "low" },
+            { label: "Kecepatan Pembaruan", val: 25, text: "Rendah", cls: "low" }
+          ]
+        },
+        wa: {
+          oldTitle: "Grup WhatsApp / Obrolan",
+          oldDesc: "Informasi penting cepat tertimbun pesan baru, versi aturan lama bercampur versi baru, dan rawan salah tafsir.",
+          newDesc: "Satu tautan rujukan terstruktur dengan penanda tanggal pembaruan terbuka dan tombol lapor koreksi.",
+          old: [
+            { label: "Hemat Kuota & Ringan", val: 68, text: "Sedang", cls: "mid" },
+            { label: "Mudah Dicari di Ponsel", val: 20, text: "Rendah", cls: "low" },
+            { label: "Akses Tanpa Sinyal", val: 55, text: "Sedang", cls: "mid" },
+            { label: "Kecepatan Pembaruan", val: 38, text: "Rendah (rawan simpang siur)", cls: "low" }
+          ]
+        },
+        app: {
+          oldTitle: "Aplikasi Resmi Berukuran Besar",
+          oldDesc: "Menyita ruang penyimpanan, menuntut ponsel spesifikasi tinggi, dan sering terkendala proses daftar maupun login.",
+          newDesc: "Berjalan langsung di browser (PWA) tanpa wajib instalasi toko aplikasi dan tanpa login rumit.",
+          old: [
+            { label: "Hemat Kuota & Ringan", val: 28, text: "Rendah", cls: "low" },
+            { label: "Mudah Dicari di Ponsel", val: 54, text: "Sedang", cls: "mid" },
+            { label: "Akses Tanpa Sinyal", val: 45, text: "Sedang", cls: "mid" },
+            { label: "Kecepatan Pembaruan", val: 42, text: "Sedang (tunggu update)", cls: "mid" }
+          ]
+        },
+        cetak: {
+          oldTitle: "Buku Saku Cetak",
+          oldDesc: "Mudah rusak atau hilang, lambat direvisi saat kebijakan berubah, dan jangkauan distribusi terbatas.",
+          newDesc: "Mudah dibagikan lewat satu tautan atau kode QR serta cepat diperbarui setiap kali terjadi revisi aturan.",
+          old: [
+            { label: "Hemat Kuota & Ringan", val: 85, text: "Tinggi (tanpa data)", cls: "high" },
+            { label: "Mudah Dicari di Ponsel", val: 20, text: "Rendah", cls: "low" },
+            { label: "Akses Tanpa Sinyal", val: 95, text: "Tinggi", cls: "high" },
+            { label: "Kecepatan Pembaruan", val: 12, text: "Rendah (cetak ulang)", cls: "low" }
+          ]
+        }
+      };
+
+      const newMeters = [
+        { label: "Hemat Kuota & Ringan", val: 94, text: "Tinggi", cls: "high" },
+        { label: "Mudah Dicari di Ponsel", val: 96, text: "Tinggi", cls: "high" },
+        { label: "Akses Tanpa Sinyal", val: 92, text: "Tinggi (PWA)", cls: "high" },
+        { label: "Kecepatan Pembaruan", val: 95, text: "Tinggi", cls: "high" }
+      ];
+
+      function renderMeters(container, items) {
+        container.innerHTML = items.map(it => `
+          <div class="meter-row">
+            <label><span>${it.label}</span><span>${it.text}</span></label>
+            <div class="meter-track"><div class="meter-fill ${it.cls}" data-val="${it.val}"></div></div>
+          </div>
+        `).join("");
+        requestAnimationFrame(() => {
+          container.querySelectorAll(".meter-fill").forEach(bar => {
+            bar.style.width = bar.dataset.val + "%";
+          });
+        });
+      }
+
+      const cmpTabs = document.querySelectorAll(".compare-tab");
+      const cmpOldTitle = document.getElementById("cmp-old-title");
+      const cmpOldDesc = document.getElementById("cmp-old-desc");
+      const cmpNewDesc = document.getElementById("cmp-new-desc");
+      const cmpOldMeters = document.getElementById("cmp-old-meters");
+      const cmpNewMeters = document.getElementById("cmp-new-meters");
+
+      function selectCompare(key) {
+        const d = compareData[key];
+        cmpOldTitle.textContent = d.oldTitle;
+        cmpOldDesc.textContent = d.oldDesc;
+        cmpNewDesc.textContent = d.newDesc;
+        renderMeters(cmpOldMeters, d.old);
+        renderMeters(cmpNewMeters, newMeters);
+      }
+      const compareGridEl = document.querySelector(".compare-grid");
+      cmpTabs.forEach(tab => {
+        tab.addEventListener("click", () => {
+          cmpTabs.forEach(t => t.classList.remove("active"));
+          tab.classList.add("active");
+          selectCompare(tab.dataset.compare);
+          if (compareGridEl) {
+            compareGridEl.scrollTo({ left: 0, behavior: prefersReduced ? "auto" : "smooth" });
+          }
+        });
+      });
+      selectCompare("pdf");
+
+      /* ---- Momentum SPKRT 2027 (Cerdas terhadap tanggal sistem) ---- */
+      const spkrtEl = document.getElementById("spkrt-countdown");
+      const targetDate = new Date("2027-01-01T00:00:00+07:00");
+      const today = new Date();
+      const diffDays = Math.ceil((targetDate - today) / (1000 * 60 * 60 * 24));
+      if (diffDays > 0) {
+        spkrtEl.textContent = "H-" + diffDays + " menuju 1 Jan 2027";
+      } else {
+        spkrtEl.textContent = "Periode pendataan mulai 1 Jan 2027";
+      }
+
+      /* ---- Kotak Perkakas Modular Interaktif ---- */
+      const modToggles = document.querySelectorAll(".module-toggle");
+      const modCount = document.getElementById("active-module-count");
+      const bpCaption = document.getElementById("bp-caption");
+      const captionMap = [
+        "Tidak ada modul dipilih — pilih minimal fondasi PWA agar panduan bisa diakses ringan.",
+        "Konfigurasi sangat ringkas: ideal untuk satu halaman edukasi atau pengumuman darurat super ringan.",
+        "Konfigurasi dasar: cocok untuk panduan saku cepat dengan langkah aksi atau pencarian sederhana.",
+        "Konfigurasi menengah: pas untuk program edukasi warga, kader, atau pendampingan lapangan.",
+        "Konfigurasi kaya fitur: mendukung panduan teknis, kamus kode, serta distribusi grup yang rapi.",
+        "Konfigurasi lengkap aktif: setiap program baru hanya memilih modul yang benar-benar dibutuhkan oleh masalah pengguna — tanpa fitur mubazir yang membebani ponsel."
+      ];
+      modToggles.forEach(btn => {
+        btn.addEventListener("click", () => {
+          const active = btn.classList.toggle("active");
+          const layer = document.getElementById(btn.dataset.layer);
+          if (layer) layer.classList.toggle("off", !active);
+          const count = document.querySelectorAll(".module-toggle.active").length;
+          modCount.textContent = count + " / 5 Modul Aktif";
+          bpCaption.textContent = captionMap[count];
+        });
+      });
+
+      /* ---- Alur Produksi 5 Langkah ---- */
+      const pipeData = [
+        {
+          badge: "TAHAP 01",
+          title: "Ekstraksi Sumber Sah & Pedoman Utama",
+          desc: "Seluruh isi panduan wajib bersandar pada regulasi resmi, pedoman teknis, atau modul rujukan yang sah — memastikan tidak ada tafsir liar sebelum materi disederhanakan."
+        },
+        {
+          badge: "TAHAP 02",
+          title: "Penyederhanaan Anti-Manual (5W+1H)",
+          desc: "Kalimat birokratis panjang diterjemahkan menjadi alur keputusan satu layar, bahasa sehari-hari yang lugas, poin tindakan bertahap, serta penanda risiko warna."
+        },
+        {
+          badge: "TAHAP 03",
+          title: "Perakitan Cepat dari Kotak Perkakas Modular",
+          desc: "Memilih komponen yang memang dibutuhkan masalah pengguna — baik checklist lokal, kamus pencarian, kalkulator aturan, maupun halaman siap bagikan WhatsApp."
+        },
+        {
+          badge: "TAHAP 04",
+          title: "Uji Ponsel Sederhana & Cek Ketentuan/Kebijakan",
+          desc: "Diperiksa langsung pada layar kecil, jaringan terbatas, dan mode offline — sekaligus memastikan kepatuhan pada batas netralitas, atribusi, dan kebijakan sektoral."
+        },
+        {
+          badge: "TAHAP 05",
+          title: "Publikasi Terbuka & Saluran Lapor Koreksi",
+          desc: "Dirilis dengan rujukan sumber yang transparan, tanggal verifikasi terakhir, serta tombol Lapor Koreksi agar setiap perubahan aturan cepat tertangkap dan diperbaiki."
+        }
+      ];
+      const pipeSteps = document.querySelectorAll(".pipe-step");
+      const pipeBadge = document.getElementById("pipe-badge");
+      const pipeTitle = document.getElementById("pipe-title");
+      const pipeDesc = document.getElementById("pipe-desc");
+      const pipeStripEl = document.querySelector(".pipeline-steps");
+      pipeSteps.forEach(step => {
+        step.addEventListener("click", () => {
+          pipeSteps.forEach(s => s.classList.remove("active"));
+          step.classList.add("active");
+          const item = pipeData[Number(step.dataset.step)];
+          pipeBadge.textContent = item.badge;
+          pipeTitle.textContent = item.title;
+          pipeDesc.textContent = item.desc;
+          if (pipeStripEl && pipeStripEl.scrollWidth > pipeStripEl.clientWidth) {
+            const stripRect = pipeStripEl.getBoundingClientRect();
+            const stepRect = step.getBoundingClientRect();
+            const targetLeft = pipeStripEl.scrollLeft + (stepRect.left - stripRect.left) - (pipeStripEl.clientWidth - stepRect.width) / 2;
+            pipeStripEl.scrollTo({ left: Math.max(0, targetLeft), behavior: prefersReduced ? "auto" : "smooth" });
+          }
+        });
+      });
+
+      /* ---- Filter 9 Ruang Peluang ---- */
+      const filterBtns = document.querySelectorAll(".filter-btn");
+      const sectorCards = document.querySelectorAll(".sector-card");
+      const sectorsGrid = document.getElementById("sectors-grid");
+      filterBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          filterBtns.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          const f = btn.dataset.filter;
+          sectorCards.forEach(card => {
+            const match = f === "all" || card.dataset.cat === f;
+            card.classList.toggle("hidden", !match);
+          });
+          if (sectorsGrid) {
+            sectorsGrid.scrollTo({ left: 0, behavior: prefersReduced ? "auto" : "smooth" });
+            if (typeof sectorsGrid.__rebuildDots === "function") {
+              sectorsGrid.__rebuildDots();
+            }
+          }
+        });
+      });
+
+      /* ---- Tab Tata Kelola Kontekstual ---- */
+      const ctxData = {
+        independen: {
+          title: "Inisiatif Independen Publik (contoh: PanduPMI & Portal SPKRT 2027)",
+          body: "Mencantumkan disclaimer independensi yang jelas sejak layar pertama; menjaga jarak profesional dari konflik kepentingan; mematuhi ketentuan keterbukaan/kerahasiaan dokumen publik dan etika kerja instansi terkait."
+        },
+        kolaborasi: {
+          title: "Kolaborasi dengan Lembaga, Kampus, atau Mitra Program",
+          body: "Bentuk atribusi, peran validasi substansi, batas penggunaan merek, serta kepemilikan dan pemeliharaan konten disepakati tertulis sesuai kebijakan masing-masing pihak (termasuk kepatuhan pada regulasi sektoral, misalnya larangan promosi pengganti ASI pada materi gizi)."
+        },
+        global: {
+          title: "Implementasi Lintas Yurisdiksi / Global",
+          body: "Setiap adaptasi lintas negara wajib melewati peninjauan ketentuan pelindungan data, hak cipta pedoman rujukan, dan kebijakan platform distribusi yang berlaku di wilayah target."
+        }
+      };
+      const ctxTabs = document.querySelectorAll(".context-tab");
+      const ctxBody = document.getElementById("context-body");
+      ctxTabs.forEach(tab => {
+        tab.addEventListener("click", () => {
+          ctxTabs.forEach(t => t.classList.remove("active"));
+          tab.classList.add("active");
+          const d = ctxData[tab.dataset.ctx];
+          ctxBody.innerHTML = `<strong>${d.title}</strong>${d.body}`;
+        });
+      });
+
+      /* ---- Salin Nomor Telepon ---- */
+      document.getElementById("copy-phone").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(DISPLAY_PHONE);
+          showToast("Nomor " + DISPLAY_PHONE + " disalin!");
+        } catch (_) {
+          showToast("Nomor: " + DISPLAY_PHONE);
+        }
+      });
+
+      /* ---- Perangkai Pesan WhatsApp Otomatis ---- */
+      const rolePills = document.querySelectorAll(".role-pill");
+      const inpName = document.getElementById("inp-name");
+      const inpSector = document.getElementById("inp-sector");
+      const inpNote = document.getElementById("inp-note");
+      const waPreview = document.getElementById("wa-preview");
+      const waSendBtn = document.getElementById("wa-send-btn");
+      let selectedRole = rolePills[0].dataset.role;
+
+      function updateWaMessage() {
+        const name = inpName.value.trim();
+        const sector = inpSector.value;
+        const note = inpNote.value.trim();
+        const lines = [
+          "Halo PanduSaku Studio,",
+          name ? `Saya ${name}.` : "Saya tertarik berdiskusi setelah membaca landing page.",
+          `Tujuan: ${selectedRole}.`,
+          `Ranah terkait: ${sector}.`
+        ];
+        if (note) lines.push(`Catatan: ${note}`);
+        const msg = lines.join("\n");
+        waPreview.textContent = msg;
+        waSendBtn.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+      }
+      rolePills.forEach(pill => {
+        pill.addEventListener("click", () => {
+          rolePills.forEach(p => p.classList.remove("active"));
+          pill.classList.add("active");
+          selectedRole = pill.dataset.role;
+          updateWaMessage();
+        });
+      });
+      [inpName, inpSector, inpNote].forEach(el => el.addEventListener("input", updateWaMessage));
+      updateWaMessage();
+
+      /* ---- FAQ Accordion ---- */
+      const faqItems = document.querySelectorAll(".faq-item");
+      faqItems.forEach(item => {
+        const trigger = item.querySelector(".faq-trigger");
+        const panel = item.querySelector(".faq-panel");
+        trigger.addEventListener("click", () => {
+          const isOpen = item.classList.contains("open");
+          faqItems.forEach(other => {
+            other.classList.remove("open");
+            other.querySelector(".faq-trigger").setAttribute("aria-expanded", "false");
+            other.querySelector(".faq-panel").style.maxHeight = null;
+          });
+          if (!isOpen) {
+            item.classList.add("open");
+            trigger.setAttribute("aria-expanded", "true");
+            panel.style.maxHeight = panel.scrollHeight + "px";
+          }
+        });
+      });
+
+      /* ---- Indikator Titik Carousel (Khusus Mobile <= 600px) ---- */
+      const carouselSelectors = [
+        ".story-grid",
+        ".pillars-grid",
+        ".compare-grid",
+        ".portfolio-grid",
+        ".module-list",
+        "#sectors-grid",
+        ".sustain-strip",
+        ".metrics-grid",
+        ".roadmap-grid"
+      ];
+
+      function initCarouselDots(track) {
+        const nav = document.createElement("div");
+        nav.className = "carousel-nav";
+        nav.setAttribute("aria-label", "Navigasi geser kartu");
+
+        const dotsWrap = document.createElement("div");
+        dotsWrap.className = "carousel-dots";
+        dotsWrap.setAttribute("role", "tablist");
+
+        const hint = document.createElement("span");
+        hint.className = "carousel-hint";
+        hint.setAttribute("aria-hidden", "true");
+
+        nav.appendChild(dotsWrap);
+        nav.appendChild(hint);
+        track.insertAdjacentElement("afterend", nav);
+
+        let dots = [];
+        let ticking = false;
+
+        function getVisibleItems() {
+          return Array.from(track.children).filter(el => !el.classList.contains("hidden"));
+        }
+
+        function getActiveIndex(visible) {
+          if (visible.length <= 1) return 0;
+          if (track.scrollWidth > track.clientWidth && track.scrollLeft + track.clientWidth >= track.scrollWidth - 8) {
+            return visible.length - 1;
+          }
+          const padLeft = parseFloat(getComputedStyle(track).paddingLeft) || 0;
+          const anchorX = track.getBoundingClientRect().left + padLeft;
+          let bestIdx = 0;
+          let bestDist = Infinity;
+          visible.forEach((el, idx) => {
+            const dist = Math.abs(el.getBoundingClientRect().left - anchorX);
+            if (dist < bestDist) {
+              bestDist = dist;
+              bestIdx = idx;
+            }
+          });
+          return bestIdx;
+        }
+
+        function updateActive() {
+          const visible = getVisibleItems();
+          if (visible.length <= 1) {
+            nav.classList.add("is-hidden");
+            return;
+          }
+          nav.classList.remove("is-hidden");
+          const idx = getActiveIndex(visible);
+          dots.forEach((dot, i) => {
+            const isActive = i === idx;
+            dot.classList.toggle("active", isActive);
+            dot.setAttribute("aria-selected", String(isActive));
+          });
+          if (idx === 0) {
+            hint.textContent = `1 / ${visible.length} · Geser →`;
+          } else if (idx === visible.length - 1) {
+            hint.textContent = `${visible.length} / ${visible.length} · ← Geser`;
+          } else {
+            hint.textContent = `${idx + 1} / ${visible.length} · Geser`;
+          }
+        }
+
+        function rebuild() {
+          const visible = getVisibleItems();
+          dotsWrap.innerHTML = "";
+          dots = visible.map((_, idx) => {
+            const dot = document.createElement("button");
+            dot.type = "button";
+            dot.className = "carousel-dot";
+            dot.setAttribute("role", "tab");
+            dot.setAttribute("aria-label", `Ke kartu ${idx + 1} dari ${visible.length}`);
+            dot.addEventListener("click", () => {
+              const curVisible = getVisibleItems();
+              const target = curVisible[idx];
+              if (!target) return;
+              const padLeft = parseFloat(getComputedStyle(track).paddingLeft) || 0;
+              const trackRect = track.getBoundingClientRect();
+              const targetRect = target.getBoundingClientRect();
+              const targetLeft = Math.max(0, track.scrollLeft + (targetRect.left - trackRect.left) - padLeft);
+              track.scrollTo({ left: targetLeft, behavior: prefersReduced ? "auto" : "smooth" });
+            });
+            dotsWrap.appendChild(dot);
+            return dot;
+          });
+          updateActive();
+        }
+
+        track.addEventListener("scroll", () => {
+          if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(() => {
+              updateActive();
+              ticking = false;
+            });
+          }
+        }, { passive: true });
+
+        track.__rebuildDots = rebuild;
+        track.__updateDots = updateActive;
+        rebuild();
+      }
+
+      const carouselTracks = carouselSelectors
+        .map(sel => document.querySelector(sel))
+        .filter(Boolean);
+      carouselTracks.forEach(initCarouselDots);
+
+      window.addEventListener("resize", () => {
+        clearTimeout(window.__psDotsResize);
+        window.__psDotsResize = setTimeout(() => {
+          carouselTracks.forEach(t => {
+            if (typeof t.__updateDots === "function") t.__updateDots();
+          });
+        }, 160);
+      });
+    })();
+  </script>
+</body>
+</html>
