@@ -1,0 +1,1843 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#059669">
+  <title>Panduan Penggunaan Resmi — PanduSaku Kasir v1.1.0</title>
+  <meta name="description" content="Buku panduan resmi, akurat, dan mudah dipahami untuk aplikasi kasir UMKM offline-first PanduSaku Kasir v1.1.0. Tersedia Versi Mudah (Panduan Cepat Kasir), Versi Detail (Manual Pemilik Usaha), tur 8 tangkapan layar asli, kalkulator kas shift, perapih nomor WA, troubleshooting, FAQ, dan checklist SOP interaktif.">
+  <meta name="author" content="PanduSaku Studio — Kharizal A.">
+  <link rel="canonical" href="https://kharizalaf.github.io/Kasir/tuntun/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Panduan Penggunaan Resmi — PanduSaku Kasir v1.1.0">
+  <meta property="og:description" content="Panduan cepat 2 menit untuk kasir baru & manual lengkap pemilik usaha. Dilengkapi 8 tangkapan layar asli, kalkulator rekonsiliasi kas, dan checklist SOP siap cetak.">
+  <meta property="og:url" content="https://kharizalaf.github.io/Kasir/tuntun/">
+  <meta property="og:image" content="https://kharizalaf.github.io/Kasir/tuntun/pilih%20produk.jpg">
+  <meta property="og:locale" content="id_ID">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23059669'/%3E%3Cpath d='M20 14h24a2 2 0 0 1 2 2v34l-5-3.5-4.5 3.5-4.5-3.5-4.5 3.5-4.5-3.5L18 50V16a2 2 0 0 1 2-2z' fill='%23fff'/%3E%3Crect x='24' y='21' width='16' height='3' rx='1.5' fill='%23059669'/%3E%3Crect x='24' y='28' width='12' height='3' rx='1.5' fill='%236ee7b7'/%3E%3Crect x='24' y='35' width='16' height='3' rx='1.5' fill='%236ee7b7'/%3E%3C/svg%3E">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Panduan Penggunaan Resmi PanduSaku Kasir v1.1.0",
+    "description": "Panduan lengkap versi mudah dan versi detail untuk aplikasi kasir UMKM offline-first PanduSaku Kasir (PWA).",
+    "inLanguage": "id-ID",
+    "datePublished": "2026-12-29",
+    "dateModified": "2026-12-29",
+    "url": "https://kharizalaf.github.io/Kasir/tuntun/",
+    "author": {
+      "@type": "Organization",
+      "name": "PanduSaku Studio"
+    },
+    "about": {
+      "@type": "SoftwareApplication",
+      "name": "PanduSaku POS / Kasir",
+      "softwareVersion": "1.1.0",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web / Android / Desktop (PWA)",
+      "url": "https://kharizalaf.github.io/Kasir/"
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #f4f7f6;
+      --bg-elev: #ffffff;
+      --bg-soft: #eef4f2;
+      --bg-muted: #f8fafc;
+      --text: #0f172a;
+      --text-2: #334155;
+      --text-3: #64748b;
+      --border: #dde5e2;
+      --border-strong: #cbd5d1;
+
+      --emerald: #059669;
+      --emerald-dark: #047857;
+      --emerald-deep: #065f46;
+      --emerald-soft: #ecfdf5;
+      --emerald-border: #a7f3d0;
+
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-border: #fcd34d;
+
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+
+      --info: #1d4ed8;
+      --info-bg: #eff6ff;
+      --info-border: #bfdbfe;
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, .05);
+      --shadow: 0 6px 20px rgba(15, 23, 42, .07);
+      --radius: 16px;
+      --radius-pill: 999px;
+      --font-scale: 1;
+      --header-h: 64px;
+      --max-w: 1180px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1412;
+      --bg-elev: #12201d;
+      --bg-soft: #172a26;
+      --bg-muted: #0f1a18;
+      --text: #ecfdf5;
+      --text-2: #cbd5e1;
+      --text-3: #94a3b8;
+      --border: #233a34;
+      --border-strong: #2f4d45;
+
+      --emerald: #10b981;
+      --emerald-dark: #059669;
+      --emerald-deep: #6ee7b7;
+      --emerald-soft: #0e2e25;
+      --emerald-border: #1e5b49;
+
+      --amber: #fbbf24;
+      --amber-bg: #291e0b;
+      --amber-border: #78350f;
+
+      --danger: #f87171;
+      --danger-bg: #2b1315;
+      --danger-border: #7f1d1d;
+
+      --info: #60a5fa;
+      --info-bg: #10203a;
+      --info-border: #1e3a8a;
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, .25);
+      --shadow: 0 8px 24px rgba(0, 0, 0, .35);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      font-size: calc(16px * var(--font-scale));
+      -webkit-text-size-adjust: 100%;
+    }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.62;
+      overflow-x: hidden;
+    }
+    a { color: var(--emerald-dark); text-decoration: none; }
+    html[data-theme="dark"] a { color: #34d399; }
+    a:hover { text-decoration: underline; }
+    img { max-width: 100%; display: block; }
+    button, input, select { font: inherit; color: inherit; }
+
+    .skip-link {
+      position: absolute; left: -9999px; top: 0;
+      background: var(--emerald); color: #fff;
+      padding: .6rem 1rem; border-radius: 0 0 8px 0; z-index: 200;
+    }
+    .skip-link:focus { left: 0; }
+
+    #readProgress {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+      background: linear-gradient(90deg, #10b981, #047857);
+      z-index: 160; transition: width .08s linear;
+    }
+
+    /* Sticky Header */
+    .site-header {
+      position: sticky; top: 0; z-index: 120;
+      height: var(--header-h);
+      background: rgba(255,255,255,.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    html[data-theme="dark"] .site-header { background: rgba(18, 32, 29, .94); }
+    .header-inner {
+      max-width: var(--max-w); margin: 0 auto; height: 100%; padding: 0 1rem;
+      display: flex; align-items: center; justify-content: space-between; gap: .7rem;
+    }
+    .brand {
+      display: flex; align-items: center; gap: .62rem; min-width: 0;
+      text-decoration: none !important; color: var(--text);
+    }
+    .brand-icon {
+      width: 38px; height: 38px; flex-shrink: 0;
+      border-radius: 10px; background: var(--emerald);
+      display: grid; place-items: center;
+      box-shadow: 0 3px 10px rgba(5,150,105,.28);
+    }
+    .brand-text { min-width: 0; }
+    .brand-title {
+      font-weight: 800; font-size: .96rem; line-height: 1.15;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .brand-sub {
+      font-size: .71rem; color: var(--text-3);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .header-actions { display: flex; align-items: center; gap: .36rem; flex-shrink: 0; }
+    .icon-btn {
+      height: 36px; min-width: 36px; padding: 0 .55rem;
+      border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg-elev); color: var(--text-2);
+      display: inline-flex; align-items: center; justify-content: center; gap: .3rem;
+      font-size: .78rem; font-weight: 700; cursor: pointer; transition: all .15s ease;
+    }
+    .icon-btn:hover { border-color: var(--emerald); color: var(--emerald-dark); background: var(--emerald-soft); }
+    .btn-open-app {
+      height: 36px; padding: 0 .82rem; border-radius: 10px; border: 0;
+      background: var(--emerald); color: #fff !important;
+      font-size: .8rem; font-weight: 700;
+      display: inline-flex; align-items: center; gap: .32rem;
+      text-decoration: none !important;
+      box-shadow: 0 2px 8px rgba(5,150,105,.25);
+    }
+    .btn-open-app:hover { background: var(--emerald-dark); }
+    @media (max-width: 540px) {
+      .hide-xs { display: none !important; }
+      .brand-title { font-size: .88rem; }
+      .btn-open-app { padding: 0 .62rem; font-size: .75rem; }
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(145deg, #065f46 0%, #059669 58%, #10b981 100%);
+      color: #fff; padding: 2rem 1rem 1.9rem; position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(circle at 86% 12%, rgba(255,255,255,.16) 0%, transparent 44%),
+        radial-gradient(circle at 8% 92%, rgba(0,0,0,.15) 0%, transparent 50%);
+    }
+    .hero-inner { max-width: var(--max-w); margin: 0 auto; position: relative; display: grid; gap: 1.4rem; }
+    @media (min-width: 900px) {
+      .hero { padding: 2.7rem 1.25rem 2.5rem; }
+      .hero-inner { grid-template-columns: 1.28fr .72fr; align-items: center; }
+    }
+    .hero-badges { display: flex; flex-wrap: wrap; gap: .42rem; margin-bottom: .85rem; }
+    .pill-light {
+      display: inline-flex; align-items: center; gap: .3rem;
+      background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.28);
+      padding: .23rem .65rem; border-radius: var(--radius-pill);
+      font-size: .73rem; font-weight: 700;
+    }
+    .hero h1 {
+      margin: 0 0 .6rem; font-size: clamp(1.55rem, 4vw, 2.4rem);
+      line-height: 1.15; font-weight: 900; letter-spacing: -.02em;
+    }
+    .hero p.lead { margin: 0 0 1.2rem; font-size: .98rem; color: rgba(255,255,255,.94); max-width: 62ch; }
+    .hero-cta-row { display: flex; flex-wrap: wrap; gap: .58rem; }
+    .btn-white {
+      background: #fff; color: #065f46 !important; padding: .66rem 1.08rem;
+      border-radius: 12px; font-weight: 800; font-size: .87rem; border: 0; cursor: pointer;
+      display: inline-flex; align-items: center; gap: .4rem;
+      box-shadow: 0 6px 18px rgba(0,0,0,.16); text-decoration: none !important;
+    }
+    .btn-ghost-white {
+      background: rgba(255,255,255,.14); color: #fff !important;
+      border: 1px solid rgba(255,255,255,.42); padding: .66rem 1.02rem;
+      border-radius: 12px; font-weight: 700; font-size: .87rem; cursor: pointer;
+      display: inline-flex; align-items: center; gap: .4rem; text-decoration: none !important;
+    }
+    .btn-ghost-white:hover { background: rgba(255,255,255,.24); }
+    .hero-card {
+      background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.26);
+      backdrop-filter: blur(8px); border-radius: var(--radius); padding: 1.05rem 1.1rem;
+    }
+    .hero-card h2 {
+      margin: 0 0 .6rem; font-size: .8rem; text-transform: uppercase;
+      letter-spacing: .07em; color: rgba(255,255,255,.92);
+    }
+    .meta-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: .5rem; }
+    .meta-box { background: rgba(0,0,0,.16); border-radius: 10px; padding: .52rem .66rem; }
+    .meta-box .lbl { font-size: .67rem; opacity: .82; display: block; }
+    .meta-box .val { font-size: .84rem; font-weight: 800; line-height: 1.25; }
+
+    /* Sticky Mode Switcher & Search */
+    .controls-wrap {
+      position: sticky; top: var(--header-h); z-index: 100;
+      background: var(--bg); border-bottom: 1px solid var(--border); padding: .62rem 1rem;
+    }
+    .controls-inner { max-width: var(--max-w); margin: 0 auto; display: flex; flex-direction: column; gap: .55rem; }
+    @media (min-width: 820px) {
+      .controls-inner { flex-direction: row; align-items: center; justify-content: space-between; }
+    }
+    .mode-tabs { display: flex; gap: .38rem; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+    .mode-tabs::-webkit-scrollbar { display: none; }
+    .mode-tab {
+      flex: 0 0 auto; padding: .44rem .84rem; border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong); background: var(--bg-elev); color: var(--text-2);
+      font-size: .81rem; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; gap: .32rem; transition: all .15s ease;
+    }
+    .mode-tab:hover { border-color: var(--emerald); color: var(--emerald-dark); }
+    .mode-tab.active {
+      background: var(--emerald); border-color: var(--emerald); color: #fff;
+      box-shadow: 0 2px 8px rgba(5,150,105,.25);
+    }
+    .search-box { position: relative; width: 100%; max-width: 340px; }
+    @media (max-width: 819px) { .search-box { max-width: 100%; } }
+    .search-box svg {
+      position: absolute; left: .75rem; top: 50%; transform: translateY(-50%);
+      width: 16px; height: 16px; color: var(--text-3); pointer-events: none;
+    }
+    .search-box input {
+      width: 100%; height: 38px; padding: 0 2.1rem 0 2.25rem;
+      border-radius: var(--radius-pill); border: 1px solid var(--border-strong);
+      background: var(--bg-elev); font-size: .85rem; outline: none;
+    }
+    .search-box input:focus { border-color: var(--emerald); box-shadow: 0 0 0 3px rgba(5,150,105,.15); }
+    .search-clear {
+      position: absolute; right: .45rem; top: 50%; transform: translateY(-50%);
+      border: 0; background: transparent; color: var(--text-3); font-size: 1.05rem;
+      width: 26px; height: 26px; border-radius: 50%; cursor: pointer; display: none; place-items: center;
+    }
+    .search-status {
+      max-width: var(--max-w); margin: .35rem auto 0;
+      font-size: .78rem; color: var(--emerald-dark); font-weight: 700; display: none;
+    }
+
+    /* Main Layout */
+    .layout { max-width: var(--max-w); margin: 0 auto; padding: 1.35rem 1rem 4.5rem; display: grid; gap: 1.4rem; }
+    @media (min-width: 1024px) {
+      .layout { grid-template-columns: 256px minmax(0, 1fr); align-items: start; padding: 1.75rem 1.25rem 4.8rem; }
+    }
+
+    /* Sidebar TOC */
+    .toc {
+      display: none; position: sticky; top: calc(var(--header-h) + 72px);
+      max-height: calc(100vh - var(--header-h) - 92px); overflow-y: auto;
+      background: var(--bg-elev); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: .95rem .85rem; box-shadow: var(--shadow-sm);
+    }
+    @media (min-width: 1024px) { .toc { display: block; } }
+    .toc-title {
+      font-size: .71rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: .07em; color: var(--text-3); margin: 0 0 .6rem .45rem;
+    }
+    .toc-group { margin-bottom: .75rem; }
+    .toc-group-lbl { font-size: .74rem; font-weight: 800; color: var(--emerald-dark); padding: .24rem .45rem; display: block; }
+    html[data-theme="dark"] .toc-group-lbl { color: #34d399; }
+    .toc a {
+      display: block; font-size: .8rem; color: var(--text-2);
+      padding: .27rem .48rem; border-radius: 8px;
+      border-left: 2px solid transparent; line-height: 1.34; text-decoration: none;
+    }
+    .toc a:hover { background: var(--bg-soft); color: var(--text); }
+    .toc a.active { background: var(--emerald-soft); color: var(--emerald-deep); border-left-color: var(--emerald); font-weight: 700; }
+
+    /* Content */
+    .content { min-width: 0; display: flex; flex-direction: column; gap: 1.3rem; }
+    .section-card {
+      background: var(--bg-elev); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.2rem 1.1rem;
+      box-shadow: var(--shadow-sm); scroll-margin-top: calc(var(--header-h) + 84px);
+    }
+    @media (min-width: 680px) { .section-card { padding: 1.55rem 1.7rem; } }
+
+    .section-kicker {
+      display: inline-flex; align-items: center; gap: .3rem;
+      font-size: .71rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em;
+      padding: .22rem .6rem; border-radius: var(--radius-pill);
+      background: var(--emerald-soft); color: var(--emerald-deep); border: 1px solid var(--emerald-border);
+      margin-bottom: .5rem;
+    }
+    .section-kicker.amber { background: var(--amber-bg); color: var(--amber); border-color: var(--amber-border); }
+    .section-kicker.slate { background: var(--bg-soft); color: var(--text-2); border-color: var(--border-strong); }
+
+    .section-card h2 {
+      margin: 0 0 .4rem; font-size: clamp(1.22rem, 2.5vw, 1.55rem);
+      font-weight: 900; letter-spacing: -.015em; line-height: 1.22;
+    }
+    .section-card h3 {
+      margin: 1.35rem 0 .5rem; font-size: 1.04rem; font-weight: 800;
+      padding-bottom: .32rem; border-bottom: 1px dashed var(--border-strong);
+      scroll-margin-top: calc(var(--header-h) + 84px);
+    }
+    .section-card h4 { margin: .95rem 0 .32rem; font-size: .92rem; font-weight: 800; }
+    .section-intro { margin: 0 0 .9rem; color: var(--text-2); font-size: .93rem; }
+
+    /* Part Banner */
+    .part-banner {
+      background: linear-gradient(135deg, #064e3b 0%, #059669 100%);
+      color: #fff; border-radius: var(--radius); padding: 1.15rem 1.3rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem;
+      box-shadow: var(--shadow); scroll-margin-top: calc(var(--header-h) + 80px);
+    }
+    .part-banner.part-b { background: linear-gradient(135deg, #0f172a 0%, #047857 100%); }
+    .part-banner.part-c { background: linear-gradient(135deg, #1e293b 0%, #0f766e 100%); }
+    .part-banner .tag { font-size: .69rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; opacity: .88; display: block; margin-bottom: .18rem; }
+    .part-banner h2 { margin: 0; font-size: 1.3rem; font-weight: 900; line-height: 1.2; }
+    .part-banner p { margin: .22rem 0 0; font-size: .86rem; opacity: .92; max-width: 62ch; }
+    .part-badge {
+      background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.32);
+      padding: .32rem .72rem; border-radius: var(--radius-pill); font-size: .74rem; font-weight: 800; white-space: nowrap;
+    }
+
+    /* Inline UI chips & code */
+    .ui-btn {
+      display: inline-block; padding: .05rem .4rem; border-radius: 6px;
+      font-size: .82em; font-weight: 700;
+      background: var(--bg-soft); color: var(--text); border: 1px solid var(--border-strong);
+      white-space: nowrap;
+    }
+    .ui-btn.green { background: var(--emerald-soft); color: var(--emerald-deep); border-color: var(--emerald-border); }
+    .ui-btn.amber { background: var(--amber-bg); color: var(--amber); border-color: var(--amber-border); }
+    .ui-btn.red { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: .84em; background: var(--bg-soft); padding: .08rem .32rem;
+      border-radius: 5px; color: var(--emerald-deep);
+    }
+    html[data-theme="dark"] code { color: #6ee7b7; }
+
+    /* Callouts */
+    .callout {
+      border-radius: 12px; padding: .85rem .98rem; margin: .9rem 0;
+      border-left: 4px solid var(--emerald); background: var(--emerald-soft);
+      font-size: .88rem; color: var(--text-2);
+    }
+    .callout strong.c-title { display: block; color: var(--emerald-deep); margin-bottom: .22rem; font-size: .89rem; }
+    .callout.amber { border-left-color: #d97706; background: var(--amber-bg); }
+    .callout.amber strong.c-title { color: var(--amber); }
+    .callout.danger { border-left-color: #dc2626; background: var(--danger-bg); }
+    .callout.danger strong.c-title { color: var(--danger); }
+    .callout.info { border-left-color: #2563eb; background: var(--info-bg); }
+    .callout.info strong.c-title { color: var(--info); }
+    .callout ul, .callout ol { margin: .3rem 0 0; padding-left: 1.2rem; }
+    .callout li { margin-bottom: .25rem; }
+
+    /* Grids & Cards */
+    .mini-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: .75rem; margin: .75rem 0; }
+    .mini-card { background: var(--bg-muted); border: 1px solid var(--border); border-radius: 12px; padding: .85rem; }
+    .mini-card .mc-icon {
+      width: 32px; height: 32px; border-radius: 9px;
+      background: var(--emerald-soft); color: var(--emerald-dark);
+      display: grid; place-items: center; font-weight: 800; font-size: .95rem; margin-bottom: .45rem;
+    }
+    .mini-card h4 { margin: 0 0 .22rem; font-size: .89rem; }
+    .mini-card p { margin: 0; font-size: .81rem; color: var(--text-2); line-height: 1.46; }
+
+    .badge-row { display: flex; flex-wrap: wrap; gap: .38rem; margin: .45rem 0 .2rem; }
+    .method-chip {
+      padding: .25rem .62rem; border-radius: var(--radius-pill);
+      font-size: .78rem; font-weight: 700;
+      background: var(--bg-soft); border: 1px solid var(--border-strong); color: var(--text);
+    }
+    .method-chip.cash { background: var(--emerald-soft); border-color: var(--emerald-border); color: var(--emerald-deep); }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%; overflow-x: auto; border: 1px solid var(--border);
+      border-radius: 12px; margin: .75rem 0; background: var(--bg-elev);
+      -webkit-overflow-scrolling: touch;
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 510px; font-size: .845rem; }
+    thead th {
+      background: var(--emerald-dark); color: #fff; text-align: left;
+      padding: .62rem .75rem; font-weight: 700; font-size: .78rem; white-space: nowrap;
+    }
+    tbody td { padding: .6rem .75rem; border-top: 1px solid var(--border); vertical-align: top; color: var(--text-2); }
+    tbody tr:nth-child(even) td { background: var(--bg-muted); }
+    td.num, th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    td.strong-green { color: var(--emerald-deep); font-weight: 800; }
+    .nowrap { white-space: nowrap; }
+
+    /* Split Text + Phone Frame */
+    .split-guide { display: grid; gap: 1.15rem; align-items: start; margin: .8rem 0; }
+    @media (min-width: 780px) {
+      .split-guide { grid-template-columns: 1fr 264px; }
+      .split-guide.reverse { grid-template-columns: 264px 1fr; }
+      .split-guide.reverse .phone-col { order: -1; }
+    }
+    .phone-frame {
+      margin: 0 auto; max-width: 264px; width: 100%;
+      background: #111827; border-radius: 26px; padding: 8px;
+      box-shadow: var(--shadow); border: 2px solid #374151;
+    }
+    .phone-screen {
+      background: #fff; border-radius: 18px; overflow: hidden;
+      position: relative; cursor: zoom-in;
+    }
+    .phone-screen img { width: 100%; height: auto; display: block; transition: transform .2s ease; }
+    .phone-screen:hover img { transform: scale(1.015); }
+    .zoom-hint {
+      position: absolute; right: 7px; bottom: 7px;
+      background: rgba(15, 23, 42, .8); color: #fff;
+      font-size: .67rem; font-weight: 700; padding: .2rem .48rem;
+      border-radius: var(--radius-pill);
+    }
+    .phone-caption { font-size: .75rem; color: var(--text-3); text-align: center; margin-top: .4rem; line-height: 1.35; }
+    .img-fallback { display: none; padding: 1.4rem .9rem; text-align: center; background: var(--bg-soft); color: var(--text-2); font-size: .78rem; }
+
+    /* Interactive Tour */
+    .tour-box {
+      background: var(--bg-muted); border: 1px solid var(--border-strong);
+      border-radius: var(--radius); padding: .95rem; margin: .8rem 0;
+    }
+    .tour-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .55rem; margin-bottom: .85rem; }
+    .tour-steps { display: flex; gap: .36rem; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+    .tour-steps::-webkit-scrollbar { display: none; }
+    .tour-pill {
+      flex: 0 0 auto; padding: .36rem .72rem; border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong); background: var(--bg-elev);
+      color: var(--text-2); font-size: .77rem; font-weight: 700; cursor: pointer;
+    }
+    .tour-pill.active { background: var(--emerald); border-color: var(--emerald); color: #fff; }
+    .tour-body { display: grid; gap: 1rem; align-items: center; }
+    @media (min-width: 720px) { .tour-body { grid-template-columns: 256px 1fr; } }
+    .tour-detail h4 { margin: 0 0 .32rem; font-size: 1.08rem; color: var(--emerald-deep); }
+    html[data-theme="dark"] .tour-detail h4 { color: #34d399; }
+    .tour-detail p { margin: 0 0 .65rem; font-size: .9rem; color: var(--text-2); }
+    .tour-list { margin: 0 0 .9rem; padding-left: 1.15rem; font-size: .86rem; color: var(--text-2); }
+    .tour-list li { margin-bottom: .32rem; }
+    .tour-nav { display: flex; gap: .45rem; flex-wrap: wrap; }
+    .btn-sm {
+      padding: .44rem .82rem; border-radius: 9px;
+      border: 1px solid var(--border-strong); background: var(--bg-elev);
+      color: var(--text); font-size: .8rem; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: .32rem;
+    }
+    .btn-sm:hover:not(:disabled) { border-color: var(--emerald); color: var(--emerald-dark); }
+    .btn-sm.primary { background: var(--emerald); border-color: var(--emerald); color: #fff; }
+    .btn-sm.primary:hover:not(:disabled) { background: var(--emerald-dark); color: #fff; }
+    .btn-sm:disabled { opacity: .45; cursor: not-allowed; }
+
+    /* Ordered Steps */
+    .step-list { display: flex; flex-direction: column; gap: .6rem; margin: .7rem 0; }
+    .step-item {
+      display: grid; grid-template-columns: 32px 1fr; gap: .72rem;
+      background: var(--bg-muted); border: 1px solid var(--border);
+      border-radius: 12px; padding: .72rem .88rem; align-items: start;
+    }
+    .step-num {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--emerald); color: #fff;
+      font-weight: 900; font-size: .88rem; display: grid; place-items: center;
+    }
+    .step-content strong { display: block; font-size: .9rem; margin-bottom: .12rem; }
+    .step-content p { margin: 0; font-size: .85rem; color: var(--text-2); }
+
+    /* Scenario Grid */
+    .scenario-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: .6rem; margin: .65rem 0; }
+    .scenario-card {
+      background: var(--emerald-soft); border: 1px solid var(--emerald-border);
+      border-radius: 12px; padding: .72rem .82rem; font-size: .83rem;
+    }
+    .scenario-card .sc-title { font-weight: 800; color: var(--emerald-deep); margin-bottom: .2rem; }
+    .scenario-card .sc-change { font-size: 1.02rem; font-weight: 900; color: var(--emerald-dark); margin-top: .18rem; }
+    html[data-theme="dark"] .scenario-card .sc-change { color: #34d399; }
+
+    /* Interactive Tools */
+    .tool-panel {
+      background: var(--bg-muted); border: 1px solid var(--emerald-border);
+      border-radius: var(--radius); padding: .95rem 1rem; margin: .9rem 0;
+    }
+    .tool-panel-title {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: .5rem; margin-bottom: .65rem; flex-wrap: wrap;
+    }
+    .tool-panel-title h4 { margin: 0; font-size: .94rem; color: var(--emerald-deep); }
+    html[data-theme="dark"] .tool-panel-title h4 { color: #34d399; }
+    .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .55rem; }
+    .field label { display: block; font-size: .73rem; font-weight: 700; color: var(--text-2); margin-bottom: .2rem; }
+    .field input {
+      width: 100%; height: 37px; padding: 0 .62rem;
+      border-radius: 9px; border: 1px solid var(--border-strong);
+      background: var(--bg-elev); font-size: .86rem; font-variant-numeric: tabular-nums; outline: none;
+    }
+    .field input:focus { border-color: var(--emerald); box-shadow: 0 0 0 3px rgba(5,150,105,.15); }
+    .calc-result {
+      margin-top: .78rem; padding: .76rem .9rem; border-radius: 12px;
+      background: var(--bg-elev); border: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: .65rem;
+    }
+    .cr-box .lbl { font-size: .71rem; color: var(--text-3); display: block; }
+    .cr-box .val { font-size: 1.1rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+    .cr-box .val.ok { color: var(--emerald-dark); }
+    .cr-box .val.warn { color: var(--danger); }
+    .cr-box .val.plus { color: var(--info); }
+    html[data-theme="dark"] .cr-box .val.ok { color: #34d399; }
+    .cr-note { grid-column: 1 / -1; font-size: .79rem; color: var(--text-2); padding-top: .42rem; border-top: 1px dashed var(--border); }
+
+    .wa-row { display: flex; flex-wrap: wrap; gap: .48rem; align-items: center; }
+    .wa-row input {
+      flex: 1 1 200px; height: 39px; padding: 0 .78rem;
+      border-radius: 10px; border: 1px solid var(--border-strong); background: var(--bg-elev); font-size: .9rem;
+    }
+    .wa-output {
+      margin-top: .55rem; padding: .56rem .78rem; border-radius: 10px;
+      background: var(--bg-elev); border: 1px dashed var(--emerald-border);
+      display: flex; align-items: center; justify-content: space-between;
+      gap: .55rem; flex-wrap: wrap; font-size: .85rem;
+    }
+
+    /* SOP Checklists */
+    .sop-group { border: 1px solid var(--border); border-radius: 12px; padding: .85rem .95rem; margin: .65rem 0; background: var(--bg-muted); }
+    .sop-head { display: flex; align-items: center; justify-content: space-between; gap: .45rem; margin-bottom: .48rem; flex-wrap: wrap; }
+    .sop-head h4 { margin: 0; font-size: .92rem; }
+    .sop-count {
+      font-size: .72rem; font-weight: 800; padding: .16rem .52rem; border-radius: var(--radius-pill);
+      background: var(--emerald-soft); color: var(--emerald-deep); border: 1px solid var(--emerald-border);
+    }
+    .progress-bar-bg { height: 6px; border-radius: 99px; background: var(--border); overflow: hidden; margin: .35rem 0 .55rem; }
+    .progress-bar-fill { height: 100%; width: 0%; background: var(--emerald); transition: width .2s ease; }
+    .check-item {
+      display: flex; align-items: flex-start; gap: .58rem;
+      padding: .38rem .35rem; border-radius: 8px; cursor: pointer; font-size: .85rem; color: var(--text-2);
+    }
+    .check-item:hover { background: var(--bg-elev); }
+    .check-item input[type="checkbox"] { width: 18px; height: 18px; margin-top: .14rem; accent-color: var(--emerald); flex-shrink: 0; }
+    .check-item.done span { text-decoration: line-through; opacity: .66; }
+
+    /* PIN Grid */
+    .pin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .42rem .9rem; font-size: .85rem; color: var(--text-2); padding-left: 1.2rem; margin: .45rem 0 0; }
+
+    /* FAQ */
+    details.faq-item { border: 1px solid var(--border); border-radius: 12px; background: var(--bg-muted); margin-bottom: .5rem; overflow: hidden; }
+    details.faq-item summary {
+      padding: .78rem .95rem; font-weight: 700; font-size: .88rem;
+      cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: .55rem;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after { content: "+"; font-size: 1.15rem; font-weight: 800; color: var(--emerald); flex-shrink: 0; }
+    details.faq-item[open] summary::after { content: "−"; }
+    details.faq-item[open] summary { border-bottom: 1px solid var(--border); background: var(--bg-elev); }
+    .faq-body { padding: .78rem .95rem; font-size: .86rem; color: var(--text-2); background: var(--bg-elev); }
+
+    .formula-box {
+      background: var(--emerald-soft); border: 1px solid var(--emerald-border);
+      border-radius: 12px; padding: .78rem .95rem; margin: .65rem 0;
+      font-weight: 800; color: var(--emerald-deep); text-align: center; font-size: .9rem;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 250; background: rgba(2, 6, 23, .92);
+      display: none; flex-direction: column; align-items: center; justify-content: center; padding: 1rem;
+    }
+    .lightbox.open { display: flex; }
+    .lb-top {
+      position: absolute; top: 0; left: 0; right: 0; padding: .72rem 1rem;
+      display: flex; align-items: center; justify-content: space-between; color: #fff; font-size: .84rem;
+    }
+    .lb-close, .lb-arrow {
+      border: 1px solid rgba(255,255,255,.35); background: rgba(15,23,42,.7); color: #fff;
+      border-radius: 50%; width: 40px; height: 40px; display: grid; place-items: center; font-size: 1.25rem; cursor: pointer;
+    }
+    .lb-close:hover, .lb-arrow:hover { background: var(--emerald); border-color: var(--emerald); }
+    .lb-stage { display: flex; align-items: center; justify-content: center; gap: .7rem; max-width: 94vw; }
+    .lb-stage img { max-height: 75vh; max-width: min(82vw, 480px); width: auto; border-radius: 14px; background: #fff; box-shadow: 0 20px 60px rgba(0,0,0,.55); }
+    .lb-cap { margin-top: .7rem; color: #e2e8f0; text-align: center; max-width: 60ch; font-size: .83rem; line-height: 1.38; }
+    .lb-cap strong { color: #6ee7b7; }
+    @media (max-width: 520px) {
+      .lb-arrow { position: fixed; bottom: 18px; z-index: 260; }
+      #lbPrev { left: 20px; }
+      #lbNext { right: 20px; }
+      .lb-cap { padding-bottom: 50px; }
+    }
+
+    /* Mobile Bottom Quick Nav */
+    .mobile-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 115;
+      background: var(--bg-elev); border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      padding: .32rem .2rem calc(.32rem + env(safe-area-inset-bottom));
+      box-shadow: 0 -4px 16px rgba(15,23,42,.08);
+    }
+    @media (min-width: 1024px) { .mobile-nav { display: none; } }
+    .mobile-nav a {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: .12rem; font-size: .68rem; font-weight: 700; color: var(--text-3);
+      padding: .26rem .1rem; border-radius: 8px; text-decoration: none;
+    }
+    .mobile-nav a:active, .mobile-nav a.active { color: var(--emerald-dark); background: var(--emerald-soft); }
+
+    #topBtn {
+      position: fixed; right: 16px; bottom: 72px; z-index: 110;
+      width: 40px; height: 40px; border-radius: 50%;
+      border: 1px solid var(--emerald-border); background: var(--emerald); color: #fff;
+      font-size: 1rem; font-weight: 900; box-shadow: var(--shadow); cursor: pointer; display: none; place-items: center;
+    }
+    @media (min-width: 1024px) { #topBtn { bottom: 24px; } }
+
+    footer.site-footer {
+      max-width: var(--max-w); margin: 0 auto; padding: 1.35rem 1rem 5.4rem;
+      border-top: 1px solid var(--border); color: var(--text-3); font-size: .8rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .7rem;
+    }
+    @media (min-width: 1024px) { footer.site-footer { padding: 1.5rem 1.25rem 2.4rem; } }
+
+    .hidden-by-mode, .hidden-by-search { display: none !important; }
+
+    @media print {
+      #readProgress, .site-header, .controls-wrap, .toc, .mobile-nav, #topBtn,
+      .tour-steps, .tour-nav, .zoom-hint, .no-print { display: none !important; }
+      body { background: #fff !important; color: #000 !important; font-size: 10pt; }
+      .hero { background: #065f46 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 14pt; }
+      .layout { display: block !important; padding: 0 !important; }
+      .section-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; break-inside: avoid; margin-bottom: 10pt; }
+      .part-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; page-break-before: always; break-before: page; }
+      .phone-frame { max-width: 165px; box-shadow: none; border: 1px solid #94a3b8; }
+      .table-wrap { overflow: visible !important; }
+      table { min-width: 0 !important; font-size: 8.6pt; }
+      thead th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      details.faq-item .faq-body { display: block !important; }
+      footer.site-footer { padding-bottom: 0; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Langsung ke isi panduan</a>
+  <div id="readProgress" aria-hidden="true"></div>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M5 3h14a1 1 0 0 1 1 1v17l-2.8-1.8L14.5 21 12 19.2 9.5 21l-2.7-1.8L4 21V4a1 1 0 0 1 1-1z" fill="#fff"/>
+            <rect x="7.5" y="7" width="9" height="1.8" rx=".9" fill="#059669"/>
+            <rect x="7.5" y="10.8" width="6.5" height="1.8" rx=".9" fill="#6ee7b7"/>
+            <rect x="7.5" y="14.5" width="9" height="1.8" rx=".9" fill="#6ee7b7"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">Panduan PanduSaku Kasir</div>
+          <div class="brand-sub">v1.1.0 &bull; Versi Mudah &amp; Detail</div>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn hide-xs" id="fontDec" title="Perkecil huruf" aria-label="Perkecil huruf">A-</button>
+        <button type="button" class="icon-btn hide-xs" id="fontInc" title="Perbesar huruf" aria-label="Perbesar huruf">A+</button>
+        <button type="button" class="icon-btn" id="themeBtn" title="Mode terang / gelap" aria-label="Ganti mode terang atau gelap">
+          <span id="themeIcon" aria-hidden="true">🌙</span>
+        </button>
+        <button type="button" class="icon-btn hide-xs" id="printBtn" title="Cetak atau simpan PDF" aria-label="Cetak panduan">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span>Cetak</span>
+        </button>
+        <a href="https://kharizalaf.github.io/Kasir/" class="btn-open-app" target="_blank" rel="noopener">
+          <span>Buka Kasir</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-badges">
+          <span class="pill-light">PanduSaku Studio</span>
+          <span class="pill-light">Edisi Resmi v1.1.0</span>
+          <span class="pill-light">Offline-First PWA</span>
+          <span class="pill-light">Terverifikasi Kode &amp; Layar</span>
+        </div>
+        <h1>Panduan Penggunaan<br>PanduSaku Kasir</h1>
+        <p class="lead">
+          Satu halaman panduan lengkap untuk <strong>staf kasir baru</strong> maupun <strong>pemilik usaha</strong>.
+          Dilengkapi 8 tangkapan layar asli, tur visual interaktif, kalkulator rekonsiliasi kas,
+          perapih nomor WhatsApp, dan checklist SOP siap cetak.
+        </p>
+        <div class="hero-cta-row">
+          <button type="button" class="btn-white" data-jump-mode="mudah" data-jump-target="bagian-a">
+            ⚡ Versi Mudah (Kasir Baru)
+          </button>
+          <button type="button" class="btn-ghost-white" data-jump-mode="detail" data-jump-target="bagian-b">
+            📘 Versi Detail (Pemilik)
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <h2>Spesifikasi Aplikasi v1.1.0</h2>
+        <div class="meta-grid">
+          <div class="meta-box"><span class="lbl">Nama &amp; Versi</span><span class="val">PanduSaku POS v1.1.0</span></div>
+          <div class="meta-box"><span class="lbl">Database Lokal</span><span class="val">PanduSakuDB (7 Store)</span></div>
+          <div class="meta-box"><span class="lbl">Metode Bayar</span><span class="val">7 Metode + Split Bill</span></div>
+          <div class="meta-box"><span class="lbl">Kertas &amp; Retensi</span><span class="val">58/80mm &bull; Default 2 Hr</span></div>
+          <div class="meta-box"><span class="lbl">Pajak PPN</span><span class="val">Non-PKP / PKP (Inc/Exc)</span></div>
+          <div class="meta-box"><span class="lbl">PIN Pemilik</span><span class="val">Opsional 4&ndash;6 Digit</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STICKY CONTROLS -->
+  <div class="controls-wrap">
+    <div class="controls-inner">
+      <div class="mode-tabs" role="tablist" aria-label="Pilih mode panduan">
+        <button type="button" class="mode-tab active" data-mode="all" role="tab" aria-selected="true">📚 Semua Isi</button>
+        <button type="button" class="mode-tab" data-mode="mudah" role="tab" aria-selected="false">⚡ Versi Mudah (Kasir)</button>
+        <button type="button" class="mode-tab" data-mode="detail" role="tab" aria-selected="false">📘 Versi Detail (Pemilik)</button>
+        <button type="button" class="mode-tab" data-mode="bantuan" role="tab" aria-selected="false">🛠️ Solusi, FAQ &amp; SOP</button>
+      </div>
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input type="search" id="searchInput" placeholder="Cari tombol atau kendala (mis: split bill, kupon, merge, PIN)..." aria-label="Cari di panduan">
+        <button type="button" class="search-clear" id="searchClear" aria-label="Hapus pencarian">&times;</button>
+      </div>
+    </div>
+    <div class="search-status" id="searchStatus" aria-live="polite"></div>
+  </div>
+
+  <!-- LAYOUT -->
+  <div class="layout">
+    <aside class="toc" aria-label="Daftar isi">
+      <div class="toc-title">Daftar Isi</div>
+      <div class="toc-group">
+        <span class="toc-group-lbl">Pengenalan</span>
+        <a href="#pendahuluan">0.1 Mengapa PanduSaku Kasir?</a>
+        <a href="#peta-navigasi">0.2 Peta Header &amp; 4 Tab</a>
+      </div>
+      <div class="toc-group">
+        <span class="toc-group-lbl">Bagian A &bull; Versi Mudah</span>
+        <a href="#tur-interaktif">Tur Layar 5 Langkah</a>
+        <a href="#a1-persiapan">A.1 Persiapan 3 Langkah</a>
+        <a href="#a2-alur">A.2 Alur 5 Langkah Kasir</a>
+        <a href="#a3-contoh">A.3 Contoh Transaksi Rp 50.000</a>
+        <a href="#a4-aturan">A.4 Aturan Emas &amp; Kesalahan</a>
+      </div>
+      <div class="toc-group">
+        <span class="toc-group-lbl">Bagian B &bull; Versi Detail</span>
+        <a href="#b1-pwa">B.1 Instalasi PWA &amp; Offline</a>
+        <a href="#b2-pengaturan">B.2 Profil, PPN &amp; Pengaturan</a>
+        <a href="#b3-produk">B.3 Produk, HPP/Margin &amp; Kupon</a>
+        <a href="#b4-transaksi">B.4 Transaksi, Split Bill &amp; Struk</a>
+        <a href="#b5-shift">B.5 Shift, Kas &amp; Kalkulator</a>
+        <a href="#b6-backup">B.6 Backup, Viewer &amp; Merge/Replace</a>
+        <a href="#b7-keamanan">B.7 11 Aksi PIN &amp; Privasi</a>
+      </div>
+      <div class="toc-group">
+        <span class="toc-group-lbl">Bagian C &bull; Bantuan &amp; SOP</span>
+        <a href="#c1-trouble">C.1 Troubleshooting Cepat</a>
+        <a href="#c2-faq">C.2 FAQ</a>
+        <a href="#c3-glosarium">C.3 Glosarium Istilah</a>
+        <a href="#c4-sop">C.4 Checklist SOP Interaktif</a>
+        <a href="#lampiran">Lampiran Teknis</a>
+      </div>
+    </aside>
+
+    <main class="content" id="main-content">
+
+      <!-- 0.1 PENDAHULUAN -->
+      <article class="section-card" id="pendahuluan" data-group="intro mudah detail">
+        <span class="section-kicker">Pendahuluan</span>
+        <h2>0.1 Mengapa Memilih PanduSaku Kasir?</h2>
+        <p class="section-intro">
+          <strong>PanduSaku Kasir</strong> (<em>PanduSaku POS v1.1.0</em>) adalah aplikasi kasir ringan berbasis web (<strong>PWA Offline-First</strong>) yang dibuat khusus untuk UMKM Indonesia—kedai kopi, warung makan, booth minuman, dan toko ritel. Cukup buka
+          <a href="https://kharizalaf.github.io/Kasir/" target="_blank" rel="noopener"><strong>kharizalaf.github.io/Kasir/</strong></a>
+          di Chrome, pasang ke layar utama HP Android, dan aplikasi siap melayani pembeli meski <strong>tanpa kuota internet</strong>.
+        </p>
+        <div class="mini-grid">
+          <div class="mini-card"><div class="mc-icon">⚡</div><h4>Offline-First &amp; Super Ringan</h4><p>Seluruh data disimpan lokal di <code>PanduSakuDB</code> (IndexedDB browser). Responsif di HP Android spesifikasi dasar dan aman saat sinyal hilang.</p></div>
+          <div class="mini-card"><div class="mc-icon">📲</div><h4>Struk WA 1-Klik &amp; Thermal</h4><p>Kirim struk langsung via WhatsApp tanpa API berbayar, salin teks nota, atau cetak kertas thermal <strong>58mm / 80mm</strong>.</p></div>
+          <div class="mini-card"><div class="mc-icon">💳</div><h4>7 Metode Bayar &amp; Split Bill</h4><p>Tunai, QRIS, GoPay, OVO, DANA, Debit, dan Kredit&mdash;bisa digabung dalam satu transaksi lewat <strong>+ Split Bill</strong>.</p></div>
+          <div class="mini-card"><div class="mc-icon">🛡️</div><h4>Kontrol Shift, PPN &amp; PIN</h4><p>Buka/tutup shift, mutasi kas laci, PPN <em>Exclude/Include</em>, Backup Viewer baca-saja, Restore <em>Merge/Replace</em>, serta opsi PIN 4&ndash;6 digit.</p></div>
+        </div>
+        <div class="callout info">
+          <strong class="c-title">ℹ️ Cara Memilih Bagian yang Tepat</strong>
+          <ul>
+            <li><strong>Kasir baru / jaga meja hari ini?</strong> Klik tab <strong>⚡ Versi Mudah</strong> &mdash; selesai dalam 2 menit.</li>
+            <li><strong>Pemilik usaha / admin toko?</strong> Buka <strong>📘 Versi Detail</strong> untuk pengaturan lengkap, PPN, kupon, rekonsiliasi shift, dan backup.</li>
+            <li><strong>Ada kendala teknis?</strong> Buka <strong>🛠️ Solusi, FAQ &amp; SOP</strong> atau ketik kata kunci di kolom pencarian atas.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 0.2 PETA NAVIGASI -->
+      <article class="section-card" id="peta-navigasi" data-group="intro mudah detail">
+        <span class="section-kicker slate">Peta Antarmuka</span>
+        <h2>0.2 Peta Header Atas &amp; 4 Tab Bawah</h2>
+        <div class="split-guide">
+          <div>
+            <h4>Header Atas</h4>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Elemen</th><th>Contoh v1.1.0</th><th>Fungsi</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Ikon &amp; Nama Usaha</strong></td><td><code>Kedai ku</code></td><td>Identitas toko di layar aplikasi dan bagian atas struk.</td></tr>
+                  <tr><td><strong>Subjudul Shift</strong></td><td><code>Shift Aktif: Kasir 1 (29/12/2026 09...)</code></td><td>Menunjukkan petugas &amp; waktu buka shift yang aktif.</td></tr>
+                  <tr><td><strong>Badge Koneksi</strong></td><td><span class="ui-btn green">Online</span></td><td>Indikator sinyal. Saat <em>Offline</em>, transaksi kasir tetap berjalan normal.</td></tr>
+                  <tr><td><strong>Tombol Pasang</strong></td><td><span class="ui-btn green">Pasang</span></td><td>Memasang aplikasi PWA ke layar utama HP/desktop.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <h4>Menu Navigasi Bawah (4 Tab Utama)</h4>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Tab</th><th>Fungsi Utama</th><th>Pengguna</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Kasir</strong></td><td>Pilih produk, scan barcode, atur keranjang, bayar, kirim/cetak struk.</td><td>Kasir Harian</td></tr>
+                  <tr><td><strong>Produk</strong></td><td>Katalog barang, HPP &amp; Margin otomatis, serta Kupon / Promo.</td><td>Pemilik / Admin</td></tr>
+                  <tr><td><strong>Shift &amp; Kas</strong></td><td>Buka/tutup shift, mutasi kas laci, riwayat shift &amp; ringkasan harian permanen.</td><td>Kasir &amp; Supervisor</td></tr>
+                  <tr><td><strong>Pengaturan</strong></td><td>Profil usaha, petugas, PIN, PPN, kertas, retensi, backup/restore &amp; PWA.</td><td>Pemilik Usaha</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="phone-col">
+            <figure class="phone-frame" style="margin:0 auto;">
+              <div class="phone-screen" data-lb="0">
+                <img src="pilihan%20produk.jpg" alt="Tampilan awal tab Kasir PanduSaku Kasir v1.1.0" loading="eager">
+                <span class="zoom-hint">🔍 Perbesar</span>
+                <div class="img-fallback">Pastikan file <code>pilihan produk.jpg</code> ada satu folder dengan <code>index.html</code>.</div>
+              </div>
+            </figure>
+            <div class="phone-caption"><strong>Tab Kasir — Kondisi Awal</strong> (<code>pilihan produk.jpg</code>)</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- BAGIAN A -->
+      <div class="part-banner" id="bagian-a" data-group="mudah">
+        <div>
+          <span class="tag">Bagian A &bull; Versi Mudah</span>
+          <h2>Panduan Cepat Kasir (Quick Start 2 Menit)</h2>
+          <p>Ringkas, jelas, dan bergambar. Cocok dipelajari kasir baru sebelum shift pertama atau dicetak untuk ditempel di meja kasir.</p>
+        </div>
+        <span class="part-badge">Ramah Pemula</span>
+      </div>
+
+      <!-- INTERACTIVE 5-STEP TOUR -->
+      <article class="section-card" id="tur-interaktif" data-group="mudah">
+        <span class="section-kicker">Tur Visual Interaktif</span>
+        <h2>Simulasi 5 Layar Asli Transaksi</h2>
+        <p class="section-intro">Ketuk angka <strong>1 sampai 5</strong> untuk menelusuri alur asli dari membuka layar kasir hingga struk selesai dikirim.</p>
+        <div class="tour-box">
+          <div class="tour-head">
+            <div class="tour-steps" role="tablist" aria-label="Langkah simulasi transaksi">
+              <button type="button" class="tour-pill active" data-step="0">1. Layar Kasir</button>
+              <button type="button" class="tour-pill" data-step="1">2. Pilih Produk</button>
+              <button type="button" class="tour-pill" data-step="2">3. Keranjang</button>
+              <button type="button" class="tour-pill" data-step="3">4. Pembayaran</button>
+              <button type="button" class="tour-pill" data-step="4">5. Kirim Struk</button>
+            </div>
+            <span id="tourCounter" style="font-size:.77rem;font-weight:800;color:var(--emerald-dark);">Langkah 1 / 5</span>
+          </div>
+          <div class="tour-body">
+            <div>
+              <figure class="phone-frame" style="margin:0 auto;">
+                <div class="phone-screen" id="tourScreen">
+                  <img id="tourImg" src="pilihan%20produk.jpg" alt="Tur langkah 1: layar awal kasir">
+                  <span class="zoom-hint">🔍 Zoom</span>
+                  <div class="img-fallback">Pastikan semua 8 gambar berada di folder yang sama.</div>
+                </div>
+              </figure>
+              <div class="phone-caption" id="tourFile">File: <code>pilihan produk.jpg</code></div>
+            </div>
+            <div class="tour-detail">
+              <h4 id="tourTitle">Langkah 1: Buka Tab Kasir</h4>
+              <p id="tourDesc"></p>
+              <ul class="tour-list" id="tourPoints"></ul>
+              <div class="tour-nav">
+                <button type="button" class="btn-sm" id="tourPrev" disabled>&larr; Sebelumnya</button>
+                <button type="button" class="btn-sm primary" id="tourNext">Berikutnya &rarr;</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- A.1 -->
+      <article class="section-card" id="a1-persiapan" data-group="mudah">
+        <span class="section-kicker">Bagian A.1</span>
+        <h2>Persiapan Pertama dalam 3 Langkah</h2>
+        <div class="step-list">
+          <div class="step-item"><div class="step-num">1</div><div class="step-content"><strong>Buka Tautan di Google Chrome</strong><p>Buka <a href="https://kharizalaf.github.io/Kasir/" target="_blank" rel="noopener"><strong>https://kharizalaf.github.io/Kasir/</strong></a> di HP atau tablet Android. Hindari mode Samaran/<em>Incognito</em> agar database toko tetap tersimpan.</p></div></div>
+          <div class="step-item"><div class="step-num">2</div><div class="step-content"><strong>Pasang ke Layar Utama HP</strong><p>Ketuk tombol hijau <span class="ui-btn green">Pasang</span> di header kanan atas (atau lewat <strong>Pengaturan &rarr; <span class="ui-btn green">Pasang Aplikasi di HP</span></strong>).</p></div></div>
+          <div class="step-item"><div class="step-num">3</div><div class="step-content"><strong>Pastikan Shift Kasir Sudah Dibuka</strong><p>Cek teks kecil di bawah nama toko. Jika tertera <code>Shift Aktif: Kasir 1 (...)</code>, Anda siap melayani pembeli. Jika tertulis shift belum dibuka, buka dulu di tab <strong>Shift &amp; Kas</strong>.</p></div></div>
+        </div>
+      </article>
+
+      <!-- A.2 -->
+      <article class="section-card" id="a2-alur" data-group="mudah">
+        <span class="section-kicker">Bagian A.2</span>
+        <h2>Alur 5 Langkah Melayani Pembeli</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Langkah</th><th>Yang Dilakukan Kasir</th><th>Tombol / Area</th></tr></thead>
+            <tbody>
+              <tr><td class="nowrap"><strong>1. Pilih Barang</strong></td><td>Ketuk kartu produk yang dipesan. Bisa cari manual, pilih kategori (<code>Semua</code>, <code>Minuman</code>, <code>Makanan</code>, <code>Paket/Bundle</code>, geser ke <code>Snack</code> / <code>Lainnya</code>), atau tap <strong>ikon kamera</strong> untuk scan barcode.</td><td>Tab <strong>Kasir</strong></td></tr>
+              <tr><td class="nowrap"><strong>2. Cek Keranjang</strong></td><td>Ketuk bilah hijau <span class="ui-btn green">Keranjang</span> di bawah. Atur jumlah (<span class="ui-btn">-</span>/<span class="ui-btn">+</span>), <span class="ui-btn green">+ Diskon / Catatan item</span>, diskon/kupon (tekan <span class="ui-btn">Cek</span>). Tap <span class="ui-btn amber">Simpan Draft</span> bila belum bayar, atau <span class="ui-btn green">Bayar Rp ...</span>.</td><td>Bilah <span class="ui-btn green">Keranjang</span></td></tr>
+              <tr><td class="nowrap"><strong>3. Terima Bayar</strong></td><td>Pilih metode (<code>Tunai</code>, <code>QRIS</code>, <code>GoPay</code>, <code>OVO</code>, <code>DANA</code>, <code>Debit</code>, <code>Kredit</code>) atau <span class="ui-btn">+ Split Bill</span>. Untuk tunai, ketuk <span class="ui-btn">Uang Pas</span>, <span class="ui-btn">Rp 60.000</span>, atau <span class="ui-btn">Rp 100.000</span>. Cek <strong>Kembalian</strong>.</td><td><span class="ui-btn green">Selesaikan Pembayaran</span></td></tr>
+              <tr><td class="nowrap"><strong>4. Kirim / Cetak</strong></td><td>Terbit <code>Struk PS-YYYYMMDD-NNN</code>. Kirim ke WA pembeli (<span class="ui-btn green">Kirim Struk via WhatsApp</span>), <span class="ui-btn">Salin Teks</span>, atau <span class="ui-btn">Cetak 58mm</span> / <code>80mm</code>.</td><td>Modal <strong>Struk</strong></td></tr>
+              <tr><td class="nowrap"><strong>5. Selesai</strong></td><td>Pastikan struk sudah terkirim/tercetak, lalu ketuk <span class="ui-btn">Selesai</span> agar layar bersih untuk pelanggan berikutnya.</td><td><span class="ui-btn">Selesai</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- A.3 -->
+      <article class="section-card" id="a3-contoh" data-group="mudah">
+        <span class="section-kicker">Bagian A.3</span>
+        <h2>Contoh Transaksi Nyata (Studi Kasus <code>Kedai ku</code>)</h2>
+        <p class="section-intro">
+          Pembeli memesan <strong>1 Es Teh Manis Jumbo</strong> (Rp 6.000) + <strong>1 Paket Hemat Kopi + Roti</strong> (Rp 29.000) + <strong>1 Roti Bakar Coklat Keju</strong> (Rp 15.000) = <strong>Rp 50.000</strong>.
+        </p>
+        <div class="scenario-grid">
+          <div class="scenario-card"><div class="sc-title">Skenario A &bull; Uang Pas</div><div>Ketuk <span class="ui-btn">Uang Pas</span> &rarr; <code>50000</code></div><div class="sc-change">Kembalian: Rp 0</div></div>
+          <div class="scenario-card"><div class="sc-title">Skenario B &bull; Bayar Rp 60.000</div><div>Ketuk <span class="ui-btn">Rp 60.000</span></div><div class="sc-change">Kembalian: Rp 10.000</div></div>
+          <div class="scenario-card"><div class="sc-title">Skenario C &bull; Bayar Rp 100.000</div><div>Ketuk <span class="ui-btn">Rp 100.000</span></div><div class="sc-change">Kembalian: Rp 50.000</div></div>
+        </div>
+        <p style="font-size:.86rem;color:var(--text-2);margin:.55rem 0 0;">
+          Setelah ketuk <span class="ui-btn green">Selesaikan Pembayaran</span>, muncul <code>Struk PS-20261229-001</code> dengan footer <em>Terima kasih telah berbelanja!</em> &bull; <em>Jam Buka: 08:00 - 21:00</em>.
+        </p>
+      </article>
+
+      <!-- A.4 -->
+      <article class="section-card" id="a4-aturan" data-group="mudah">
+        <span class="section-kicker amber">Bagian A.4 &amp; A.5</span>
+        <h2>Aturan Emas Shift &amp; 5 Kesalahan Pemula</h2>
+        <ul style="margin:.35rem 0 .9rem;padding-left:1.2rem;font-size:.89rem;color:var(--text-2);">
+          <li><strong>Pagi:</strong> Tab <strong>Shift &amp; Kas</strong> &rarr; pastikan status <span class="ui-btn green">BUKA</span> dan <code>Saldo Awal</code> cocok dengan uang modal kembalian.</li>
+          <li><strong>Uang Masuk Tambahan:</strong> Tambah modal receh &rarr; <span class="ui-btn green">+ Setor Kas</span>.</li>
+          <li><strong>Uang Keluar Laci:</strong> Beli es batu / galon / setor siang &rarr; <span class="ui-btn red">&minus; Tarik Kas</span>.</li>
+          <li><strong>Malam:</strong> <span class="ui-btn amber">Tutup Shift &amp; Hitung Kas Fisik</span> &rarr; cocokkan uang fisik laci dengan <code>Saldo Akhir Sistem</code>.</li>
+          <li><strong>Wajib Sebelum Pulang:</strong> Tab <strong>Pengaturan</strong> &rarr; <span class="ui-btn green">Kirim / Export Backup</span> &rarr; kirim file <code>.json</code> ke <strong>WA Pusat</strong>.</li>
+        </ul>
+        <div class="callout danger">
+          <strong class="c-title">⛔ 5 Kesalahan yang Wajib Dihindari</strong>
+          <ol>
+            <li><strong>Menghapus data situs Chrome (<em>Clear Site Data</em>)</strong> sebelum backup terkirim ke WA Pusat.</li>
+            <li><strong>Lupa menekan <span class="ui-btn">Cek</span></strong> setelah mengetik kode kupon promo (misalnya <code>HEMAT10</code>).</li>
+            <li><strong>Lupa mencatat <span class="ui-btn green">+ Setor Kas</span> / <span class="ui-btn red">&minus; Tarik Kas</span></strong> sehingga kas fisik terlihat selisih.</li>
+            <li><strong>Menyamakan QRIS/GoPay/OVO/DANA/Debit/Kredit dengan uang tunai di laci.</strong></li>
+            <li><strong>Menekan <span class="ui-btn">Selesai</span> sebelum struk selesai dikirim/dicetak</strong> saat pembeli meminta nota.</li>
+          </ol>
+        </div>
+      </article>
+
+      <!-- BAGIAN B -->
+      <div class="part-banner part-b" id="bagian-b" data-group="detail">
+        <div>
+          <span class="tag">Bagian B &bull; Versi Detail</span>
+          <h2>Manual Operasional Lengkap (Pemilik &amp; Supervisor)</h2>
+          <p>Seluruh konfigurasi asli v1.1.0: PPN (Exclude/Include), 7 metode bayar, kupon dengan minimal belanja, mutasi kas, Restore Merge vs Replace, dan 11 aksi yang dilindungi PIN.</p>
+        </div>
+        <span class="part-badge">Akurasi Tinggi</span>
+      </div>
+
+      <!-- B.1 -->
+      <article class="section-card" id="b1-pwa" data-group="detail">
+        <span class="section-kicker">Bagian B.1</span>
+        <h2>Instalasi PWA, Mode Offline &amp; Status Perangkat</h2>
+        <div class="split-guide">
+          <div>
+            <ol style="font-size:.89rem;color:var(--text-2);padding-left:1.2rem;margin:.2rem 0 .9rem;">
+              <li>Buka aplikasi pertama kali saat internet aktif agar Service Worker (<code>sw.js</code>) menyimpan file antarmuka ke perangkat.</li>
+              <li>Ketuk <span class="ui-btn green">Pasang</span> di pojok kanan atas atau <strong>Pengaturan &rarr; <span class="ui-btn green">Pasang Aplikasi di HP</span></strong>.</li>
+              <li>Jika tombol tidak muncul, tekan menu Chrome (&vellip;) &rarr; <em>Tambahkan ke layar utama / Instal aplikasi</em>.</li>
+              <li>Bila muncul pembaruan aplikasi di versi mendatang, muat ulang dari banner pembaruan Service Worker agar cache selalu mutakhir.</li>
+            </ol>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Indikator Status PWA</th><th>Contoh Layar</th><th>Arti</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Versi Halaman</strong></td><td><code>v1.1.0</code></td><td>Edisi aplikasi yang terpasang.</td></tr>
+                  <tr><td><strong>Penyimpanan Persisten</strong></td><td><code>Standar Browser</code></td><td>Data tersimpan lokal di <code>PanduSakuDB</code> (IndexedDB). Aman saat tab ditutup, tapi tetap wajib backup ke WA Pusat setiap malam.</td></tr>
+                  <tr><td><strong>Dukungan Scan Kamera</strong></td><td><code>Didukung</code></td><td>Browser mendukung akses kamera untuk memindai barcode dari tab Kasir.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="phone-col">
+            <figure class="phone-frame" style="margin:0 auto;">
+              <div class="phone-screen" data-lb="7">
+                <img src="pengaturan.jpg" alt="Tab Pengaturan PanduSaku Kasir v1.1.0" loading="lazy">
+                <span class="zoom-hint">🔍 Perbesar</span>
+                <div class="img-fallback">Pastikan <code>pengaturan.jpg</code> ada satu folder.</div>
+              </div>
+            </figure>
+            <div class="phone-caption"><strong>Tab Pengaturan</strong> (<code>pengaturan.jpg</code>)</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- B.2 -->
+      <article class="section-card" id="b2-pengaturan" data-group="detail">
+        <span class="section-kicker">Bagian B.2</span>
+        <h2>Profil Usaha, PPN &amp; Semua Kolom <code>Ubah Pengaturan Usaha</code></h2>
+        <p class="section-intro">
+          Ketuk <span class="ui-btn green">Ubah Pengaturan Usaha</span> pada tab <strong>Pengaturan</strong> (bila PIN aktif, sistem meminta verifikasi PIN pemilik terlebih dahulu). Berikut seluruh kolom resmi yang tersedia di v1.1.0:
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Kolom Pengaturan</th><th>Default / Contoh</th><th>Fungsi &amp; Cara Pengisian</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Nama Usaha *</strong></td><td><code>Kedai ku</code></td><td>Wajib diisi. Muncul di header aplikasi dan judul struk.</td></tr>
+              <tr><td><strong>Alamat &amp; No. Telp Struk</strong></td><td>Opsional</td><td>Dicetak di bagian header struk nota untuk informasi lokasi &amp; kontak pelanggan.</td></tr>
+              <tr><td><strong>No. WA Pusat *</strong></td><td><code>6285285995073</code> <em>(contoh layar uji)</em></td><td>Wajib diisi, format awalan <code>62</code> tanpa <code>+</code>/spasi. Tujuan kirim arsip backup <code>.json</code> &amp; rekap shift.</td></tr>
+              <tr><td><strong>Daftar Petugas</strong></td><td>Pisahkan koma</td><td>Daftar nama kasir (misal: <code>Kasir 1, Kasir 2, Ani</code>) untuk pilihan saat membuka shift baru.</td></tr>
+              <tr><td><strong>PIN Pemilik</strong></td><td>Kosong (<code>Tanpa PIN</code>) atau <code>4&ndash;6 digit</code></td><td>Mengunci 11 tindakan penting agar tidak bisa diubah/dihapus tanpa izin pemilik.</td></tr>
+              <tr><td><strong>Retensi Transaksi (hari)</strong></td><td><code>2</code> hari</td><td>Batas umur transaksi final sebelum layak dibersihkan setelah backup terkirim.</td></tr>
+              <tr><td><strong>Status PKP (Pajak PPN)</strong></td><td><code>Non-PKP</code></td><td>Nonaktifkan bila usaha Non-PKP. Aktifkan bila usaha memungut PPN otomatis.</td></tr>
+              <tr><td><strong>Mode PPN &amp; Tarif PPN (%)</strong></td><td><code>Exclude</code> &bull; <code>11%</code></td><td><strong>Exclude</strong>: PPN ditambahkan di atas harga setelah diskon. <strong>Include</strong>: harga sudah termasuk PPN (DPP dihitung mundur).</td></tr>
+              <tr><td><strong>Lebar Kertas Printer Thermal</strong></td><td><code>58mm</code> (opsi <code>80mm</code>)</td><td>Menyesuaikan tata letak cetak thermal dan label tombol (<span class="ui-btn">Cetak 58mm</span> / <code>80mm</code>).</td></tr>
+              <tr><td><strong>4 Kolom Footer Struk</strong></td><td>Ucapan &amp; Jam Buka</td><td><em>Footer Ucapan Terima Kasih</em>, <em>Footer Jam Buka</em>, <em>Footer Medsos</em>, dan <em>Footer Info Promo / Kupon</em>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- WA FORMATTER -->
+        <div class="tool-panel no-print">
+          <div class="tool-panel-title">
+            <h4>📱 Alat Bantu: Perapih Format Nomor WhatsApp</h4>
+            <span style="font-size:.73rem;color:var(--text-3);">Otomatis ubah 08 / +62 menjadi 62...</span>
+          </div>
+          <div class="wa-row">
+            <input type="text" id="waRaw" placeholder="Ketik/tempel nomor, mis: 0812-3456-7890 atau +62 857 8209 4144" aria-label="Nomor WhatsApp mentah">
+            <button type="button" class="btn-sm primary" id="waConvertBtn">Rapikan</button>
+          </div>
+          <div class="wa-output" id="waOutput" style="display:none;">
+            <span>Format siap pakai: <strong id="waFormatted" style="font-family:monospace;font-size:1rem;color:var(--emerald-deep);"></strong></span>
+            <div style="display:flex;gap:.4rem;">
+              <button type="button" class="btn-sm" id="waCopyBtn">Salin Nomor</button>
+              <a href="#" id="waTestLink" target="_blank" rel="noopener" class="btn-sm primary" style="text-decoration:none;">Coba Buka WA</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- B.3 -->
+      <article class="section-card" id="b3-produk" data-group="detail">
+        <span class="section-kicker">Bagian B.3</span>
+        <h2>Katalog Produk, HPP/Margin &amp; Kupon/Promo</h2>
+        <div class="split-guide reverse">
+          <div>
+            <h4>1. Sub-Tab <code>Produk (5)</code></h4>
+            <p style="font-size:.87rem;color:var(--text-2);margin:.15rem 0 .45rem;">Formulir <span class="ui-btn green">+ Tambah Produk</span> berisi 5 kolom utama:</p>
+            <ul style="font-size:.86rem;color:var(--text-2);padding-left:1.2rem;margin:.15rem 0 .7rem;">
+              <li><strong>Nama Produk *</strong> (wajib)</li>
+              <li><strong>Kode Barcode (unik)</strong> &mdash; dipakai pencarian &amp; scanner</li>
+              <li><strong>Kategori</strong> &mdash; bawaan: <code>Makanan</code>, <code>Minuman</code>, <code>Snack</code>, <code>Paket/Bundle</code>, <code>Lainnya</code></li>
+              <li><strong>Harga Pokok / HPP (Rp)</strong> &mdash; modal per unit</li>
+              <li><strong>Harga Jual (Rp) *</strong> &mdash; wajib; margin dihitung otomatis</li>
+            </ul>
+            <p style="font-size:.85rem;color:var(--text-2);margin:0 0 .8rem;">Setiap kartu memiliki tombol <span class="ui-btn">Ubah</span> dan <span class="ui-btn red">Hapus</span>.</p>
+
+            <h4>2. Sub-Tab <code>Kupon / Promo (0)</code></h4>
+            <p style="font-size:.87rem;color:var(--text-2);margin:.15rem 0 .4rem;">Formulir <strong>Tambah Kupon Promo</strong> berisi:</p>
+            <ul style="font-size:.86rem;color:var(--text-2);padding-left:1.2rem;margin:.15rem 0 0;">
+              <li><strong>Kode Kupon (otomatis huruf besar) *</strong> (misal: <code>HEMAT10</code>) &mdash; terkunci setelah dibuat agar riwayat konsisten.</li>
+              <li><strong>Nama Promo *</strong> (misal: <em>Diskon Akhir Pekan</em>).</li>
+              <li><strong>Tipe Potongan</strong> (<code>Nominal (Rp)</code> atau <code>Persen (%)</code>) &amp; <strong>Nilai Potongan *</strong>.</li>
+              <li><strong>Minimal Belanja (Rp)</strong> &mdash; kupon hanya aktif bila subtotal memenuhi syarat.</li>
+            </ul>
+          </div>
+          <div class="phone-col">
+            <figure class="phone-frame" style="margin:0 auto;">
+              <div class="phone-screen" data-lb="5">
+                <img src="daftar%20produk.jpg" alt="Tab Produk PanduSaku Kasir" loading="lazy">
+                <span class="zoom-hint">🔍 Perbesar</span>
+                <div class="img-fallback">Pastikan <code>daftar produk.jpg</code> ada satu folder.</div>
+              </div>
+            </figure>
+            <div class="phone-caption"><strong>Tab Produk</strong> (<code>daftar produk.jpg</code>)</div>
+          </div>
+        </div>
+
+        <h4>Verifikasi HPP &amp; Margin Katalog Contoh (<code>Kedai ku</code>)</h4>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Nama Produk</th><th>Barcode</th><th>Kategori</th><th class="num">HPP</th><th class="num">Harga Jual</th><th class="num">Margin</th><th class="num">% Kotor</th></tr></thead>
+            <tbody>
+              <tr><td>Es Teh Manis Jumbo</td><td><code>8991001002</code></td><td>Minuman</td><td class="num">Rp 2.000</td><td class="num">Rp 6.000</td><td class="num strong-green">Rp 4.000</td><td class="num">66,7%</td></tr>
+              <tr><td>Kopi Susu Gula Aren</td><td><code>8991001001</code></td><td>Minuman</td><td class="num">Rp 8.000</td><td class="num">Rp 18.000</td><td class="num strong-green">Rp 10.000</td><td class="num">55,6%</td></tr>
+              <tr><td>Nasi Goreng Spesial</td><td><code>8991001004</code></td><td>Makanan</td><td class="num">Rp 11.000</td><td class="num">Rp 22.000</td><td class="num strong-green">Rp 11.000</td><td class="num">50,0%</td></tr>
+              <tr><td>Paket Hemat Kopi + Roti</td><td><code>8991001005</code></td><td>Paket/Bundle</td><td class="num">Rp 14.500</td><td class="num">Rp 29.000</td><td class="num strong-green">Rp 14.500</td><td class="num">50,0%</td></tr>
+              <tr><td>Roti Bakar Coklat Keju</td><td><code>8991001003</code></td><td>Snack</td><td class="num">Rp 7.000</td><td class="num">Rp 15.000</td><td class="num strong-green">Rp 8.000</td><td class="num">53,3%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout">
+          <strong class="c-title">💡 Strategi Paket/Bundle</strong>
+          <code>Paket Hemat Kopi + Roti</code> dijual Rp 29.000 (hemat <strong>Rp 4.000</strong> dibanding beli terpisah Rp 18.000 + Rp 15.000 = Rp 33.000) dengan margin tetap <strong>50,0%</strong>.
+        </div>
+      </article>
+
+      <!-- B.4 -->
+      <article class="section-card" id="b4-transaksi" data-group="detail">
+        <span class="section-kicker">Bagian B.4</span>
+        <h2>Transaksi Lengkap: Keranjang, 7 Metode Bayar, Split Bill &amp; Struk</h2>
+
+        <h3>1. Keranjang Belanja</h3>
+        <div class="split-guide">
+          <div>
+            <ul style="font-size:.88rem;color:var(--text-2);padding-left:1.2rem;margin:.2rem 0 .7rem;">
+              <li>Atur kuantitas (<span class="ui-btn">-</span> / <span class="ui-btn">+</span>) atau ketuk <span class="ui-btn green">+ Diskon / Catatan item</span> untuk potongan &amp; instruksi per barang.</li>
+              <li><strong>Diskon Nota:</strong> Pilih tipe (contoh: <code>Nominal (Rp)</code>) lalu isi <code>Nilai Diskon Nota</code>.</li>
+              <li><strong>Kode Kupon / Promo:</strong> Ketik kode (mis. <code>HEMAT10</code>) &rarr; <strong>wajib ketuk <span class="ui-btn">Cek</span></strong>. Potongan kupon dihitung setelah diskon nota.</li>
+              <li><strong>Catatan Transaksi (opsional):</strong> Misal <em>Kurang es, bungkus pisah</em>.</li>
+              <li><strong><span class="ui-btn amber">Simpan Draft</span>:</strong> Menyimpan pesanan sementara (dan saat dibuka kembali akan tampil status <em>Melanjutkan Draft</em>).</li>
+            </ul>
+          </div>
+          <div class="phone-col">
+            <figure class="phone-frame" style="margin:0 auto;">
+              <div class="phone-screen" data-lb="2">
+                <img src="keranjang.jpg" alt="Modal Keranjang Belanja" loading="lazy">
+                <span class="zoom-hint">🔍 Perbesar</span>
+                <div class="img-fallback">Pastikan <code>keranjang.jpg</code> ada satu folder.</div>
+              </div>
+            </figure>
+            <div class="phone-caption"><strong>Keranjang Belanja</strong> (<code>keranjang.jpg</code>)</div>
+          </div>
+        </div>
+
+        <h3>2. Pembayaran, 7 Metode Resmi &amp; <code>+ Split Bill</code></h3>
+        <div class="split-guide reverse">
+          <div>
+            <p style="font-size:.86rem;color:var(--text-2);margin:.15rem 0 .35rem;"><strong>7 Metode Pembayaran Bawaan v1.1.0:</strong></p>
+            <div class="badge-row">
+              <span class="method-chip cash">Tunai</span>
+              <span class="method-chip">QRIS</span>
+              <span class="method-chip">GoPay</span>
+              <span class="method-chip">OVO</span>
+              <span class="method-chip">DANA</span>
+              <span class="method-chip">Debit</span>
+              <span class="method-chip">Kredit</span>
+            </div>
+            <ol style="font-size:.87rem;color:var(--text-2);padding-left:1.2rem;margin:.6rem 0 .6rem;">
+              <li>Periksa <strong>Total Tagihan</strong> (mis. <code>Rp 50.000</code>).</li>
+              <li>Untuk pembayaran campuran, ketuk <span class="ui-btn">+ Split Bill</span> (mis. <code>Tunai 20000</code> + <code>QRIS 30000</code>). Pastikan badge <span class="ui-btn green">Jumlah pas ✓</span> tampil.</li>
+              <li>Kotak <code>Uang Tunai Diterima</code> otomatis hanya membaca <strong>porsi tunai</strong> (termasuk tombol cepat <span class="ui-btn">Uang Pas</span>, <span class="ui-btn">Rp 60.000</span>, <span class="ui-btn">Rp 100.000</span>).</li>
+              <li>Isi <code>No. WhatsApp Konsumen</code> bila diminta (opsional), lalu ketuk <span class="ui-btn green">Selesaikan Pembayaran</span>.</li>
+            </ol>
+          </div>
+          <div class="phone-col">
+            <figure class="phone-frame" style="margin:0 auto;">
+              <div class="phone-screen" data-lb="3">
+                <img src="pembayaran.jpg" alt="Modal Pembayaran dengan Split Bill" loading="lazy">
+                <span class="zoom-hint">🔍 Perbesar</span>
+                <div class="img-fallback">Pastikan <code>pembayaran.jpg</code> ada satu folder.</div>
+              </div>
+            </figure>
+            <div class="phone-caption"><strong>Pembayaran</strong> (<code>pembayaran.jpg</code>)</div>
+          </div>
+        </div>
+
+        <h3>3. Struk <code>PS-YYYYMMDD-NNN</code>, Batal (Void) &amp; Refund</h3>
+        <div class="split-guide">
+          <div>
+            <ul style="font-size:.87rem;color:var(--text-2);padding-left:1.2rem;margin:.2rem 0 .65rem;">
+              <li><span class="ui-btn green">Kirim Struk via WhatsApp</span> &mdash; kirim teks struk ke nomor format <code>62...</code> di kolom atas tombol.</li>
+              <li><span class="ui-btn">Salin Teks</span> &mdash; salin ke clipboard untuk DM/SMS/email.</li>
+              <li><span class="ui-btn">Cetak 58mm</span> (atau <code>80mm</code>) &mdash; cetak thermal otomatis sesuai pengaturan lebar kertas.</li>
+              <li><span class="ui-btn">Selesai</span> &mdash; tutup struk &amp; kosongkan keranjang.</li>
+            </ul>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Status</th><th>Dampak ke Shift &amp; Kas</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Draft</strong></td><td>Pesanan ditahan sementara; belum masuk omzet maupun kas.</td></tr>
+                  <tr><td><strong>Lunas</strong></td><td>Masuk <code>Penjualan Tunai</code> (laci) atau <code>Penjualan Non-Tunai</code> (digital/kartu).</td></tr>
+                  <tr><td><strong>Batal (Void)</strong></td><td>Menandai nota dibatalkan; angka omzet &amp; kas otomatis disesuaikan (dilindungi PIN bila aktif).</td></tr>
+                  <tr><td><strong>Refund</strong></td><td>Pilih metode pengembalian dana (bisa Tunai maupun non-tunai). Refund tunai mengurangi <code>Saldo Akhir Sistem</code> (dilindungi PIN bila aktif).</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p style="font-size:.77rem;color:var(--text-3);margin:.3rem 0 0;">
+              <em>Catatan visual: tangkapan layar <code>cetak struk.jpg</code> menampilkan bagian bawah/footer pratinjau nota dan tombol kirim struk.</em>
+            </p>
+          </div>
+          <div class="phone-col">
+            <figure class="phone-frame" style="margin:0 auto;">
+              <div class="phone-screen" data-lb="4">
+                <img src="cetak%20struk.jpg" alt="Modal Struk PS-20261229-001" loading="lazy">
+                <span class="zoom-hint">🔍 Perbesar</span>
+                <div class="img-fallback">Pastikan <code>cetak struk.jpg</code> ada satu folder.</div>
+              </div>
+            </figure>
+            <div class="phone-caption"><strong>Modal Struk</strong> (<code>cetak struk.jpg</code>)</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- B.5 -->
+      <article class="section-card" id="b5-shift" data-group="detail">
+        <span class="section-kicker">Bagian B.5</span>
+        <h2>Shift, Mutasi Kas Laci &amp; <code>Ringkasan Harian (Permanen)</code></h2>
+        <div class="split-guide reverse">
+          <div>
+            <p style="font-size:.87rem;color:var(--text-2);margin:.15rem 0 .5rem;">
+              Terdiri atas 3 sub-tab: <strong>Shift Aktif</strong> (berisi 6 metrik, tombol <code>+ Setor Kas</code>, <code>− Tarik Kas</code>, <code>Tutup Shift &amp; Hitung Kas Fisik</code>, <code>Transaksi Shift Ini</code>, dan <code>Mutasi Kas Laci</code>), <strong>Riwayat Shift</strong>, serta <strong>Ringkasan Harian (Permanen)</strong>.
+            </p>
+            <div class="callout info" style="margin:.5rem 0 .7rem;">
+              <strong class="c-title">💾 Ringkasan Harian Bersifat Permanen</strong>
+              Rekap harian di sub-tab <strong>Ringkasan Harian (Permanen)</strong> sangat ringan sehingga <strong>tidak ikut terhapus</strong> saat pembersihan transaksi lama (&ge; 2 hari). Rincian nota per transaksi tetap diarsipkan lewat backup <code>.json</code>.
+            </div>
+            <div class="formula-box">
+              Saldo Akhir Sistem = Saldo Awal + Penjualan Tunai + Setor Kas &minus; Tarik Kas &minus; Refund Tunai
+            </div>
+          </div>
+          <div class="phone-col">
+            <figure class="phone-frame" style="margin:0 auto;">
+              <div class="phone-screen" data-lb="6">
+                <img src="keuangan.jpg" alt="Tab Shift & Kas PanduSaku Kasir" loading="lazy">
+                <span class="zoom-hint">🔍 Perbesar</span>
+                <div class="img-fallback">Pastikan <code>keuangan.jpg</code> ada satu folder.</div>
+              </div>
+            </figure>
+            <div class="phone-caption"><strong>Tab Shift &amp; Kas</strong> (<code>keuangan.jpg</code>)</div>
+          </div>
+        </div>
+
+        <!-- SHIFT CALCULATOR -->
+        <div class="tool-panel no-print">
+          <div class="tool-panel-title">
+            <h4>🧮 Kalkulator Simulasi Rekonsiliasi Kas Shift</h4>
+            <button type="button" class="btn-sm" id="calcResetBtn">Isi Contoh Soal</button>
+          </div>
+          <div class="calc-grid">
+            <div class="field"><label for="cAwal">Saldo Awal (Rp)</label><input type="number" id="cAwal" value="200000" min="0" step="1000"></div>
+            <div class="field"><label for="cTunai">Penjualan Tunai (Rp)</label><input type="number" id="cTunai" value="350000" min="0" step="1000"></div>
+            <div class="field"><label for="cNonTunai">Penjualan Non-Tunai (Rp)</label><input type="number" id="cNonTunai" value="180000" min="0" step="1000"></div>
+            <div class="field"><label for="cSetor">+ Setor Kas (Rp)</label><input type="number" id="cSetor" value="50000" min="0" step="1000"></div>
+            <div class="field"><label for="cTarik">&minus; Tarik Kas (Rp)</label><input type="number" id="cTarik" value="100000" min="0" step="1000"></div>
+            <div class="field"><label for="cRefund">&minus; Refund Tunai (Rp)</label><input type="number" id="cRefund" value="15000" min="0" step="1000"></div>
+            <div class="field"><label for="cFisik">Kas Fisik di Laci (Rp)</label><input type="number" id="cFisik" value="485000" min="0" step="1000"></div>
+          </div>
+          <div class="calc-result">
+            <div class="cr-box"><span class="lbl">Saldo Akhir Sistem (Target Laci)</span><span class="val ok" id="resSistem">Rp 485.000</span></div>
+            <div class="cr-box"><span class="lbl">Selisih (Fisik &minus; Sistem)</span><span class="val ok" id="resSelisih">Rp 0 (PAS)</span></div>
+            <div class="cr-box"><span class="lbl">Omzet Kotor / Bersih</span><span class="val" id="resOmzet" style="font-size:1rem;">Rp 530.000 / Rp 515.000</span></div>
+            <div class="cr-note" id="resNote"></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- B.6 -->
+      <article class="section-card" id="b6-backup" data-group="detail">
+        <span class="section-kicker amber">Bagian B.6</span>
+        <h2>Backup, <code>Backup Viewer</code>, Restore (<em>Merge vs Replace</em>) &amp; Retensi</h2>
+        <div class="mini-grid">
+          <div class="mini-card">
+            <div class="mc-icon">📤</div>
+            <h4>1. Kirim / Export Backup</h4>
+            <p>Unduh/kirim arsip database lengkap berformat <code>.json</code> ke <strong>WA Pusat</strong>. Di modal ini juga tersedia tombol <strong>Bersihkan Transaksi &ge; N Hari</strong> yang aktif setelah langkah backup selesai.</p>
+          </div>
+          <div class="mini-card">
+            <div class="mc-icon">👁️</div>
+            <h4>2. Backup Viewer (Read-Only)</h4>
+            <p>Buka &amp; cari isi file backup <code>.json</code> arsip lama secara <strong>baca-saja</strong> tanpa menyentuh atau menimpa transaksi yang sedang berjalan di kasir.</p>
+          </div>
+          <div class="mini-card">
+            <div class="mc-icon">♻️</div>
+            <h4>3. Import / Restore Database JSON</h4>
+            <p>Menyediakan <strong>2 mode resmi</strong>:<br>
+              &bull; <strong>Gabung (Merge)</strong> &mdash; tambah/perbarui tanpa menghapus data lain.<br>
+              &bull; <strong>Timpa (Replace)</strong> &mdash; hapus seluruh data lama &amp; ganti dari file.</p>
+          </div>
+        </div>
+        <div class="callout danger">
+          <strong class="c-title">⚠️ Aturan Wajib Sebelum Replace &amp; Pembersihan Data</strong>
+          <ul>
+            <li>Selalu pilih <strong>Gabung (Merge)</strong> bila tidak ingin kehilangan data baru di HP. Gunakan <strong>Timpa (Replace)</strong> hanya saat memulihkan penuh ke HP baru atau kondisi darurat setelah yakin backup terbaru aman.</li>
+            <li>Jangan jalankan <strong>Bersihkan Transaksi &ge; 2 Hari</strong> sebelum file <code>.json</code> terkirim ke WA Pusat (simpan juga salinan mingguan di Google Drive).</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- B.7 -->
+      <article class="section-card" id="b7-keamanan" data-group="detail">
+        <span class="section-kicker slate">Bagian B.7</span>
+        <h2>11 Aksi yang Dilindungi PIN Pemilik &amp; Privasi Pelanggan</h2>
+        <p class="section-intro">
+          Jika kolom <strong>PIN Pemilik (4&ndash;6 digit)</strong> diisi di <strong>Pengaturan</strong> (menggantikan status <span class="ui-btn">Tanpa PIN</span>), seluruh <strong>11 tindakan sensitif</strong> berikut otomatis meminta verifikasi PIN:
+        </p>
+        <ol class="pin-grid">
+          <li>Menambah produk baru</li>
+          <li>Mengubah data / harga produk</li>
+          <li>Menghapus produk</li>
+          <li>Menambah kupon promo</li>
+          <li>Mengubah kupon promo</li>
+          <li>Menghapus kupon promo</li>
+          <li>Membatalkan (<em>void</em>) nota transaksi</li>
+          <li>Melakukan <em>refund</em> nota transaksi</li>
+          <li>Membersihkan transaksi lama (&ge; retensi)</li>
+          <li>Membuka edit Pengaturan Usaha</li>
+          <li>Melakukan Restore database JSON</li>
+        </ol>
+        <div class="callout" style="margin-top:.85rem;">
+          <strong class="c-title">🔒 Privasi Nomor Pelanggan</strong>
+          Nomor WhatsApp pembeli yang diketik saat pembayaran hanya digunakan untuk mengirim struk transaksi tersebut&mdash;tidak dikirim ke server pihak ketiga.
+        </div>
+      </article>
+
+      <!-- BAGIAN C -->
+      <div class="part-banner part-c" id="bagian-c" data-group="bantuan">
+        <div>
+          <span class="tag">Bagian C &bull; Bantuan &amp; SOP</span>
+          <h2>Troubleshooting, FAQ, Glosarium &amp; Checklist SOP</h2>
+          <p>Solusi praktis kendala di meja kasir, pertanyaan umum, istilah mudah, dan daftar periksa harian yang tersimpan otomatis.</p>
+        </div>
+        <span class="part-badge">Siap Cetak</span>
+      </div>
+
+      <!-- C.1 -->
+      <article class="section-card" id="c1-trouble" data-group="bantuan">
+        <span class="section-kicker">Bagian C.1</span>
+        <h2>Panduan Troubleshooting Cepat</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Kendala</th><th>Penyebab Umum</th><th>Langkah Solusi</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Kamera barcode tidak terbuka</strong></td><td>Izin kamera ditolak atau dipakai app lain.</td><td>Setel izin <strong>Kamera</strong> di Pengaturan Situs Chrome ke <strong>Izinkan</strong>, tutup app kamera lain, muat ulang. Cadangan: cari manual.</td></tr>
+              <tr><td><strong>Barcode sulit terbaca</strong></td><td>Redup, terlalu dekat, atau lensa kotor.</td><td>Lap lensa, beri cahaya terang, beri jarak 10&ndash;15 cm hingga fokus.</td></tr>
+              <tr><td><strong>Kupon promo tidak memotong</strong></td><td>Lupa ketuk <span class="ui-btn">Cek</span>, kode salah, nonaktif, atau belum capai minimal belanja.</td><td>Periksa spasi, ketuk <span class="ui-btn">Cek</span>, lalu cek syarat <em>Minimal Belanja (Rp)</em> di tab <strong>Produk &rarr; Kupon / Promo</strong>.</td></tr>
+              <tr><td><strong>Struk WA gagal terkirim</strong></td><td>Format nomor salah, Offline, atau WA belum terpasang.</td><td>Ubah ke awalan <code>62</code> tanpa <code>+</code>/spasi. Saat offline, pakai <span class="ui-btn">Salin Teks</span> sementara.</td></tr>
+              <tr><td><strong>Printer 58mm tidak cetak / terpotong</strong></td><td>Bluetooth putus atau setting masih 80mm.</td><td>Cek pairing Bluetooth, kertas, dan pastikan Pengaturan tertulis <code>Kertas: 58mm</code>.</td></tr>
+              <tr><td><strong>Kas fisik selisih saat tutup shift</strong></td><td>Lupa setor/tarik kas, salah metode bayar, atau salah kembalian.</td><td>Audit <code>Transaksi Shift Ini</code> dan <code>Mutasi Kas Laci</code>, cocokkan nota belanja fisik, lalu catat selisih.</td></tr>
+              <tr><td><strong>Header tertulis <em>Offline</em></strong></td><td>Kuota habis / Wi-Fi mati.</td><td>Tetap bertransaksi normal. Saat online lagi, segera kirim backup <code>.json</code> ke WA Pusat.</td></tr>
+              <tr><td><strong>Data mendadak kosong</strong></td><td>Data situs terhapus, Incognito, atau beda browser.</td><td>Pulihkan lewat <span class="ui-btn">Import / Restore Database JSON</span> dari file terakhir di WA Pusat.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- C.2 -->
+      <article class="section-card" id="c2-faq" data-group="bantuan">
+        <span class="section-kicker">Bagian C.2</span>
+        <h2>Pertanyaan yang Sering Diajukan (FAQ)</h2>
+        <details class="faq-item"><summary>Apakah ada biaya langganan bulanan atau biaya API WhatsApp?</summary><div class="faq-body">Tidak. Aplikasi berjalan lokal di browser dan mengirim struk/backup lewat tautan WhatsApp perangkat tanpa API berbayar.</div></details>
+        <details class="faq-item"><summary>Apakah data aman saat HP tidak ada sinyal / kuota habis?</summary><div class="faq-body">Ya. Semua transaksi, produk, dan shift tersimpan di <code>PanduSakuDB</code> (IndexedDB lokal). Internet hanya diperlukan untuk mengirim pesan WhatsApp atau memuat pembaruan aplikasi.</div></details>
+        <details class="faq-item"><summary>Apa bedanya Mode Gabung (Merge) dan Timpa (Replace) saat Restore?</summary><div class="faq-body"><strong>Gabung (Merge)</strong> menambahkan atau memperbarui data dari file backup tanpa menghapus data lain yang ada di perangkat. <strong>Timpa (Replace)</strong> menghapus seluruh data lama lalu menggantinya 100% dari isi file backup.</div></details>
+        <details class="faq-item"><summary>Apakah Ringkasan Harian ikut hilang saat transaksi &ge; 2 hari dibersihkan?</summary><div class="faq-body">Tidak. Sub-tab <strong>Ringkasan Harian (Permanen)</strong> sengaja dipertahankan karena ukurannya sangat ringan. Untuk melihat rincian nota lama, buka file backup <code>.json</code> di <strong>Backup Viewer</strong>.</div></details>
+        <details class="faq-item"><summary>Bagaimana jika lupa PIN Pemilik?</summary><div class="faq-body">Simpan catatan PIN Pemilik (4&ndash;6 digit) di tempat pribadi aman milik pemilik toko, karena aplikasi berjalan 100% lokal tanpa server reset sandi. Bila memang darurat dan punya backup <code>.json</code>, pemilik tetap dapat mengatur ulang lewat perangkat/pemulihan penuh sesuai prosedur teknis.</div></details>
+        <details class="faq-item"><summary>Bisakah dipakai di dua HP sekaligus secara sinkron otomatis?</summary><div class="faq-body">Tidak secara otomatis karena tidak memakai server cloud. Gunakan Export Backup di HP A lalu Import (Merge/Replace) di HP B untuk memindahkan katalog atau arsip.</div></details>
+      </article>
+
+      <!-- C.3 -->
+      <article class="section-card" id="c3-glosarium" data-group="bantuan">
+        <span class="section-kicker slate">Bagian C.3</span>
+        <h2>Glosarium Istilah</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Istilah</th><th>Arti Sederhana</th></tr></thead>
+            <tbody>
+              <tr><td><strong>PWA / Offline-First</strong></td><td>Aplikasi web yang bisa dipasang ke layar utama HP dan berjalan tanpa internet.</td></tr>
+              <tr><td><strong>PanduSakuDB (IndexedDB)</strong></td><td>Database lokal browser tempat 7 kelompok data toko tersimpan.</td></tr>
+              <tr><td><strong>HPP &amp; Margin</strong></td><td>HPP = modal per unit; Margin = Harga Jual &minus; HPP (estimasi laba kotor).</td></tr>
+              <tr><td><strong>Split Bill</strong></td><td>Membayar 1 transaksi memakai beberapa metode sekaligus (mis. Tunai + QRIS).</td></tr>
+              <tr><td><strong>Draft / Void / Refund</strong></td><td>Draft = ditahan sementara; Void/Batal = nota dibatalkan; Refund = uang dikembalikan.</td></tr>
+              <tr><td><strong>PKP / Exclude / Include</strong></td><td>Status pajak PPN. Exclude menambah PPN di atas harga; Include sudah termasuk PPN.</td></tr>
+              <tr><td><strong>Retensi &amp; Permanen</strong></td><td>Rincian transaksi &ge; 2 hari bisa dibersihkan usai backup; Ringkasan Harian tetap permanen.</td></tr>
+              <tr><td><strong>Merge / Replace</strong></td><td>Dua mode Import JSON: <em>Merge</em> menggabung data, <em>Replace</em> menimpa seluruh data lama.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- C.4 -->
+      <article class="section-card" id="c4-sop" data-group="bantuan">
+        <span class="section-kicker">Bagian C.4</span>
+        <h2>Checklist SOP Operasional Interaktif</h2>
+        <p class="section-intro">Centang langsung di layar—progres tersimpan otomatis di browser Anda. Cocok juga untuk dicetak dan ditempel di meja kasir.</p>
+        <div style="display:flex;justify-content:flex-end;margin-bottom:.35rem;" class="no-print">
+          <button type="button" class="btn-sm" id="resetSopBtn">↺ Reset Semua Centang</button>
+        </div>
+        <div id="sopContainer"></div>
+      </article>
+
+      <!-- LAMPIRAN -->
+      <article class="section-card" id="lampiran" data-group="detail bantuan">
+        <span class="section-kicker slate">Lampiran Teknis</span>
+        <h2>Arsitektur Internal <code>PanduSaku POS v1.1.0</code></h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Komponen</th><th>Detail Terverifikasi dari Aplikasi v1.1.0</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Database Lokal</strong></td><td>IndexedDB <code>PanduSakuDB</code> (v1) dengan 7 object store: <code>store_settings</code>, <code>products</code>, <code>promos</code>, <code>shifts</code>, <code>cash_movements</code>, <code>transactions</code>, <code>daily_summaries</code>.</td></tr>
+              <tr><td><strong>Service Worker</strong></td><td><code>./sw.js</code> untuk cache offline &amp; deteksi pembaruan versi otomatis.</td></tr>
+              <tr><td><strong>Aset Aplikasi</strong></td><td><code>index.html</code> (aplikasi utama single-file) dan <code>./icon.svg</code> + manifest PWA.</td></tr>
+              <tr><td><strong>Halaman Panduan Ini</strong></td><td><code>https://kharizalaf.github.io/Kasir/tuntun/</code> (<code>index.html</code> + 8 tangkapan layar asli di folder yang sama).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div><strong>PanduSaku Kasir v1.1.0</strong> &mdash; Panduan Resmi <strong>PanduSaku Studio</strong> (29 Desember 2026)</div>
+    <div style="display:flex;gap:.9rem;flex-wrap:wrap;align-items:center;">
+      <a href="https://kharizalaf.github.io/Kasir/" target="_blank" rel="noopener">Buka Aplikasi Kasir</a>
+      <a href="https://wa.me/6285782094144?text=Halo%20PanduSaku%20Studio%2C%20saya%20ingin%20bertanya%20tentang%20PanduSaku%20Kasir." target="_blank" rel="noopener">Bantuan / Masukan WA</a>
+    </div>
+  </footer>
+
+  <nav class="mobile-nav" aria-label="Navigasi cepat bawah">
+    <a href="#bagian-a" data-mnav="mudah"><span>⚡</span><span>Mudah</span></a>
+    <a href="#bagian-b" data-mnav="detail"><span>📘</span><span>Detail</span></a>
+    <a href="#c1-trouble" data-mnav="bantuan"><span>🛠️</span><span>Solusi</span></a>
+    <a href="#c4-sop" data-mnav="bantuan"><span>☑️</span><span>SOP</span></a>
+  </nav>
+
+  <button type="button" id="topBtn" title="Kembali ke atas" aria-label="Kembali ke atas">&uarr;</button>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau gambar layar">
+    <div class="lb-top">
+      <span id="lbCount">1 / 8</span>
+      <button type="button" class="lb-close" id="lbClose" aria-label="Tutup pratinjau">&times;</button>
+    </div>
+    <div class="lb-stage">
+      <button type="button" class="lb-arrow" id="lbPrev" aria-label="Gambar sebelumnya">&lsaquo;</button>
+      <img id="lbImg" src="" alt="">
+      <button type="button" class="lb-arrow" id="lbNext" aria-label="Gambar berikutnya">&rsaquo;</button>
+    </div>
+    <div class="lb-cap" id="lbCap"></div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const GALLERY = [
+        { src: 'pilihan%20produk.jpg', file: 'pilihan produk.jpg', title: '1. Layar Awal Tab Kasir', cap: 'Kondisi awal sebelum item dipilih. Terlihat header Kedai ku, status Online, tombol Pasang, pencarian/scan kamera, dan filter kategori.' },
+        { src: 'pilih%20produk.jpg', file: 'pilih produk.jpg', title: '2. Produk Terpilih di Tab Kasir', cap: '3 item dipilih (tanda lingkaran hijau angka 1). Muncul bilah hijau Keranjang Rp 50.000 di bawah.' },
+        { src: 'keranjang.jpg', file: 'keranjang.jpg', title: '3. Modal Keranjang Belanja', cap: 'Atur qty (-/+), diskon/catatan per item, Diskon Nota, Kode Kupon (wajib tekan Cek), catatan transaksi, Simpan Draft atau Bayar.' },
+        { src: 'pembayaran.jpg', file: 'pembayaran.jpg', title: '4. Modal Pembayaran & Split Bill', cap: 'Total Tagihan Rp 50.000, 7 metode bayar (Tunai, QRIS, GoPay, OVO, DANA, Debit, Kredit), + Split Bill, badge Jumlah pas ✓, tombol cepat tunai & WA opsional.' },
+        { src: 'cetak%20struk.jpg', file: 'cetak struk.jpg', title: '5. Modal Struk PS-20261229-001', cap: 'Bagian bawah/footer struk serta 3 tombol distribusi: Kirim Struk via WhatsApp (awalan 62), Salin Teks, dan Cetak 58mm.' },
+        { src: 'daftar%20produk.jpg', file: 'daftar produk.jpg', title: '6. Tab Produk & HPP/Margin', cap: 'Sub-tab Produk (5) dan Kupon / Promo (0), tombol + Tambah Produk, barcode, kategori, HPP, Margin otomatis, Ubah & Hapus.' },
+        { src: 'keuangan.jpg', file: 'keuangan.jpg', title: '7. Tab Shift & Kas', cap: 'Shift: Kasir 1 (BUKA), 6 metrik kas, + Setor Kas, - Tarik Kas, Tutup Shift & Hitung Kas Fisik, Riwayat Shift & Ringkasan Harian (Permanen).' },
+        { src: 'pengaturan.jpg', file: 'pengaturan.jpg', title: '8. Tab Pengaturan & Status PWA', cap: 'Profil Usaha (Tanpa PIN / 4-6 digit, WA Pusat, Kertas 58/80mm, Retensi 2 hari, Non-PKP/PKP), Backup/Viewer/Restore Merge-Replace, & Status PWA v1.1.0.' }
+      ];
+
+      const TOUR = [
+        { img: 'pilihan%20produk.jpg', file: 'pilihan produk.jpg', lbIdx: 0, title: 'Langkah 1: Buka Tab Kasir', desc: 'Tampilan siap melayani pembeli. Pastikan shift aktif tertulis di bawah nama toko.', points: ['Periksa nama toko (contoh: Kedai ku) dan status Shift Aktif.', 'Filter kategori: Semua, Minuman, Makanan, Paket/Bundle (geser untuk Snack / Lainnya).', 'Ketik nama/barcode atau ketuk ikon kamera untuk scan.'] },
+        { img: 'pilih%20produk.jpg', file: 'pilih produk.jpg', lbIdx: 1, title: 'Langkah 2: Ketuk Produk Pesanan', desc: 'Setiap barang terpilih mendapat tanda lingkaran hijau berisi jumlah.', points: ['Contoh: 1 Es Teh Manis Jumbo + 1 Paket Hemat Kopi + Roti + 1 Roti Bakar Coklat Keju.', 'Bilah hijau bawah langsung menjumlah: 3 Keranjang | Rp 50.000.', 'Ketuk bilah Keranjang untuk meninjau pesanan.'] },
+        { img: 'keranjang.jpg', file: 'keranjang.jpg', lbIdx: 2, title: 'Langkah 3: Cek Keranjang & Kupon', desc: 'Periksa kuantitas, catatan pesanan, diskon item/nota, atau kode promo.', points: ['Atur jumlah (− / +) atau ketuk + Diskon / Catatan item.', 'Isi Kode Kupon / Promo (misal HEMAT10), lalu WAJIB tekan Cek.', 'Tap Simpan Draft jika belum bayar, atau Bayar Rp 50.000.'] },
+        { img: 'pembayaran.jpg', file: 'pembayaran.jpg', lbIdx: 3, title: 'Langkah 4: Terima Pembayaran', desc: 'Pilih 1 dari 7 metode bayar atau gabungkan lewat + Split Bill.', points: ['Untuk tunai, pakai tombol cepat Uang Pas, Rp 60.000, atau Rp 100.000.', 'Jika Split Bill, pastikan tanda hijau Jumlah pas ✓ tampil.', 'Isi WA pembeli (opsional), lalu ketuk Selesaikan Pembayaran.'] },
+        { img: 'cetak%20struk.jpg', file: 'cetak struk.jpg', lbIdx: 4, title: 'Langkah 5: Kirim / Cetak Struk', desc: 'Struk resmi bernomor PS-20261229-001 terbit beserta footer toko.', points: ['Pastikan nomor WA berawalan 62..., lalu ketuk Kirim Struk via WhatsApp.', 'Alternatif: ketuk Salin Teks atau Cetak 58mm (80mm sesuai pengaturan).', 'Ketuk Selesai untuk kembali ke layar kasir bersih.'] }
+      ];
+
+      const SOP_DATA = [
+        { id: 'buka', title: '1. Checklist Buka Toko (Setiap Pagi)', items: [
+          'Baterai HP kasir cukup (minimal 50% / terhubung charger) dan printer thermal siap + ada kertas.',
+          'Buka PanduSaku Kasir dari ikon layar utama (bukan mode Incognito).',
+          'Cek nama toko di header dan tab Shift & Kas → pastikan status BUKA.',
+          'Hitung uang modal kembalian di laci dan cocokkan dengan Saldo Awal.',
+          'Pastikan katalog produk tampil lengkap di tab Kasir.'
+        ]},
+        { id: 'transaksi', title: '2. Checklist Saat Transaksi', items: [
+          'Konfirmasi pesanan, catatan khusus, dan tekan Cek bila ada kode kupon promo.',
+          'Untuk Tunai, sebutkan uang diterima dan cocokkan Kembalian di layar.',
+          'Untuk Split Bill, pastikan indikator hijau Jumlah pas ✓ muncul sebelum Selesaikan Pembayaran.',
+          'Catat segera + Setor Kas atau − Tarik Kas untuk uang laci di luar penjualan.',
+          'Tawarkan Kirim Struk via WhatsApp atau cetak kertas (58mm/80mm).'
+        ]},
+        { id: 'tutup', title: '3. Checklist Tutup Toko (Setiap Malam)', items: [
+          'Pastikan tidak ada transaksi Draft menggantung di daftar Transaksi Shift Ini.',
+          'Buka Shift & Kas → ketuk Tutup Shift & Hitung Kas Fisik.',
+          'Hitung uang fisik laci secara teliti dan periksa selisih (target Rp 0 / Pas).',
+          'Tinjau Ringkasan Harian (Permanen) dan kirim rekap shift ke pemilik.',
+          'Buka Pengaturan → Kirim / Export Backup → pastikan file .json terkirim ke WA Pusat.',
+          'Hanya jalankan Bersihkan Transaksi ≥ 2 Hari setelah backup dipastikan aman.'
+        ]},
+        { id: 'mingguan', title: '4. Checklist Audit Pemilik (Mingguan)', items: [
+          'Simpan salinan file backup .json dari WA Pusat ke Google Drive cadangan.',
+          'Tinjau Riwayat Shift dan Mutasi Kas Laci untuk mengecek pola selisih.',
+          'Evaluasi HPP, Margin, Kupon / Promo, dan Paket/Bundle di tab Produk.',
+          'Pastikan PIN Pemilik (4–6 digit) aktif bila ada lebih dari satu karyawan.'
+        ]}
+      ];
+
+      /* Theme */
+      const htmlEl = document.documentElement;
+      const themeIcon = document.getElementById('themeIcon');
+      function applyTheme(t) {
+        htmlEl.setAttribute('data-theme', t);
+        themeIcon.textContent = t === 'dark' ? '☀️' : '🌙';
+        try { localStorage.setItem('ps_guide_theme', t); } catch (e) {}
+      }
+      try {
+        const s = localStorage.getItem('ps_guide_theme');
+        if (s === 'dark' || s === 'light') applyTheme(s);
+      } catch (e) {}
+      document.getElementById('themeBtn').addEventListener('click', () => {
+        applyTheme(htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+      });
+
+      /* Font Scale */
+      let fontScale = 1;
+      try { const f = parseFloat(localStorage.getItem('ps_guide_font')); if (f >= 0.9 && f <= 1.25) fontScale = f; } catch (e) {}
+      function setFont(v) {
+        fontScale = Math.max(0.9, Math.min(1.25, Math.round(v * 20) / 20));
+        htmlEl.style.setProperty('--font-scale', fontScale);
+        try { localStorage.setItem('ps_guide_font', String(fontScale)); } catch (e) {}
+      }
+      setFont(fontScale);
+      document.getElementById('fontInc').addEventListener('click', () => setFont(fontScale + 0.05));
+      document.getElementById('fontDec').addEventListener('click', () => setFont(fontScale - 0.05));
+
+      /* Print */
+      document.getElementById('printBtn').addEventListener('click', () => {
+        document.querySelectorAll('details.faq-item').forEach(d => d.open = true);
+        window.print();
+      });
+
+      /* Mode & Search */
+      const modeTabs = document.querySelectorAll('.mode-tab');
+      const modeBlocks = document.querySelectorAll('[data-group]');
+      const searchInput = document.getElementById('searchInput');
+      const searchClear = document.getElementById('searchClear');
+      const searchStatus = document.getElementById('searchStatus');
+
+      function applySearch() {
+        const q = searchInput.value.trim().toLowerCase();
+        searchClear.style.display = q ? 'grid' : 'none';
+        let count = 0;
+        modeBlocks.forEach(el => {
+          el.classList.remove('hidden-by-search');
+          if (!q || el.classList.contains('hidden-by-mode')) return;
+          if (el.textContent.toLowerCase().includes(q)) {
+            count++;
+            el.querySelectorAll('details.faq-item').forEach(d => {
+              if (d.textContent.toLowerCase().includes(q)) d.open = true;
+            });
+          } else {
+            el.classList.add('hidden-by-search');
+          }
+        });
+        if (q) {
+          searchStatus.style.display = 'block';
+          searchStatus.textContent = count > 0
+            ? 'Menampilkan ' + count + ' bagian untuk "' + searchInput.value.trim() + '"'
+            : 'Tidak ditemukan pada tab ini — coba tab "Semua Isi".';
+        } else {
+          searchStatus.style.display = 'none';
+        }
+      }
+      function setMode(mode) {
+        modeTabs.forEach(b => {
+          const act = b.dataset.mode === mode;
+          b.classList.toggle('active', act);
+          b.setAttribute('aria-selected', act ? 'true' : 'false');
+        });
+        modeBlocks.forEach(el => {
+          if (mode === 'all') el.classList.remove('hidden-by-mode');
+          else el.classList.toggle('hidden-by-mode', !(el.dataset.group || '').split(/\s+/).includes(mode));
+        });
+        applySearch();
+      }
+      modeTabs.forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+      document.querySelectorAll('[data-jump-mode]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          setMode(btn.dataset.jumpMode);
+          setTimeout(() => {
+            const t = document.getElementById(btn.dataset.jumpTarget);
+            if (t) t.scrollIntoView({ behavior: 'smooth' });
+          }, 40);
+        });
+      });
+      searchInput.addEventListener('input', applySearch);
+      searchClear.addEventListener('click', () => { searchInput.value = ''; applySearch(); searchInput.focus(); });
+
+      /* Interactive 5-Step Tour */
+      let tourIdx = 0;
+      const tourPills = document.querySelectorAll('.tour-pill');
+      const tourImg = document.getElementById('tourImg');
+      const tourFile = document.getElementById('tourFile');
+      const tourTitle = document.getElementById('tourTitle');
+      const tourDesc = document.getElementById('tourDesc');
+      const tourPoints = document.getElementById('tourPoints');
+      const tourCounter = document.getElementById('tourCounter');
+      const tourPrev = document.getElementById('tourPrev');
+      const tourNext = document.getElementById('tourNext');
+      const tourScreen = document.getElementById('tourScreen');
+
+      function renderTour(i) {
+        tourIdx = Math.max(0, Math.min(TOUR.length - 1, i));
+        const s = TOUR[tourIdx];
+        tourPills.forEach((p, idx) => p.classList.toggle('active', idx === tourIdx));
+        tourImg.src = s.img; tourImg.alt = s.title; tourImg.style.display = 'block';
+        const fb = tourScreen.querySelector('.img-fallback'); if (fb) fb.style.display = 'none';
+        tourFile.innerHTML = 'File: <code>' + s.file + '</code>';
+        tourTitle.textContent = s.title;
+        tourDesc.textContent = s.desc;
+        tourPoints.innerHTML = s.points.map(pt => '<li>' + pt + '</li>').join('');
+        tourCounter.textContent = 'Langkah ' + (tourIdx + 1) + ' / ' + TOUR.length;
+        tourPrev.disabled = tourIdx === 0;
+        tourNext.disabled = tourIdx === TOUR.length - 1;
+        tourScreen.dataset.lb = String(s.lbIdx);
+      }
+      tourPills.forEach(p => p.addEventListener('click', () => renderTour(parseInt(p.dataset.step, 10))));
+      tourPrev.addEventListener('click', () => renderTour(tourIdx - 1));
+      tourNext.addEventListener('click', () => renderTour(tourIdx + 1));
+      renderTour(0);
+
+      /* Lightbox */
+      const lightbox = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lbImg');
+      const lbCap = document.getElementById('lbCap');
+      const lbCount = document.getElementById('lbCount');
+      let lbIdx = 0;
+      function openLightbox(idx) {
+        lbIdx = (idx + GALLERY.length) % GALLERY.length;
+        const g = GALLERY[lbIdx];
+        lbImg.src = g.src; lbImg.alt = g.title;
+        lbCount.textContent = (lbIdx + 1) + ' / ' + GALLERY.length;
+        lbCap.innerHTML = '<strong>' + g.title + '</strong> (<code>' + g.file + '</code>)<br>' + g.cap;
+        lightbox.classList.add('open'); document.body.style.overflow = 'hidden';
+      }
+      function closeLightbox() { lightbox.classList.remove('open'); document.body.style.overflow = ''; }
+      document.querySelectorAll('[data-lb]').forEach(el => {
+        el.addEventListener('click', () => openLightbox(parseInt(el.dataset.lb || '0', 10)));
+      });
+      document.getElementById('lbClose').addEventListener('click', closeLightbox);
+      document.getElementById('lbPrev').addEventListener('click', e => { e.stopPropagation(); openLightbox(lbIdx - 1); });
+      document.getElementById('lbNext').addEventListener('click', e => { e.stopPropagation(); openLightbox(lbIdx + 1); });
+      lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+      document.addEventListener('keydown', e => {
+        if (!lightbox.classList.contains('open')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') openLightbox(lbIdx - 1);
+        if (e.key === 'ArrowRight') openLightbox(lbIdx + 1);
+      });
+
+      document.querySelectorAll('.phone-screen img').forEach(img => {
+        img.addEventListener('error', () => {
+          img.style.display = 'none';
+          const fb = img.parentElement.querySelector('.img-fallback');
+          if (fb) fb.style.display = 'block';
+        });
+      });
+
+      /* WA Formatter */
+      const waRaw = document.getElementById('waRaw');
+      const waOutput = document.getElementById('waOutput');
+      const waFormatted = document.getElementById('waFormatted');
+      const waCopyBtn = document.getElementById('waCopyBtn');
+      const waTestLink = document.getElementById('waTestLink');
+      function formatWA() {
+        let d = waRaw.value.replace(/\D/g, '');
+        if (!d) { waOutput.style.display = 'none'; return; }
+        if (d.startsWith('0')) d = '62' + d.slice(1);
+        else if (d.startsWith('8')) d = '62' + d;
+        waFormatted.textContent = d;
+        waTestLink.href = 'https://wa.me/' + d;
+        waOutput.style.display = 'flex';
+        waCopyBtn.textContent = 'Salin Nomor';
+      }
+      document.getElementById('waConvertBtn').addEventListener('click', formatWA);
+      waRaw.addEventListener('input', formatWA);
+      waCopyBtn.addEventListener('click', () => {
+        const txt = waFormatted.textContent; if (!txt) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(() => { waCopyBtn.textContent = 'Tersalin ✓'; });
+        } else {
+          const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta);
+          ta.select(); document.execCommand('copy'); ta.remove(); waCopyBtn.textContent = 'Tersalin ✓';
+        }
+      });
+
+      /* Shift Calculator */
+      const fmtRp = n => 'Rp ' + Math.round(Math.abs(n)).toLocaleString('id-ID');
+      const cIds = ['cAwal', 'cTunai', 'cNonTunai', 'cSetor', 'cTarik', 'cRefund', 'cFisik'];
+      function updateCalc() {
+        const g = id => Math.max(0, parseFloat(document.getElementById(id).value) || 0);
+        const awal = g('cAwal'), tunai = g('cTunai'), non = g('cNonTunai'),
+              setor = g('cSetor'), tarik = g('cTarik'), refund = g('cRefund'), fisik = g('cFisik');
+        const sistem = awal + tunai + setor - tarik - refund;
+        const selisih = fisik - sistem;
+        const kotor = tunai + non;
+        const bersih = kotor - refund;
+        document.getElementById('resSistem').textContent = (sistem < 0 ? '−' : '') + fmtRp(sistem);
+        const selEl = document.getElementById('resSelisih');
+        const noteEl = document.getElementById('resNote');
+        selEl.classList.remove('ok', 'warn', 'plus');
+        if (selisih === 0) {
+          selEl.textContent = 'Rp 0 (PAS)'; selEl.classList.add('ok');
+          noteEl.textContent = 'Sempurna! Kas fisik cocok dengan catatan sistem. (Non-Tunai ' + fmtRp(non) + ' masuk ke rekening/saldo digital, bukan laci.)';
+        } else if (selisih > 0) {
+          selEl.textContent = '+' + fmtRp(selisih) + ' (Lebih)'; selEl.classList.add('plus');
+          noteEl.textContent = 'Ada uang lebih di laci. Periksa apakah ada penjualan tunai atau + Setor Kas yang belum tercatat.';
+        } else {
+          selEl.textContent = '−' + fmtRp(selisih) + ' (Kurang)'; selEl.classList.add('warn');
+          noteEl.textContent = 'Ada uang kurang di laci. Cek Mutasi Kas Laci (− Tarik Kas), Refund Tunai, atau salah hitung kembalian.';
+        }
+        document.getElementById('resOmzet').textContent = fmtRp(kotor) + ' / ' + (bersih < 0 ? '−' : '') + fmtRp(bersih);
+      }
+      cIds.forEach(id => document.getElementById(id).addEventListener('input', updateCalc));
+      document.getElementById('calcResetBtn').addEventListener('click', () => {
+        const d = { cAwal: 200000, cTunai: 350000, cNonTunai: 180000, cSetor: 50000, cTarik: 100000, cRefund: 15000, cFisik: 485000 };
+        Object.keys(d).forEach(k => document.getElementById(k).value = d[k]);
+        updateCalc();
+      });
+      updateCalc();
+
+      /* SOP Checklist */
+      const SOP_KEY = 'ps_kasir_sop_v1';
+      let sopState = {};
+      try { sopState = JSON.parse(localStorage.getItem(SOP_KEY) || '{}') || {}; } catch (e) { sopState = {}; }
+      const sopContainer = document.getElementById('sopContainer');
+      function renderSOP() {
+        sopContainer.innerHTML = '';
+        SOP_DATA.forEach(grp => {
+          const done = grp.items.filter((_, idx) => sopState[grp.id + '_' + idx]).length;
+          const pct = Math.round((done / grp.items.length) * 100);
+          const wrap = document.createElement('div'); wrap.className = 'sop-group';
+          wrap.innerHTML = '<div class="sop-head"><h4>' + grp.title + '</h4><span class="sop-count">' + done + ' / ' + grp.items.length + ' selesai</span></div><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:' + pct + '%"></div></div>';
+          grp.items.forEach((txt, idx) => {
+            const key = grp.id + '_' + idx;
+            const chk = !!sopState[key];
+            const lbl = document.createElement('label'); lbl.className = 'check-item' + (chk ? ' done' : '');
+            const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = chk;
+            cb.addEventListener('change', () => {
+              sopState[key] = cb.checked;
+              try { localStorage.setItem(SOP_KEY, JSON.stringify(sopState)); } catch (e) {}
+              renderSOP();
+            });
+            const sp = document.createElement('span'); sp.textContent = txt;
+            lbl.appendChild(cb); lbl.appendChild(sp); wrap.appendChild(lbl);
+          });
+          sopContainer.appendChild(wrap);
+        });
+      }
+      document.getElementById('resetSopBtn').addEventListener('click', () => {
+        sopState = {}; try { localStorage.removeItem(SOP_KEY); } catch (e) {} renderSOP();
+      });
+      renderSOP();
+
+      /* Scroll progress & TOC */
+      const readProgress = document.getElementById('readProgress');
+      const topBtn = document.getElementById('topBtn');
+      const tocLinks = document.querySelectorAll('.toc a[href^="#"]');
+      window.addEventListener('scroll', () => {
+        const sc = window.scrollY;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        readProgress.style.width = (max > 0 ? Math.min(100, (sc / max) * 100) : 0) + '%';
+        topBtn.style.display = sc > 420 ? 'grid' : 'none';
+        let cur = '';
+        tocLinks.forEach(a => {
+          const sec = document.getElementById(a.getAttribute('href').slice(1));
+          if (sec && !sec.classList.contains('hidden-by-mode') && sec.getBoundingClientRect().top <= 165) cur = sec.id;
+        });
+        tocLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
+      }, { passive: true });
+      topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+      document.querySelectorAll('.mobile-nav a').forEach(a => {
+        a.addEventListener('click', e => {
+          const t = document.getElementById(a.getAttribute('href').slice(1));
+          if (t && t.classList.contains('hidden-by-mode')) {
+            e.preventDefault(); setMode('all');
+            setTimeout(() => t.scrollIntoView({ behavior: 'smooth' }), 40);
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
